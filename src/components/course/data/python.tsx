@@ -1,0 +1,323 @@
+import type { CoursePageContent } from "../types";
+
+export const pythonCourse: CoursePageContent = {
+  slug: "python",
+  meta: {
+    title: "Python Programming Course",
+    description:
+      "Master Python from fundamentals to advanced automation with Infinitech Training Institute. Practical, project-based learning for beginners and professionals.",
+    keywords:
+      "Python course, Python training Mumbai, Python programming, Infinitech Python",
+  },
+  hero: {
+    titleBefore: "Master",
+    titleAccent: "Python Programming:",
+    titleAfter: "From Fundamentals to Advanced Automation",
+    copy: "Build strong programming fundamentals and real-world development skills with our Python Training Course at Infinitech Training Institute. Designed for beginners and professionals, this course focuses on practical learning, hands-on implementation, and industry-relevant use cases.",
+    image: "/images/Course/python/python-banner.webp",
+    imageAlt: "Python programming logo with coding and automation icons",
+  },
+  overview: {
+    subtitle: "Professional Python Certification Program",
+    body: "Master Python from the ground up with hands-on projects, automation, APIs, and real-world applications. Build industry-ready skills through practical learning and earn a professional certification to accelerate your career.",
+    durationStrong: "35-40 Hours",
+    durationNote: " (Flexible weekend/weekday batches)",
+    image: "/images/Course/python/overview.webp",
+    imageAlt: "Laptop showing Python IDE and programming tools",
+    tools: [
+      { label: "Python 3.x", iconSrc: "/images/HomePage/stack/python.svg" },
+      { label: "IDLE", iconSrc: "/images/HomePage/stack/python.svg" },
+      { label: "PIP", iconSrc: "/images/HomePage/stack/python.svg" },
+      { label: "Openpyxl", iconSrc: "/images/HomePage/stack/python.svg" },
+      { label: "Python-Docx", iconSrc: "/images/HomePage/stack/python.svg" },
+      { label: "Smtplib", iconSrc: "/images/HomePage/stack/python.svg" },
+    ],
+  },
+  curriculum: {
+    title: "Course Curriculum",
+    subtitle: "Build a Strong Foundation in Python Through Hands-on Learning",
+    modules: [
+      {
+        title: "Python Installation, Fundamentals with Syntax",
+        topics: [
+          "Python Installation, Python Idle & Set path in Environment variable.",
+          "Test Python Version.",
+          "Python First Code using print() Function.",
+          "Python For Web Development.",
+        ],
+      },
+      {
+        title: "Python Comments, Control Structure and Loops",
+        topics: [
+          "Single-line and multi-line comments.",
+          "If, elif and else conditional statements.",
+          "For and while loops with break and continue.",
+          "Nested loops and practical loop patterns.",
+        ],
+      },
+      {
+        title: "Python Operators",
+        topics: [
+          "Arithmetic, assignment and comparison operators.",
+          "Logical and membership operators.",
+          "Bitwise operators with examples.",
+          "Operator precedence and expression evaluation.",
+        ],
+      },
+      {
+        title: "Python Lists, Tuples, Set, Dictionary",
+        topics: [
+          "Create, access and update lists and tuples.",
+          "Set operations and unique collections.",
+          "Dictionary keys, values and nested data.",
+          "Common collection methods used in projects.",
+        ],
+      },
+      {
+        title: "Python Function",
+        topics: [
+          "Defining and calling functions.",
+          "Arguments, return values and default parameters.",
+          "Args and kwargs for flexible functions.",
+          "Reusable helper functions for real tasks.",
+        ],
+      },
+      {
+        title: "Python Lambda",
+        topics: [
+          "Write concise lambda expressions.",
+          "Use lambda with map, filter and sorted.",
+          "When to prefer lambdas over named functions.",
+          "Practical one-line transformations.",
+        ],
+      },
+      {
+        title: "Python File Handling",
+        topics: [
+          "Read and write text files.",
+          "Work with file modes and context managers.",
+          "Handle CSV-style data from files.",
+          "Safe file operations with error handling.",
+        ],
+      },
+      {
+        title: "Python Class, Objects & Inheritance",
+        topics: [
+          "Classes, objects and constructors.",
+          "Instance methods and attributes.",
+          "Inheritance and method overriding.",
+          "Build small OOP-based utilities.",
+        ],
+      },
+      {
+        title: "Python Type Casting, Numbers & Data Types",
+        topics: [
+          "Core Python data types overview.",
+          "Type casting between numbers and strings.",
+          "Numeric operations and rounding.",
+          "Boolean logic and truthy values.",
+        ],
+      },
+      {
+        title: "Python Custom Module, Math & Date Module",
+        topics: [
+          "Create and import custom modules.",
+          "Use Python math utilities.",
+          "Work with date and time modules.",
+          "Organize reusable project packages.",
+        ],
+      },
+      {
+        title: "Python RegExp, Try Except",
+        topics: [
+          "Regular expression matching and search.",
+          "Validate strings with patterns.",
+          "Try, except, else and finally blocks.",
+          "Raise and handle custom exceptions.",
+        ],
+      },
+      {
+        title: "Python String Formatting",
+        topics: [
+          "f-strings and format methods.",
+          "String slicing and transformations.",
+          "Clean and normalize text data.",
+          "Build readable output templates.",
+        ],
+      },
+      {
+        title: "Python Variable Scope",
+        topics: [
+          "Local, global and nonlocal scope.",
+          "Avoid common scope pitfalls.",
+          "Pass data safely between functions.",
+          "Write clearer maintainable code.",
+        ],
+      },
+      {
+        title: "Python PIP",
+        topics: [
+          "Install packages with pip.",
+          "Manage requirements files.",
+          "Virtual environments overview.",
+          "Use third-party libraries confidently.",
+        ],
+      },
+      {
+        title: "Python With Excel",
+        topics: [
+          "Read and write Excel sheets.",
+          "Automate spreadsheet workflows.",
+          "Process rows and columns in bulk.",
+          "Generate reports from Excel data.",
+        ],
+      },
+      {
+        title: "Python With Doc",
+        topics: [
+          "Create and update Word documents.",
+          "Insert text, tables and styles.",
+          "Generate documents from templates.",
+          "Automate document packaging tasks.",
+        ],
+      },
+      {
+        title: "Python With Email Integration",
+        topics: [
+          "Send emails with Python.",
+          "Attach files and format messages.",
+          "Automate email notifications.",
+          "Build simple outreach workflows.",
+        ],
+      },
+      {
+        title: "Python With Api Call",
+        topics: [
+          "Make REST API requests.",
+          "Handle JSON request and response data.",
+          "Authenticate basic API calls.",
+          "Build practical API-driven scripts.",
+        ],
+      },
+    ],
+    highlights: [
+      {
+        title: "Python Programming Fundamentals",
+        body: "Learn Python syntax, OOP, functions, collections and file handling.",
+        icon: "book",
+      },
+      {
+        title: "Automation with Python",
+        body: "Automate Excel, Word documents and Email workflows.",
+        icon: "automation",
+      },
+      {
+        title: "APIs & Real-World Projects",
+        body: "Build practical applications using REST APIs, JSON and Requests.",
+        icon: "api",
+      },
+      {
+        title: "Industry Certification",
+        body: "Complete the course with hands-on projects and receive a professional Python certificate.",
+        icon: "cert",
+      },
+    ],
+    seatMeta: [
+      { label: "Start Date", value: "10th April 2024", icon: "calendar" },
+      { label: "Duration", value: "35-40 Hours", icon: "clock" },
+      { label: "Schedule", value: "Weekday", icon: "calendar" },
+      { label: "Mode", value: "Online", icon: "laptop" },
+    ],
+  },
+  training: {
+    subtitle:
+      "A structured learning path from Python fundamentals to real-world projects and job readiness.",
+    steps: [
+      {
+        title: "Learn Python Fundamentals",
+        body: "Understand Python syntax, logic building, control flow, functions, and data structures.",
+      },
+      {
+        title: "Practice With Assignments",
+        body: "Strengthen every concept through coding exercises, quizzes, and practical assignments.",
+      },
+      {
+        title: "Build Industry Projects",
+        body: "Develop automation tools, API applications, and real-world business solutions.",
+      },
+      {
+        title: "Prepare For Placement",
+        body: "Get interview preparation, resume reviews, mock interviews, and career guidance.",
+      },
+    ],
+  },
+  enroll: {
+    subtitle:
+      "Join a diverse community of learners building real-world Python expertise for today's IT industry.",
+    audiences: [
+      {
+        title: "Fresh Graduates",
+        body: "Start your IT career with industry-ready skills and guaranteed internship.",
+        image: "/images/HomePage/freshGraduates.webp",
+        icon: "backpack",
+      },
+      {
+        title: "IT Professionals",
+        body: "Developers aiming to switch to Data Science, AI, or Backend roles.",
+        image: "/images/HomePage/workingProfessionals.webp",
+        icon: "briefcase",
+      },
+      {
+        title: "Career Switchers",
+        body: "Transition into tech from any background with our structured learning path.",
+        image: "/images/HomePage/careerSwitchers.webp",
+        icon: "switch",
+      },
+      {
+        title: "Aspiring Engineers",
+        body: "College students wanting to master automation and scripting.",
+        image: "/images/HomePage/practicalLearners.webp",
+        icon: "graduation",
+      },
+    ],
+  },
+  why: {
+    sectionId: "why-python",
+    subtitle:
+      "Your success is our priority from your first line of code to your first job offer.",
+    points: [
+      {
+        icon: "award",
+        title: "Career-Centric Coaching & Certification",
+        body: "Structured guidance, mentor feedback, and a professional certificate that strengthens your career profile.",
+        accent: true,
+      },
+      {
+        icon: "projects",
+        title: "Industrial Sponsored Projects",
+        body: "Work on real industry-sponsored projects that mirror what hiring teams expect from junior developers.",
+      },
+      {
+        icon: "briefcase",
+        title: "Expert Placement Cell",
+        body: "Get resume support, mock interviews, and hiring assistance from a dedicated placement cell.",
+      },
+      {
+        icon: "sparkles",
+        title: "Confidence Building",
+        body: "Practice speaking, problem-solving, and interviewing until you feel ready for every opportunity.",
+      },
+    ],
+    image: "/images/Course/python/certification.webp",
+    imageAlt: "Python course certificate of completion with trophy",
+  },
+  footerCta: {
+    titleBefore: "Ready to",
+    titleAccent: "Code",
+    titleAfter: "Your Future?",
+    body: "Enroll in the Python Masterclass Today!",
+    primaryLabel: "Enroll Now",
+    image: "/images/Course/python/pythonFooter.webp",
+    imageAlt: "Python masterclass — laptop with Python coding workspace",
+  },
+};
