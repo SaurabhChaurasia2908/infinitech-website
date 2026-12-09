@@ -1,0 +1,38 @@
+# Infinitech Training Institute
+
+> Infinitech Training Institute is a career-focused IT training institute in Mulund West, Mumbai, India (founded in 2018 by Jigar Pandya). We train students and working professionals in Python, React JS, Angular, Advanced JavaScript, AWS Cloud, Node.js, Full Stack Development, and UI/UX Design through real-world projects, built-in guaranteed internships, and placement support across 500+ hiring partners.
+
+<!-- TODO: Replace https://infinitech.in with your production domain URL if different -->
+
+- **Students Trained:** 10,000+
+- **Hiring Partners:** 500+ IT firms, product companies, and startups
+- **Internship Policy:** 100% structured internship built into every programme
+- **Google Rating:** 4.3 / 5 across 550+ reviews
+- **Modes of Learning:** Classroom (Mulund West, Mumbai) and Online Live Batches (weekday & weekend)
+- **Full Documentation:** [llms-full.txt](https://infinitech.in/llms-full.txt)
+
+## Primary Pages
+
+- [Home](https://infinitech.in/): Overview of IT programmes, stats, hiring partners, training methodology, upcoming batches, and FAQs.
+- [About Us](https://infinitech.in/about/): Institute story, vision, mission, technical stack, trainers, and practical learning philosophy.
+- [Placement Success](https://infinitech.in/placement/): Placement statistics, hiring partners, placement cell workflow, and placed student profiles.
+- [Meet Jigar Pandya](https://infinitech.in/meet-jigar/): Founder & Lead Mentor profile — 18+ years of industry experience, 7,000+ mentored, C-DAC Web Department Module Lead.
+- [Blog & Career Resources](https://infinitech.in/blog/): Programming tutorials, frontend/backend roadmaps, and IT job preparation guides.
+- [Contact Us & Free Demo](https://infinitech.in/contact/): Admissions enquiries, free demo class booking, corporate training, and Mulund West Mumbai campus details.
+
+## IT Training Courses
+
+- [Python Programming Course](https://infinitech.in/courses/python/): 35–40 hours covering Python 3.x fundamentals, control structures, functions, OOP, automation, APIs, and real-world projects.
+- [React JS Course](https://infinitech.in/courses/react/): 40–45 hours covering JSX, components, hooks, React Router, REST API integration, state management, and modern frontend projects.
+- [Angular Course](https://infinitech.in/courses/angular/): 40–45 hours covering TypeScript, Angular CLI, components, services, dependency injection, routing, reactive forms, and RxJS.
+- [Advanced JavaScript Course](https://infinitech.in/courses/advjs/): 30–35 hours covering execution context, closures, prototypes, ES6+, async/await, Promises, DOM, and browser APIs.
+- [AWS Cloud Course](https://infinitech.in/courses/aws/): 35–40 hours covering cloud fundamentals, IAM, EC2, S3, RDS, VPC networking, Lambda, API Gateway, and deployment labs.
+- [Node.js Course](https://infinitech.in/courses/node/): 40–45 hours covering Node runtime, Express.js, REST API design, MongoDB/SQL modeling, JWT authentication, and backend projects.
+- [UI/UX Design Course](https://infinitech.in/courses/ux/): 35–40 hours covering UX foundations, user research, information architecture, wireframing in Figma, visual UI design, prototyping, and portfolio case studies.
+
+## Contact & Location
+
+- **Address:** Office No. 1205, 12th Floor, Manisha Corporate Park, M.G. Road, Opp. Mulund Station, Mulund West, Mumbai, Maharashtra 400080, India
+- **Phone / WhatsApp:** +91 9619 404 202
+- **Email:** phpenquiry@gmail.com
+- **Hours:** Mon – Sat: 10:30 AM – 8:30 PM | Sun: 10:00 AM – 2:00 PM

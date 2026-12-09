@@ -1,7 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay } from "swiper/modules";
+import type { Swiper as SwiperType } from "swiper";
+import "swiper/css";
 
 const PERKS = [
   "Live Projects",
@@ -133,16 +137,10 @@ function TickIcon() {
 }
 
 export default function Programmes() {
-  const [start, setStart] = useState(0);
-  const ordered = COURSES.map(
-    (_, index) => COURSES[(start + index) % COURSES.length],
-  );
+  const swiperRef = useRef<SwiperType | null>(null);
 
-  const shift = (direction: number) => {
-    setStart(
-      (current) => (current + direction + COURSES.length) % COURSES.length,
-    );
-  };
+  const slidePrev = () => swiperRef.current?.slidePrev();
+  const slideNext = () => swiperRef.current?.slideNext();
 
   return (
     <section id="courses" className="page-gutter section-pad bg-[#FFFDFB]">
@@ -162,7 +160,7 @@ export default function Programmes() {
             type="button"
             className="programme-arrow"
             aria-label="Previous courses"
-            onClick={() => shift(-1)}
+            onClick={slidePrev}
           >
             <ArrowLeft className="h-4 w-4" />
           </button>
@@ -170,65 +168,87 @@ export default function Programmes() {
             type="button"
             className="programme-arrow"
             aria-label="Next courses"
-            onClick={() => shift(1)}
+            onClick={slideNext}
           >
             <ArrowRight className="h-4 w-4" />
           </button>
         </div>
       </div>
 
-      <div className="mt-8 grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {ordered.slice(0, 3).map((course, index) => (
-          <article
-            key={course.title}
-            className={`flex h-full flex-col rounded-[20px] border border-[#EEF0F4] bg-white p-3 shadow-[0_10px_30px_rgba(28,28,28,0.05)] ${
-              index > 0 ? "hidden md:flex" : ""
-            } ${index > 1 ? "md:hidden xl:flex" : ""}`}
-          >
-            <img
-              src={course.image}
-              alt={course.title}
-              className="h-[190px] w-full rounded-2xl object-cover"
-              loading="lazy"
-              decoding="async"
-            />
-            <div className="flex flex-1 flex-col px-2 pb-2 pt-4">
-              <h3 className="poppinsFont line-clamp-2 min-h-[52px] text-[17px] font-semibold leading-[26px] text-[#1C2430]">
-                {course.title}
-              </h3>
-              <div className="mt-3 flex max-h-[64px] min-h-[64px] flex-wrap content-start gap-2 overflow-hidden">
-                {course.tags.map((tag) => (
-                  <span
-                    key={tag.label}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F8FA] px-2.5 py-1 text-xs font-medium text-[#3A4350]"
-                  >
-                    <img
-                      src={tag.icon}
-                      alt=""
-                      aria-hidden="true"
-                      className="h-3.5 w-3.5 object-contain"
-                    />
-                    {tag.label}
-                  </span>
-                ))}
-              </div>
-              <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 text-[13px] text-[#3A4350]">
-                {PERKS.map((perk) => (
-                  <span key={perk} className="inline-flex items-center gap-1.5">
-                    <TickIcon />
-                    {perk}
-                  </span>
-                ))}
-              </div>
-              <div className="mt-auto w-full pt-8">
-                <a href={course.href} className="explore-btn w-full">
-                  View Course
-                  <ArrowRight className="h-4 w-4" />
-                </a>
-              </div>
-            </div>
-          </article>
-        ))}
+      <div className="mt-8">
+        <Swiper
+          modules={[Autoplay]}
+          onSwiper={(swiper) => {
+            swiperRef.current = swiper;
+          }}
+          slidesPerView={1}
+          spaceBetween={20}
+          loop
+          speed={650}
+          grabCursor
+          autoplay={{
+            delay: 5000,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          }}
+          breakpoints={{
+            768: { slidesPerView: 2, spaceBetween: 20 },
+            1280: { slidesPerView: 3, spaceBetween: 20 },
+          }}
+          className="!pb-2"
+        >
+          {COURSES.map((course) => (
+            <SwiperSlide key={course.title} className="!h-auto">
+              <article className="flex h-full flex-col rounded-[20px] border border-[#EEF0F4] bg-white p-3 shadow-[0_10px_30px_rgba(28,28,28,0.05)]">
+                <img
+                  src={course.image}
+                  alt={course.title}
+                  className="h-[190px] w-full rounded-2xl object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="flex flex-1 flex-col px-2 pb-2 pt-4">
+                  <h3 className="poppinsFont line-clamp-2 min-h-[52px] text-[17px] font-semibold leading-[26px] text-[#1C2430]">
+                    {course.title}
+                  </h3>
+                  <div className="mt-3 flex max-h-[64px] min-h-[64px] flex-wrap content-start gap-2 overflow-hidden">
+                    {course.tags.map((tag) => (
+                      <span
+                        key={tag.label}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F8FA] px-2.5 py-1 text-xs font-medium text-[#3A4350]"
+                      >
+                        <img
+                          src={tag.icon}
+                          alt=""
+                          aria-hidden="true"
+                          className="h-3.5 w-3.5 object-contain"
+                        />
+                        {tag.label}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 text-[13px] text-[#3A4350]">
+                    {PERKS.map((perk) => (
+                      <span
+                        key={perk}
+                        className="inline-flex items-center gap-1.5"
+                      >
+                        <TickIcon />
+                        {perk}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="mt-auto w-full pt-8">
+                    <a href={course.href} className="explore-btn w-full">
+                      View Course
+                      <ArrowRight className="h-4 w-4" />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </SwiperSlide>
+          ))}
+        </Swiper>
       </div>
 
       <div className="mt-6 flex justify-center gap-3 sm:hidden">
@@ -236,7 +256,7 @@ export default function Programmes() {
           type="button"
           className="programme-arrow"
           aria-label="Previous courses"
-          onClick={() => shift(-1)}
+          onClick={slidePrev}
         >
           <ArrowLeft className="h-4 w-4" />
         </button>
@@ -244,7 +264,7 @@ export default function Programmes() {
           type="button"
           className="programme-arrow"
           aria-label="Next courses"
-          onClick={() => shift(1)}
+          onClick={slideNext}
         >
           <ArrowRight className="h-4 w-4" />
         </button>

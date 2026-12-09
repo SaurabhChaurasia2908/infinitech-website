@@ -1,24 +1,15 @@
 import CoursePage from "@/components/course/CoursePage";
 import { nodeCourse } from "@/components/course/data/node";
-import { SITE_NAME, SITE_URL } from "@/components/Utils/constants";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: `${nodeCourse.meta.title} | ${SITE_NAME}`,
+export const metadata = buildPageMetadata({
+  title: "Node.js & Express Backend Course Mumbai | Infinitech",
   description: nodeCourse.meta.description,
+  path: `/courses/${nodeCourse.slug}`,
   keywords: nodeCourse.meta.keywords,
-  robots: "index, follow",
-  openGraph: {
-    title: `${nodeCourse.meta.title} | ${SITE_NAME}`,
-    description: nodeCourse.meta.description,
-    type: "website",
-    url: `${SITE_URL}/courses/node`,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${nodeCourse.meta.title} | ${SITE_NAME}`,
-    description: nodeCourse.meta.description,
-  },
-};
+  ogImage: nodeCourse.hero.image,
+  ogImageAlt: nodeCourse.hero.imageAlt,
+});
 
 export default function NodeCoursePage() {
   return <CoursePage course={nodeCourse} />;

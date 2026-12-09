@@ -1,5 +1,11 @@
+"use client";
+
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Pagination } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/pagination";
 
 type SkillItem = {
   label: string;
@@ -290,7 +296,47 @@ export default function AboutTechSkills() {
         </p>
       </div>
 
-      <ul className="tech-skills-list">
+      <div className="w-full md:hidden">
+        <Swiper
+          modules={[Autoplay, Pagination]}
+          slidesPerView={1}
+          spaceBetween={14}
+          loop
+          grabCursor
+          autoplay={{ delay: 3000, disableOnInteraction: false }}
+          pagination={{ clickable: true }}
+          className="!pb-10"
+        >
+          {ROWS.map((row) => (
+            <SwiperSlide key={row.title}>
+              <div
+                className={`tech-skills-row tech-skills-row-${row.tone} !justify-start min-h-[210px]`}
+              >
+                <div className="tech-skills-row-meta">
+                  <span className="tech-skills-row-icon">{row.icon}</span>
+                  <span className="tech-skills-row-title">{row.title}</span>
+                </div>
+                <ul className="tech-skills-pills !content-start !flex-none">
+                  {row.skills.map((skill) => (
+                    <li key={skill.label} className="tech-skills-pill">
+                      <Image
+                        src={skill.icon}
+                        alt=""
+                        width={18}
+                        height={18}
+                        className="tech-skills-pill-icon"
+                      />
+                      <span>{skill.label}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
+
+      <ul className="tech-skills-list !hidden md:!flex">
         {ROWS.map((row) => (
           <li key={row.title} className={`tech-skills-row tech-skills-row-${row.tone}`}>
             <div className="tech-skills-row-meta">

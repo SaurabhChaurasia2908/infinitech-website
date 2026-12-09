@@ -69,7 +69,7 @@ export default function AboutLearning() {
               </li>
             ))}
           </ul>
-          <a href="#demo" className="demo-btn about-learning-cta inline-flex">
+          <a href="/contact/" className="demo-btn about-learning-cta inline-flex">
             Your Dream Tech Career Starts Here
             <ArrowRight className="h-4 w-4" />
           </a>

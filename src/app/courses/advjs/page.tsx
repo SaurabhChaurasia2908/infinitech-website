@@ -1,24 +1,15 @@
 import CoursePage from "@/components/course/CoursePage";
 import { advjsCourse } from "@/components/course/data/advjs";
-import { SITE_NAME, SITE_URL } from "@/components/Utils/constants";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: `${advjsCourse.meta.title} | ${SITE_NAME}`,
+export const metadata = buildPageMetadata({
+  title: "Advanced JavaScript (ES6+) Course Mumbai | Infinitech",
   description: advjsCourse.meta.description,
+  path: `/courses/${advjsCourse.slug}`,
   keywords: advjsCourse.meta.keywords,
-  robots: "index, follow",
-  openGraph: {
-    title: `${advjsCourse.meta.title} | ${SITE_NAME}`,
-    description: advjsCourse.meta.description,
-    type: "website",
-    url: `${SITE_URL}/courses/advjs`,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${advjsCourse.meta.title} | ${SITE_NAME}`,
-    description: advjsCourse.meta.description,
-  },
-};
+  ogImage: advjsCourse.hero.image,
+  ogImageAlt: advjsCourse.hero.imageAlt,
+});
 
 export default function AdvJsCoursePage() {
   return <CoursePage course={advjsCourse} />;

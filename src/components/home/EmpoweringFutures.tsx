@@ -69,7 +69,7 @@ export default function EmpoweringFutures() {
               </li>
             ))}
           </ul>
-          <a href="#demo" className="demo-btn mt-8 inline-flex">
+          <a href="/contact/" className="demo-btn mt-8 inline-flex">
             Enroll Now &amp; Start Learning
             <ArrowRight className="h-4 w-4" />
           </a>

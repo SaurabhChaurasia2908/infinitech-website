@@ -5,33 +5,55 @@ import PlacementCompanies from "@/components/placement/PlacementCompanies";
 import PlacementHero from "@/components/placement/PlacementHero";
 import PlacementStats from "@/components/placement/PlacementStats";
 import PlacementStudents from "@/components/placement/PlacementStudents";
-import { SITE_NAME, SITE_URL } from "@/components/Utils/constants";
+import JsonLd from "@/components/seo/JsonLd";
+import { HOME_FAQ_ITEMS } from "@/lib/faq";
+import {
+  SEO_CONFIG,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildPageMetadata,
+  canonicalUrl,
+} from "@/lib/seo";
 
-export const metadata = {
-  title: `Placement Success | ${SITE_NAME}`,
+export const metadata = buildPageMetadata({
+  title: "IT Placement Success & Hiring Partners | Infinitech",
   description:
-    "See how Infinitech students get placed in top IT firms — practical training, interview coaching, and hiring-partner connections.",
-  keywords:
-    "Infinitech placements, IT job placement Mumbai, student placements, hiring partners",
-  robots: "index, follow",
-  openGraph: {
-    title: `Placement Success | ${SITE_NAME}`,
-    description:
-      "From classroom to career — placement support that connects students with leading IT firms and MNCs.",
-    type: "website",
-    url: `${SITE_URL}/placement`,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `Placement Success | ${SITE_NAME}`,
-    description:
-      "From classroom to career — placement support that connects students with leading IT firms and MNCs.",
+    "Explore Infinitech student placements across 500+ hiring partners. See how our placement cell, mock interviews, and live projects help students get hired.",
+  path: "/placement",
+  keywords: [
+    "Infinitech placements",
+    "IT job placement Mumbai",
+    "student placements",
+    "IT hiring partners",
+    "software developer placement support",
+  ],
+});
+
+const placementPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": `${canonicalUrl("/placement")}#webpage`,
+  url: canonicalUrl("/placement"),
+  name: "Placement Success & Hiring Partners | Infinitech",
+  description:
+    "Discover how Infinitech Training Institute's placement cell connects trained students with 500+ IT hiring partners and MNCs.",
+  dateModified: SEO_CONFIG.lastUpdated,
+  about: {
+    "@id": `${SEO_CONFIG.siteUrl}/#organization`,
   },
 };
 
 export default function PlacementPage() {
   return (
     <main className="bg-white">
+      <JsonLd data={placementPageSchema} />
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Placement", path: "/placement" },
+        ])}
+      />
+      <JsonLd data={buildFaqSchema(HOME_FAQ_ITEMS)} />
       <PlacementHero />
       <PlacementStats />
       <PlacementCompanies />

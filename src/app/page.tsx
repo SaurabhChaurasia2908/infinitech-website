@@ -1,4 +1,3 @@
-import ContactForm from "@/components/FunctionalComponents/ContactUs/ContactForm";
 import HiringPartners from "@/components/home/HiringPartners";
 import EmpoweringFutures from "@/components/home/EmpoweringFutures";
 import Programmes from "@/components/home/Programmes";
@@ -13,38 +12,36 @@ import TrainingWorks from "@/components/home/TrainingWorks";
 import UpcomingBatchSchedule from "@/components/home/UpcomingBatchSchedule";
 import WhoIsInfinitechFor from "@/components/home/WhoIsInfinitechFor";
 import WhyInfinitech from "@/components/home/WhyInfinitech";
-import { SITE_NAME, SITE_URL } from "@/components/Utils/constants";
+import JsonLd from "@/components/seo/JsonLd";
+import { HOME_FAQ_ITEMS } from "@/lib/faq";
+import {
+  buildFaqSchema,
+  buildHomeCourseCatalogSchema,
+  buildPageMetadata,
+} from "@/lib/seo";
 
-export const metadata = {
-  title: "Infinitech | Career-Focused IT Training Institute",
+export const metadata = buildPageMetadata({
+  title: "Infinitech | Career-Focused IT Training Institute Mumbai",
   description:
-    "Infinitech Training Institute helps students graduate with real projects, a portfolio, and the skills companies actually hire for.",
-  keywords: "Infinitech, IT training, internship, career-focused courses",
-  robots: "index, follow",
-  openGraph: {
-    title: "Infinitech | Career-Focused IT Training Institute",
-    description:
-      "Learn deep. Get hired. Real projects, a portfolio, and skills companies actually hire for.",
-    type: "website",
-    url: SITE_URL,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${SITE_NAME} | Career-Focused IT Training Institute`,
-    description:
-      "Learn deep. Get hired. Real projects, a portfolio, and skills companies actually hire for.",
-  },
-};
-
-export const viewport = {
-  width: "device-width",
-  initialScale: 1,
-  themeColor: "#F5A018",
-};
+    "Infinitech Training Institute in Mumbai offers practical IT courses in Python, React, Angular, Node.js, AWS, and UI/UX with guaranteed internships.",
+  path: "/",
+  keywords: [
+    "Infinitech",
+    "Infinitech Training Institute",
+    "IT training institute Mumbai",
+    "IT courses with internship",
+    "Full Stack course Mumbai",
+    "Python React Angular Node AWS UI UX training",
+  ],
+  ogImage: "/images/HomePage/homepageBanner.webp",
+  ogImageAlt: "Infinitech Training Institute — Career-Focused IT Training in Mumbai",
+});
 
 export default function HomePage() {
   return (
     <main className="bg-[#FFFDFB]">
+      <JsonLd data={buildHomeCourseCatalogSchema()} />
+      <JsonLd data={buildFaqSchema(HOME_FAQ_ITEMS)} />
       <HomeHero />
       <HomeStats />
       <HiringPartners />

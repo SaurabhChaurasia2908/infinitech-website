@@ -179,7 +179,7 @@ export default function UpcomingBatchSchedule() {
               <span>{batch.seats}</span>
             </div>
 
-            <a href="#demo" className="batch-reserve">
+            <a href="/contact/" className="batch-reserve">
               Reserve seat
               <ArrowRight className="h-4 w-4" />
             </a>

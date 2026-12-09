@@ -1,6 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay } from "swiper/modules";
+import type { Swiper as SwiperType } from "swiper";
+import "swiper/css";
 
 const TESTIMONIALS = [
   {
@@ -105,17 +109,13 @@ function ArrowIcon({ direction }: { direction: "left" | "right" }) {
 
 export default function Testimonials() {
   const [index, setIndex] = useState(0);
-  const active = TESTIMONIALS[index];
+  const swiperRef = useRef<SwiperType | null>(null);
   const prev =
     TESTIMONIALS[(index - 1 + TESTIMONIALS.length) % TESTIMONIALS.length];
   const next = TESTIMONIALS[(index + 1) % TESTIMONIALS.length];
 
-  const goPrev = () =>
-    setIndex(
-      (current) => (current - 1 + TESTIMONIALS.length) % TESTIMONIALS.length,
-    );
-  const goNext = () =>
-    setIndex((current) => (current + 1) % TESTIMONIALS.length);
+  const goPrev = () => swiperRef.current?.slidePrev();
+  const goNext = () => swiperRef.current?.slideNext();
 
   return (
     <section className="testimonials page-gutter">
@@ -145,40 +145,66 @@ export default function Testimonials() {
             <img
               src={prev.image}
               alt={prev.name}
-              className="testimonials-side-photo"
+              className="testimonials-side-photo cursor-pointer"
+              onClick={goPrev}
               loading="lazy"
               decoding="async"
             />
           </div>
 
-          <article className="testimonials-card">
-            <img
-              src={active.image}
-              alt={active.name}
-              className="testimonials-card-photo"
-              loading="lazy"
-              decoding="async"
-            />
-            <div className="testimonials-card-body">
-              <div className="testimonials-quote-block">
-                <QuoteMark />
-                <p className="testimonials-quote">{active.quote}</p>
-              </div>
-              <div className="testimonials-meta">
-                <div>
-                  <p className="testimonials-name">{active.name}</p>
-                  <p className="testimonials-role">{active.role}</p>
-                </div>
-                <CloudesignMark />
-              </div>
-            </div>
-          </article>
+          <div className="min-w-0 w-full overflow-hidden">
+            <Swiper
+              modules={[Autoplay]}
+              onSwiper={(swiper) => {
+                swiperRef.current = swiper;
+              }}
+              onSlideChange={(swiper) => setIndex(swiper.realIndex)}
+              slidesPerView={1}
+              spaceBetween={20}
+              loop
+              speed={650}
+              grabCursor
+              autoplay={{
+                delay: 5000,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+              }}
+            >
+              {TESTIMONIALS.map((item) => (
+                <SwiperSlide key={item.name}>
+                  <article className="testimonials-card">
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      className="testimonials-card-photo"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="testimonials-card-body">
+                      <div className="testimonials-quote-block">
+                        <QuoteMark />
+                        <p className="testimonials-quote">{item.quote}</p>
+                      </div>
+                      <div className="testimonials-meta">
+                        <div>
+                          <p className="testimonials-name">{item.name}</p>
+                          <p className="testimonials-role">{item.role}</p>
+                        </div>
+                        <CloudesignMark />
+                      </div>
+                    </div>
+                  </article>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          </div>
 
           <div className="testimonials-side testimonials-side-right">
             <img
               src={next.image}
               alt={next.name}
-              className="testimonials-side-photo"
+              className="testimonials-side-photo cursor-pointer"
+              onClick={goNext}
               loading="lazy"
               decoding="async"
             />

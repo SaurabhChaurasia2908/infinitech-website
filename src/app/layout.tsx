@@ -1,23 +1,18 @@
-"use client";
-
-import React, { Suspense, useEffect } from "react";
+import type { Metadata, Viewport } from "next";
+import React from "react";
 import { Inter, Lato, Poppins } from "next/font/google";
-import "./globals.scss";
-import dynamic from "next/dynamic";
 import Script from "next/script";
-import { usePathname, useRouter } from "next/navigation";
-import { ALLOWED_ROUTES, SITE_NAME, SITE_URL } from "@/components/Utils/constants";
+import "./globals.scss";
 import GoogleTagManagerBody from "./GoogleTagManagerBody";
-import ScrollReveal from "@/components/motion/ScrollReveal";
-import SmoothScroll from "@/components/motion/SmoothScroll";
-
-const Navbar = dynamic(() => import("@/components/navbar/navbar.component"), {
-  suspense: true,
-});
-const FooterComponent = dynamic(
-  () => import("@/components/footer/footer.component"),
-  { suspense: true },
-);
+import ClientShell from "@/components/layout/ClientShell";
+import JsonLd from "@/components/seo/JsonLd";
+import {
+  SEO_CONFIG,
+  absoluteAssetUrl,
+  buildOrganizationSchema,
+  buildWebSiteSchema,
+  canonicalUrl,
+} from "@/lib/seo";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -46,22 +41,84 @@ const inter = Inter({
   fallback: ["system-ui", "arial"],
 });
 
+export const metadata: Metadata = {
+  metadataBase: new URL(SEO_CONFIG.siteUrl),
+  title: {
+    default: "Infinitech | Career-Focused IT Training Institute Mumbai",
+    template: `%s`,
+  },
+  description: SEO_CONFIG.description,
+  applicationName: SEO_CONFIG.legalName,
+  authors: [{ name: SEO_CONFIG.founder.name, url: canonicalUrl("/meet-jigar") }],
+  creator: SEO_CONFIG.legalName,
+  publisher: SEO_CONFIG.legalName,
+  formatDetection: {
+    telephone: true,
+    email: true,
+    address: true,
+  },
+  icons: {
+    icon: [
+      { url: "/images/HomePage/infinitechLogo.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { url: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
+  openGraph: {
+    type: "website",
+    locale: SEO_CONFIG.locale,
+    url: canonicalUrl("/"),
+    siteName: SEO_CONFIG.legalName,
+    title: "Infinitech | Career-Focused IT Training Institute Mumbai",
+    description: SEO_CONFIG.description,
+    images: [
+      {
+        url: absoluteAssetUrl(SEO_CONFIG.defaultOgImage),
+        width: SEO_CONFIG.defaultOgImageWidth,
+        height: SEO_CONFIG.defaultOgImageHeight,
+        alt: `${SEO_CONFIG.legalName} — Career-Focused IT Training Institute`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Infinitech | Career-Focused IT Training Institute Mumbai",
+    description: SEO_CONFIG.description,
+    images: [absoluteAssetUrl(SEO_CONFIG.defaultOgImage)],
+    ...(SEO_CONFIG.twitterHandle
+      ? {
+          site: SEO_CONFIG.twitterHandle,
+          creator: SEO_CONFIG.twitterHandle,
+        }
+      : {}),
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#F5A018",
+};
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const router = useRouter();
-  const pathname = usePathname();
   const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
-
-  useEffect(() => {
-    if (!pathname) return;
-    const normalizedPath = pathname.replace(/\/+$/, "") || "/";
-    if (!ALLOWED_ROUTES.includes(normalizedPath)) {
-      router.push("/");
-    }
-  }, [pathname, router]);
 
   return (
     <html
@@ -70,29 +127,8 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <link
-          rel="icon"
-          href="/images/HomePage/infinitechLogo.svg"
-          type="image/svg+xml"
-        />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="32x32"
-          href="/favicon-32x32.png"
-        />
-        <link
-          rel="icon"
-          type="image/png"
-          sizes="16x16"
-          href="/favicon-16x16.png"
-        />
-        <link
-          rel="apple-touch-icon"
-          sizes="180x180"
-          href="/apple-touch-icon.png"
-        />
+        <JsonLd data={buildOrganizationSchema()} />
+        <JsonLd data={buildWebSiteSchema()} />
         {gtmId ? (
           <Script
             id="gtm"
@@ -102,32 +138,13 @@ export default function RootLayout({
             }}
           />
         ) : null}
-        <Script
-          id="website-schema"
-          type="application/ld+json"
-          strategy="lazyOnload"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              name: SITE_NAME,
-              url: SITE_URL,
-            }),
-          }}
-        />
       </head>
       <body
         className={`${inter.className} ${inter.variable} ${poppins.variable} ${lato.variable}`}
         suppressHydrationWarning
       >
         <GoogleTagManagerBody />
-        <SmoothScroll />
-        <ScrollReveal />
-        <Suspense fallback={<div>Loading...</div>}>
-          <Navbar />
-          {children}
-          <FooterComponent />
-        </Suspense>
+        <ClientShell>{children}</ClientShell>
       </body>
     </html>
   );

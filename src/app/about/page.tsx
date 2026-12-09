@@ -9,33 +9,55 @@ import AboutTrainers from "@/components/about/AboutTrainers";
 import AboutVisionMission from "@/components/about/AboutVisionMission";
 import HomeFaq from "@/components/home/HomeFaq";
 import PlacementCompanies from "@/components/placement/PlacementCompanies";
-import { SITE_NAME, SITE_URL } from "@/components/Utils/constants";
+import JsonLd from "@/components/seo/JsonLd";
+import { HOME_FAQ_ITEMS } from "@/lib/faq";
+import {
+  SEO_CONFIG,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildPageMetadata,
+  canonicalUrl,
+} from "@/lib/seo";
 
-export const metadata = {
-  title: `About Us | ${SITE_NAME}`,
+export const metadata = buildPageMetadata({
+  title: "About Infinitech | Practical IT Training Institute Mumbai",
   description:
-    "Learn how Infinitech Training Institute builds industry-ready developers through practical tech training, real projects, and career-focused programmes.",
-  keywords:
-    "About Infinitech, IT training institute, career-focused courses, industry-ready developers",
-  robots: "index, follow",
-  openGraph: {
-    title: `About Us | ${SITE_NAME}`,
-    description:
-      "Building industry-ready developers through practical tech training.",
-    type: "website",
-    url: `${SITE_URL}/about`,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `About Us | ${SITE_NAME}`,
-    description:
-      "Building industry-ready developers through practical tech training.",
+    "Discover how Infinitech Training Institute transforms beginners into job-ready developers through live projects, mentorship, and built-in internships.",
+  path: "/about",
+  keywords: [
+    "About Infinitech",
+    "IT training institute Mumbai",
+    "career-focused IT courses",
+    "industry-ready developers",
+    "Mulund IT institute",
+  ],
+});
+
+const aboutPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "@id": `${canonicalUrl("/about")}#aboutpage`,
+  url: canonicalUrl("/about"),
+  name: "About Infinitech Training Institute",
+  description:
+    "Learn about Infinitech Training Institute, our trainers, vision, mission, and practical project-based approach to IT education in Mumbai.",
+  dateModified: SEO_CONFIG.lastUpdated,
+  mainEntity: {
+    "@id": `${SEO_CONFIG.siteUrl}/#organization`,
   },
 };
 
 export default function AboutPage() {
   return (
     <main className="bg-white">
+      <JsonLd data={aboutPageSchema} />
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "About Us", path: "/about" },
+        ])}
+      />
+      <JsonLd data={buildFaqSchema(HOME_FAQ_ITEMS)} />
       <AboutHero />
       <AboutStats />
       <AboutLaunchpad />
@@ -46,7 +68,6 @@ export default function AboutPage() {
       <AboutTrainers />
       <PlacementCompanies />
       <AboutLearning />
-
       <HomeFaq />
     </main>
   );

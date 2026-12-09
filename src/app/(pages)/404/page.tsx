@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Page not found | Infinitech",
-  robots: "noindex",
+  robots: { index: false, follow: false },
 };
 
 export default function Custom404Page() {

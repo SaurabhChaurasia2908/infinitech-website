@@ -24,7 +24,7 @@ export default function StartItGuides() {
             Explore Courses
             <ArrowRight className="h-4 w-4" />
           </a>
-          <a href="#demo" className="it-guide-btn it-guide-btn-secondary">
+          <a href="/contact/" className="it-guide-btn it-guide-btn-secondary">
             Talk To An Advisor- Free
             <ArrowRight className="h-4 w-4" />
           </a>

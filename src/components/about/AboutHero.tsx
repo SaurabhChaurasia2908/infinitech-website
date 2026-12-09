@@ -40,11 +40,11 @@ export default function AboutHero() {
             development skills that companies actively hire for.
           </p>
           <div className="about-hero-cta-row">
-            <a href="#demo" className="demo-btn inline-flex">
+            <a href="/contact/" className="demo-btn inline-flex">
               Book Free Demo Class
               <ArrowRight className="h-4 w-4" />
             </a>
-            <a href="#advisor" className="explore-btn">
+            <a href="/contact/" className="explore-btn">
               Talk to a Career Advisor
             </a>
           </div>

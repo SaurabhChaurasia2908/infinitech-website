@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Thank you | Infinitech",
-  robots: "noindex",
+  robots: { index: false, follow: false },
 };
 
 export default function ThankYouPage() {

@@ -1,24 +1,15 @@
 import CoursePage from "@/components/course/CoursePage";
 import { reactCourse } from "@/components/course/data/react";
-import { SITE_NAME, SITE_URL } from "@/components/Utils/constants";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: `${reactCourse.meta.title} | ${SITE_NAME}`,
+export const metadata = buildPageMetadata({
+  title: "React JS Course & Certification in Mumbai | Infinitech",
   description: reactCourse.meta.description,
+  path: `/courses/${reactCourse.slug}`,
   keywords: reactCourse.meta.keywords,
-  robots: "index, follow",
-  openGraph: {
-    title: `${reactCourse.meta.title} | ${SITE_NAME}`,
-    description: reactCourse.meta.description,
-    type: "website",
-    url: `${SITE_URL}/courses/react`,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${reactCourse.meta.title} | ${SITE_NAME}`,
-    description: reactCourse.meta.description,
-  },
-};
+  ogImage: reactCourse.hero.image,
+  ogImageAlt: reactCourse.hero.imageAlt,
+});
 
 export default function ReactCoursePage() {
   return <CoursePage course={reactCourse} />;

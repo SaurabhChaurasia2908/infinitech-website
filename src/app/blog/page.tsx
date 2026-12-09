@@ -1,33 +1,40 @@
 import BlogArticles from "@/components/blog/BlogArticles";
 import BlogHero from "@/components/blog/BlogHero";
 import HomeFaq from "@/components/home/HomeFaq";
-import { SITE_NAME, SITE_URL } from "@/components/Utils/constants";
+import JsonLd from "@/components/seo/JsonLd";
+import { HOME_FAQ_ITEMS } from "@/lib/faq";
+import {
+  buildBlogSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildPageMetadata,
+} from "@/lib/seo";
 
-export const metadata = {
-  title: `Our Blogs | ${SITE_NAME}`,
+export const metadata = buildPageMetadata({
+  title: "IT Career Blog, Tutorials & Developer Roadmaps | Infinitech",
   description:
-    "In-depth tutorials, roadmaps, tips and industry insights to help you become a better web developer.",
-  keywords:
-    "Infinitech blogs, IT tutorials, web development guides, career roadmaps",
-  robots: "index, follow",
-  openGraph: {
-    title: `Our Blogs | ${SITE_NAME}`,
-    description:
-      "Tutorials, roadmaps, tips and industry insights for aspiring web developers.",
-    type: "website",
-    url: `${SITE_URL}/blog`,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `Our Blogs | ${SITE_NAME}`,
-    description:
-      "Tutorials, roadmaps, tips and industry insights for aspiring web developers.",
-  },
-};
+    "Read practical coding tutorials, frontend and backend roadmaps, and IT career guides from Infinitech mentors to land your first software developer job.",
+  path: "/blog",
+  keywords: [
+    "Infinitech blogs",
+    "IT career roadmaps",
+    "web development tutorials",
+    "full stack developer guide",
+    "programming languages 2026",
+  ],
+});
 
 export default function BlogPage() {
   return (
     <main className="bg-white">
+      <JsonLd data={buildBlogSchema()} />
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Blog", path: "/blog" },
+        ])}
+      />
+      <JsonLd data={buildFaqSchema(HOME_FAQ_ITEMS)} />
       <BlogHero />
       <BlogArticles />
       <HomeFaq />

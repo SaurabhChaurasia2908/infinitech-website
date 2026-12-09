@@ -1,3 +1,9 @@
+"use client";
+
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, FreeMode } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/free-mode";
 import type { CoursePageContent } from "./types";
 
 function DurationClockIcon() {
@@ -72,7 +78,7 @@ export default function CourseOverview({
 
       <div className="course-overview-tools">
         <p className="course-overview-tools-label">Tools &amp; Technologies</p>
-        <ul className="course-overview-tools-grid">
+        <ul className="course-overview-tools-grid course-overview-tools-desktop">
           {overview.tools.map(({ label, iconSrc }) => (
             <li key={label} className="course-overview-tool-card">
               <span className="course-overview-tool-icon">
@@ -82,6 +88,39 @@ export default function CourseOverview({
             </li>
           ))}
         </ul>
+
+        <div className="course-overview-tools-mobile">
+          <Swiper
+            modules={[Autoplay, FreeMode]}
+            slidesPerView="auto"
+            spaceBetween={12}
+            loop
+            speed={3200}
+            freeMode={{ enabled: true, momentum: true }}
+            autoplay={{
+              delay: 0,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true,
+            }}
+            className="course-overview-tools-swiper"
+          >
+            {[...overview.tools, ...overview.tools].map(
+              ({ label, iconSrc }, index) => (
+                <SwiperSlide
+                  key={`${label}-${index}`}
+                  className="course-overview-tool-slide"
+                >
+                  <div className="course-overview-tool-card">
+                    <span className="course-overview-tool-icon">
+                      <img src={iconSrc} alt={label} width={32} height={32} />
+                    </span>
+                    <span className="course-overview-tool-name">{label}</span>
+                  </div>
+                </SwiperSlide>
+              ),
+            )}
+          </Swiper>
+        </div>
       </div>
     </section>
   );

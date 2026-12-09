@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import {
   ArrowRight,
   Award,
@@ -20,6 +23,8 @@ export default function CourseWhyChoose({
 }: {
   why: CoursePageContent["why"];
 }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+
   return (
     <section id={why.sectionId} className="page-gutter bg-white py-12 sm:py-16">
       <div className="mx-auto max-w-[820px] text-center">
@@ -34,15 +39,24 @@ export default function CourseWhyChoose({
         <div className="why-card-list">
           {why.points.map((point, index) => {
             const Icon = WHY_ICONS[point.icon];
+            const isOpen = activeIndex === index;
             return (
               <article
                 key={point.title}
-                className={`why-card${index === 0 ? " is-default-open" : ""}`}
+                className={`why-card cursor-pointer${isOpen ? " is-default-open" : ""}`}
                 tabIndex={0}
+                onClick={() => setActiveIndex(index)}
+                onMouseEnter={() => setActiveIndex(index)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    setActiveIndex(index);
+                  }
+                }}
               >
                 <div className="why-card-head">
                   <span
-                    className={`why-card-icon${point.accent ? " is-accent" : ""}`}
+                    className={`why-card-icon${isOpen ? " is-accent" : ""}`}
                   >
                     <Icon className="why-card-icon-svg" strokeWidth={1.75} />
                   </span>

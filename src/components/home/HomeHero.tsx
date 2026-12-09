@@ -62,7 +62,7 @@ export default function HomeHero() {
 
         <div className="hero-actions">
           <div className="hero-cta-row mt-0 flex flex-wrap items-center gap-[20px] lg:mt-8">
-            <a href="#demo" className="demo-btn inline-flex">
+            <a href="/contact/" className="demo-btn inline-flex">
               Book Free Demo Class
               <ArrowRight className="h-4 w-4" />
             </a>

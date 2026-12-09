@@ -8,6 +8,7 @@ import {
   Twitter,
 } from "lucide-react";
 import { SITE_NAME } from "@/components/Utils/constants";
+import { SEO_CONFIG } from "@/lib/seo";
 
 const COURSES = [
   { label: "Full Stack Development", href: "/contact/" },
@@ -82,7 +83,7 @@ export default function FooterComponent() {
             <ul className="site-footer-links">
               {SUPPORT.map((item) => (
                 <li key={item}>
-                  <a href="#demo">{item}</a>
+                  <a href="/contact/">{item}</a>
                 </li>
               ))}
             </ul>
@@ -113,19 +114,45 @@ export default function FooterComponent() {
         <div className="site-footer-bottom">
           <p>
             Copyright @ {new Date().getFullYear()} {SITE_NAME}, All rights
-            reserved.
+            reserved.{" "}
+            <span className="sr-only">
+              Last updated{" "}
+              <time dateTime={SEO_CONFIG.lastUpdated}>
+                {SEO_CONFIG.lastUpdated}
+              </time>
+            </span>
           </p>
           <div className="site-footer-social">
-            <a href="#" aria-label="Facebook">
+            <a
+              href={SEO_CONFIG.socialLinks.facebook || "#"}
+              aria-label="Facebook"
+              rel={SEO_CONFIG.socialLinks.facebook ? "noopener noreferrer" : undefined}
+              target={SEO_CONFIG.socialLinks.facebook ? "_blank" : undefined}
+            >
               <Facebook className="site-footer-social-icon" strokeWidth={1.5} />
             </a>
-            <a href="#" aria-label="Instagram">
+            <a
+              href={SEO_CONFIG.socialLinks.instagram || "#"}
+              aria-label="Instagram"
+              rel={SEO_CONFIG.socialLinks.instagram ? "noopener noreferrer" : undefined}
+              target={SEO_CONFIG.socialLinks.instagram ? "_blank" : undefined}
+            >
               <Instagram className="site-footer-social-icon" strokeWidth={1.5} />
             </a>
-            <a href="#" aria-label="Twitter">
+            <a
+              href={SEO_CONFIG.socialLinks.twitter || "#"}
+              aria-label="Twitter"
+              rel={SEO_CONFIG.socialLinks.twitter ? "noopener noreferrer" : undefined}
+              target={SEO_CONFIG.socialLinks.twitter ? "_blank" : undefined}
+            >
               <Twitter className="site-footer-social-icon" strokeWidth={1.5} />
             </a>
-            <a href="#" aria-label="LinkedIn">
+            <a
+              href={SEO_CONFIG.socialLinks.linkedin || "#"}
+              aria-label="LinkedIn"
+              rel={SEO_CONFIG.socialLinks.linkedin ? "noopener noreferrer" : undefined}
+              target={SEO_CONFIG.socialLinks.linkedin ? "_blank" : undefined}
+            >
               <Linkedin className="site-footer-social-icon" strokeWidth={1.5} />
             </a>
           </div>

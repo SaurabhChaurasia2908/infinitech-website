@@ -1,24 +1,15 @@
 import CoursePage from "@/components/course/CoursePage";
 import { angularCourse } from "@/components/course/data/angular";
-import { SITE_NAME, SITE_URL } from "@/components/Utils/constants";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: `${angularCourse.meta.title} | ${SITE_NAME}`,
+export const metadata = buildPageMetadata({
+  title: "Angular & TypeScript Course in Mumbai | Infinitech",
   description: angularCourse.meta.description,
+  path: `/courses/${angularCourse.slug}`,
   keywords: angularCourse.meta.keywords,
-  robots: "index, follow",
-  openGraph: {
-    title: `${angularCourse.meta.title} | ${SITE_NAME}`,
-    description: angularCourse.meta.description,
-    type: "website",
-    url: `${SITE_URL}/courses/angular`,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${angularCourse.meta.title} | ${SITE_NAME}`,
-    description: angularCourse.meta.description,
-  },
-};
+  ogImage: angularCourse.hero.image,
+  ogImageAlt: angularCourse.hero.imageAlt,
+});
 
 export default function AngularCoursePage() {
   return <CoursePage course={angularCourse} />;

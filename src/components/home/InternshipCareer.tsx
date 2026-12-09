@@ -76,7 +76,7 @@ export default function InternshipCareer() {
                 </li>
               ))}
             </ul>
-            <a href="#demo" className="demo-btn mt-8 inline-flex">
+            <a href="/contact/" className="demo-btn mt-8 inline-flex">
               Apply for the Internship Track
               <ArrowRight className="h-4 w-4" />
             </a>
@@ -129,7 +129,7 @@ export default function InternshipCareer() {
               ))}
             </ul>
             <a
-              href="#demo"
+              href="/placement/"
               className="demo-btn support-priority-btn inline-flex"
             >
               See Placement Records

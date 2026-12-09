@@ -1,24 +1,15 @@
 import CoursePage from "@/components/course/CoursePage";
 import { pythonCourse } from "@/components/course/data/python";
-import { SITE_NAME, SITE_URL } from "@/components/Utils/constants";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: `${pythonCourse.meta.title} | ${SITE_NAME}`,
+export const metadata = buildPageMetadata({
+  title: "Python Programming Course & Certification | Infinitech",
   description: pythonCourse.meta.description,
+  path: `/courses/${pythonCourse.slug}`,
   keywords: pythonCourse.meta.keywords,
-  robots: "index, follow",
-  openGraph: {
-    title: `${pythonCourse.meta.title} | ${SITE_NAME}`,
-    description: pythonCourse.meta.description,
-    type: "website",
-    url: `${SITE_URL}/courses/python`,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${pythonCourse.meta.title} | ${SITE_NAME}`,
-    description: pythonCourse.meta.description,
-  },
-};
+  ogImage: pythonCourse.hero.image,
+  ogImageAlt: pythonCourse.hero.imageAlt,
+});
 
 export default function PythonCoursePage() {
   return <CoursePage course={pythonCourse} />;

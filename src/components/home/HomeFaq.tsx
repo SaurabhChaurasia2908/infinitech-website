@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, Minus, Plus } from "lucide-react";
+import { HOME_FAQ_ITEMS } from "@/lib/faq";
 
 function TickIcon() {
   return (
@@ -49,43 +50,7 @@ function WhatsAppIcon() {
   );
 }
 
-const FAQ_ITEMS = [
-  {
-    question: "Does Infinitech guarantee an internship for all students?",
-    answer:
-      "Yes. Every student enrolled in any of our programmes receives a structured internship as part of their training. It is not optional, it is built in.",
-  },
-  {
-    question: "What courses does Infinitech offer?",
-    answer:
-      "We offer industry-focused programmes including Full Stack Development, Python Development, Java Development, Data Analytics, and UI/UX Design.",
-  },
-  {
-    question: "How long are the courses?",
-    answer:
-      "Most programmes run between 3 to 6 months depending on the track, with weekday and weekend batch options available.",
-  },
-  {
-    question: "Is the training available online?",
-    answer:
-      "Yes. Infinitech offers both classroom and online live batches so you can learn in the format that fits your schedule.",
-  },
-  {
-    question: "Do I need prior coding experience to join?",
-    answer:
-      "No. Our programmes are designed for beginners as well as career switchers, starting from fundamentals and progressing to real projects.",
-  },
-  {
-    question: "Which companies hire from Infinitech?",
-    answer:
-      "Our students have been placed with hiring partners across product and service companies, including major IT firms and growing startups.",
-  },
-  {
-    question: "Are EMI or installment payment options available?",
-    answer:
-      "Yes. Flexible EMI and installment plans are available so you can start learning without delaying your career goals.",
-  },
-];
+const FAQ_ITEMS = HOME_FAQ_ITEMS;
 
 const MENTOR_POINTS = [
   "Free, No-Commitment Session",
@@ -135,12 +100,12 @@ export default function HomeFaq() {
               ))}
             </ul>
             <div className="faq-cta-actions">
-              <a href="#demo" className="demo-btn inline-flex">
+              <a href="/contact/" className="demo-btn inline-flex">
                 Book Free Demo Class
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
-                href="https://wa.me/"
+                href="https://wa.me/919619404202?text=Hi%20Infinitech%2C%20I%20would%20like%20to%20know%20more%20about%20your%20courses."
                 target="_blank"
                 rel="noreferrer"
                 className="faq-whatsapp-btn"

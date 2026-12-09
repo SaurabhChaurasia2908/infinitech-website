@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { ArrowRight, Briefcase } from "lucide-react";
 
 function ShieldCheckIcon() {
@@ -148,6 +151,8 @@ const POINTS = [
 ];
 
 export default function WhyInfinitech() {
+  const [activeIndex, setActiveIndex] = useState(0);
+
   return (
     <section id="why" className="page-gutter bg-[#FFFDFB] py-12 sm:py-16">
       <div className="mx-auto max-w-[760px] text-center">
@@ -165,15 +170,24 @@ export default function WhyInfinitech() {
         <div className="why-card-list">
           {POINTS.map((point, index) => {
             const Icon = point.icon;
+            const isOpen = activeIndex === index;
             return (
               <article
                 key={point.title}
-                className={`why-card${index === 0 ? " is-default-open" : ""}`}
+                className={`why-card cursor-pointer${isOpen ? " is-default-open" : ""}`}
                 tabIndex={0}
+                onClick={() => setActiveIndex(index)}
+                onMouseEnter={() => setActiveIndex(index)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    setActiveIndex(index);
+                  }
+                }}
               >
                 <div className="why-card-head">
                   <span
-                    className={`why-card-icon${point.accent ? " is-accent" : ""}`}
+                    className={`why-card-icon${isOpen ? " is-accent" : ""}`}
                   >
                     <Icon className="why-card-icon-svg" />
                   </span>
@@ -182,7 +196,7 @@ export default function WhyInfinitech() {
                 <div className="why-card-details">
                   <div className="why-card-details-inner">
                     <p className="why-card-body">{point.body}</p>
-                    <a href="#demo" className="why-card-cta">
+                    <a href="/contact/" className="why-card-cta">
                       {point.cta}
                       <ArrowRight className="h-4 w-4" />
                     </a>

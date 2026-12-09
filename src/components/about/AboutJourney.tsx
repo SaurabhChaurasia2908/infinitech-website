@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
+import { useVisibleInterval } from "@/components/motion/useVisibleInterval";
 
 const MILESTONES = [
   {
@@ -79,6 +80,19 @@ function getVisibleCount(width: number) {
 export default function AboutJourney() {
   const [active, setActive] = useState(0);
   const [visibleCount, setVisibleCount] = useState(3);
+  const [paused, setPaused] = useState(false);
+  const [motionOk, setMotionOk] = useState(true);
+
+  const sectionRef = useVisibleInterval(
+    () => setActive((current) => (current + 1) % MILESTONES.length),
+    3500,
+    motionOk && !paused,
+  );
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (media.matches) setMotionOk(false);
+  }, []);
 
   useEffect(() => {
     const update = () => setVisibleCount(getVisibleCount(window.innerWidth));
@@ -99,17 +113,6 @@ export default function AboutJourney() {
     maxStart,
   );
 
-  const visibleMilestones = useMemo(
-    () =>
-      MILESTONES.slice(startIndex, startIndex + visibleCount).map(
-        (milestone, offset) => ({
-          ...milestone,
-          index: startIndex + offset,
-        }),
-      ),
-    [startIndex, visibleCount],
-  );
-
   const canGoPrev = active > 0;
   const canGoNext = active < MILESTONES.length - 1;
 
@@ -118,7 +121,12 @@ export default function AboutJourney() {
     setActive((value) => Math.min(MILESTONES.length - 1, value + 1));
 
   return (
-    <section className="journey-section">
+    <section
+      ref={sectionRef}
+      className="journey-section"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
       <div className="journey-inner">
         <div className="journey-header">
           <div className="journey-heading">
@@ -190,39 +198,46 @@ export default function AboutJourney() {
           </button>
         </div>
 
-        <ul
-          className={`journey-cards journey-cards-visible-${visibleCount}`}
-          style={{ ["--journey-visible" as string]: String(visibleCount) }}
-        >
-          {visibleMilestones.map((milestone) => {
-            const isActive = milestone.index === active;
-            const reached = milestone.index <= active;
-            return (
-              <li
-                key={`${milestone.year}-${milestone.title}`}
-                className={`journey-item${reached ? " is-reached" : ""}${
-                  isActive ? " is-active" : ""
-                }`}
-              >
-                <button
-                  type="button"
-                  className={`journey-card-year${
+        <div className="journey-cards-viewport">
+          <ul
+            className={`journey-cards journey-cards-visible-${visibleCount}`}
+            style={
+              {
+                ["--journey-visible"]: String(visibleCount),
+                ["--journey-start"]: String(startIndex),
+              } as CSSProperties
+            }
+          >
+            {MILESTONES.map((milestone, index) => {
+              const isActive = index === active;
+              const reached = index <= active;
+              return (
+                <li
+                  key={`${milestone.year}-${milestone.title}`}
+                  className={`journey-item${reached ? " is-reached" : ""}${
                     isActive ? " is-active" : ""
-                  }${reached ? " is-reached" : ""}`}
-                  onClick={() => setActive(milestone.index)}
-                  aria-pressed={isActive}
-                  aria-label={`${milestone.year} milestone`}
+                  }`}
                 >
-                  {milestone.year}
-                </button>
-                <article className="journey-card">
-                  <h3 className="journey-card-title">{milestone.title}</h3>
-                  <p className="journey-card-body">{milestone.description}</p>
-                </article>
-              </li>
-            );
-          })}
-        </ul>
+                  <button
+                    type="button"
+                    className={`journey-card-year${
+                      isActive ? " is-active" : ""
+                    }${reached ? " is-reached" : ""}`}
+                    onClick={() => setActive(index)}
+                    aria-pressed={isActive}
+                    aria-label={`${milestone.year} milestone`}
+                  >
+                    {milestone.year}
+                  </button>
+                  <article className="journey-card">
+                    <h3 className="journey-card-title">{milestone.title}</h3>
+                    <p className="journey-card-body">{milestone.description}</p>
+                  </article>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
     </section>
   );

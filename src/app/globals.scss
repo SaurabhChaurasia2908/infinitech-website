@@ -161,7 +161,7 @@ body {
   left: 50%;
   top: calc(100% - 4px);
   z-index: 60;
-  width: 14rem;
+  width: max-content;
   padding-top: 12px;
   transform: translateX(-50%);
   opacity: 0;
@@ -191,28 +191,97 @@ body {
 }
 
 .site-nav-courses-panel {
+  width: 540px;
   border-radius: 1rem;
   border: 1px solid #f0e7dc;
   background: #fff;
-  padding: 0.5rem;
-  box-shadow: 0 16px 40px rgba(28, 28, 28, 0.08);
+  padding: 0.75rem;
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.12);
+}
+
+.site-nav-courses-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
 }
 
 .site-nav-courses-link {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 12px;
   border-radius: 0.75rem;
-  padding: 0.625rem 0.75rem;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  color: #3a4350;
+  padding: 8px 10px;
+  color: #1e2b44;
+  text-decoration: none;
   transition:
     background-color 0.2s ease,
-    color 0.2s ease;
+    transform 0.2s ease;
 }
 
 .site-nav-courses-link:hover {
   background: #fff6ec;
-  color: #e07b00;
+  transform: translateX(2px);
+}
+
+.site-nav-courses-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid #f1ece4;
+}
+
+.site-nav-courses-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.site-nav-courses-title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #1e2b44;
+  transition: color 0.2s ease;
+}
+
+.site-nav-courses-link:hover .site-nav-courses-title {
+  color: #d98c00;
+}
+
+.site-nav-courses-sub {
+  font-size: 12px;
+  line-height: 1.35;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.site-nav-courses-footer {
+  margin-top: 8px;
+  padding: 10px 12px 4px;
+  border-top: 1px solid #f1ece4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+.site-nav-courses-footer-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  color: #d98c00;
+  text-decoration: none;
+  transition: gap 0.2s ease;
+}
+
+.site-nav-courses-footer-cta:hover {
+  gap: 8px;
 }
 
 .motion-ready .reveal-target {
@@ -1925,6 +1994,36 @@ main > section:not(:first-of-type) {
   }
 }
 
+.course-overview-tools-mobile {
+  display: none;
+  width: 100%;
+  overflow: hidden;
+}
+
+.course-overview-tools-swiper {
+  width: 100%;
+  overflow: hidden;
+  padding: 2px 0;
+}
+
+.course-overview-tools-swiper .swiper-wrapper {
+  transition-timing-function: linear !important;
+}
+
+.course-overview-tool-slide {
+  width: auto !important;
+}
+
+@media (max-width: 1023px) {
+  .course-overview-tools-desktop {
+    display: none;
+  }
+
+  .course-overview-tools-mobile {
+    display: block;
+  }
+}
+
 .curriculum-section {
   background: #fff;
   padding-top: 64px;
@@ -2533,12 +2632,33 @@ main > section:not(:first-of-type) {
 
 @media (max-width: 1023px) {
   .curriculum-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
   }
 
   .curriculum-modules,
   .curriculum-aside {
     position: static;
+    min-width: 0;
+    width: 100%;
+    padding-bottom: 0;
+  }
+
+  .curriculum-module,
+  .curriculum-module-card,
+  .curriculum-placed-card,
+  .curriculum-seat-card {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .curriculum-placed-card {
+    overflow: hidden;
+  }
+
+  .curriculum-placed-photo-wrap {
+    height: 260px;
   }
 }
 
@@ -2753,6 +2873,21 @@ main > section:not(:first-of-type) {
   background: #fff;
   box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.06);
   box-sizing: border-box;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+  cursor: pointer;
+}
+
+.placement-companies-card:hover {
+  transform: translateY(-5px);
+  border-color: #f8bd05;
+  box-shadow: 0 12px 24px -6px rgba(45, 59, 88, 0.14);
+}
+
+.placement-companies-card:hover .placement-companies-logo,
+.placement-companies-card:hover .placement-companies-wordmark {
+  transform: scale(1.06);
 }
 
 .placement-companies-logo {
@@ -2761,6 +2896,21 @@ main > section:not(:first-of-type) {
   max-width: 100%;
   aspect-ratio: 116.11 / 32;
   object-fit: contain;
+  transition: transform 0.25s ease;
+}
+
+.placement-companies-wordmark {
+  font-family: var(--font-lato), Lato, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  transition: transform 0.25s ease;
 }
 
 @media (min-width: 640px) and (max-width: 1023px) {
@@ -5920,25 +6070,41 @@ main > section:not(:first-of-type) {
   transform: scale(1.05);
 }
 
+.journey-cards-viewport {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  overflow: hidden;
+  padding: 4px 0;
+  box-sizing: border-box;
+}
+
 .journey-cards {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(var(--journey-visible, 1), minmax(0, 1fr));
+  display: flex;
+  flex-direction: row;
   gap: var(--journey-gap, 16px);
   width: 100%;
   max-width: 100%;
   margin: 0;
-  /* Align columns with timeline track (nav 44px + gap 12px on each side). */
-  padding: 0 calc(44px + 12px);
+  padding: 0;
   list-style: none;
   align-items: stretch;
   box-sizing: border-box;
+  transform: translateX(
+    calc(
+      -1 * var(--journey-start, 0) *
+        ((100% + var(--journey-gap, 16px)) / var(--journey-visible, 1))
+    )
+  );
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .journey-cards-visible-1 {
   --journey-visible: 1;
-  max-width: calc(520px + 2 * (44px + 12px));
+  max-width: 100%;
   margin-inline: auto;
 }
 
@@ -5952,11 +6118,25 @@ main > section:not(:first-of-type) {
 
 .journey-item {
   display: flex;
+  flex: 0 0
+    calc(
+      (100% - (var(--journey-visible, 1) - 1) * var(--journey-gap, 16px)) /
+        var(--journey-visible, 1)
+    );
   height: 100%;
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
   min-width: 0;
+  opacity: 0.72;
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.journey-item.is-active {
+  opacity: 1;
+  transform: translateY(-3px);
 }
 
 .journey-card-year {
@@ -5998,8 +6178,8 @@ main > section:not(:first-of-type) {
   align-items: flex-start;
   align-self: stretch;
   gap: 8px;
-  min-height: 160px;
-  height: 100%;
+  min-height: 196px;
+  height: 196px;
   padding: 16px;
   border-radius: 10px;
   border: 1px solid #2d3b58;
@@ -8547,12 +8727,12 @@ main > section:not(:first-of-type) {
     grid-template-columns: 0.92fr 1.08fr;
     gap: 48px;
     align-items: start;
+    min-height: 500px;
   }
 
   .why-visual {
-    position: sticky;
-    top: 96px;
-    align-self: start;
+    position: static;
+    align-self: center;
   }
 }
 
@@ -8808,6 +8988,13 @@ main > section:not(:first-of-type) {
   background-color: #0c1424;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='96' viewBox='0 0 168 96'%3E%3Cg fill='none' stroke='%231c2b46' stroke-width='1'%3E%3Cpath d='M84 1 L167 48 L84 95 L1 48 Z'/%3E%3Cpath d='M84 1 V95'/%3E%3Cpath d='M1 48 H167'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 168px 96px;
+}
+
+.training-works.training-works-home {
+  background-image: url("/images/HomePage/solution_option_7.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .training-works-inner {
@@ -10352,25 +10539,38 @@ main > section:not(:first-of-type) {
   }
 
   .launchpad-approach-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .launchpad-approach-card {
+    padding: 14px 8px;
+    gap: 10px;
+  }
+
+  .launchpad-approach-label {
+    font-size: 13px;
+    line-height: 18px;
   }
 
   .launchpad-callout {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 20px 16px;
-    gap: 16px;
+    flex-direction: row;
+    align-items: center;
+    padding: 16px 14px;
+    gap: 12px;
   }
 
   .launchpad-callout-media {
-    width: 112px;
-    height: 92px;
+    width: 76px;
+    height: 64px;
+    flex-shrink: 0;
   }
 
   .launchpad-callout-text,
   .launchpad-callout-emphasis {
-    font-size: 16px;
-    line-height: 26px;
+    font-size: 14px;
+    line-height: 22px;
+    text-align: left;
   }
 
   .trainers-swiper-nav {

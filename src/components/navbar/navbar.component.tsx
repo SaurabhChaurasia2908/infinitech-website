@@ -3,16 +3,51 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 
 const COURSES = [
-  { label: "Python", href: "/courses/python/" },
-  { label: "React JS", href: "/courses/react/" },
-  { label: "Angular", href: "/courses/angular/" },
-  { label: "Advanced JavaScript", href: "/courses/advjs/" },
-  { label: "AWS Cloud", href: "/courses/aws/" },
-  { label: "Node.js", href: "/courses/node/" },
-  { label: "UI / UX Design", href: "/courses/ux/" },
+  {
+    label: "Python",
+    subtitle: "Django, Flask, REST APIs",
+    href: "/courses/python/",
+    image: "/images/HomePage/python.webp",
+  },
+  {
+    label: "React JS",
+    subtitle: "Hooks, Redux, Next.js",
+    href: "/courses/react/",
+    image: "/images/HomePage/react_homepage.webp",
+  },
+  {
+    label: "Angular",
+    subtitle: "TypeScript, RxJS, SPA",
+    href: "/courses/angular/",
+    image: "/images/HomePage/angular7_homepage.webp",
+  },
+  {
+    label: "Advanced JavaScript",
+    subtitle: "ES6+, Async, DOM",
+    href: "/courses/advjs/",
+    image: "/images/HomePage/js_homepage.webp",
+  },
+  {
+    label: "AWS Cloud",
+    subtitle: "EC2, S3, Lambda, CI/CD",
+    href: "/courses/aws/",
+    image: "/images/HomePage/aws_homepage.webp",
+  },
+  {
+    label: "Node.js",
+    subtitle: "Express, MongoDB, APIs",
+    href: "/courses/node/",
+    image: "/images/HomePage/node_homepage.webp",
+  },
+  {
+    label: "UI / UX Design",
+    subtitle: "Figma, Wireframing, Prototyping",
+    href: "/courses/ux/",
+    image: "/images/HomePage/ux_homepage.webp",
+  },
 ];
 
 const LINKS = [
@@ -187,20 +222,50 @@ export default function Navbar() {
                 }`}
               >
                 <div className="site-nav-courses-panel">
-                  {COURSES.map((course) => (
+                  <div className="site-nav-courses-grid">
+                    {COURSES.map((course) => (
+                      <Link
+                        key={course.label}
+                        href={course.href}
+                        className="site-nav-courses-link"
+                        onClick={(event) => {
+                          event.currentTarget.blur();
+                          setCoursesOpen(false);
+                          setCoursesDismissed(true);
+                        }}
+                      >
+                        <img
+                          src={course.image}
+                          alt={course.label}
+                          className="site-nav-courses-thumb"
+                          loading="lazy"
+                        />
+                        <span className="site-nav-courses-meta">
+                          <span className="site-nav-courses-title">
+                            {course.label}
+                          </span>
+                          <span className="site-nav-courses-sub">
+                            {course.subtitle}
+                          </span>
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                  <div className="site-nav-courses-footer">
+                    <span>Not sure which course fits you?</span>
                     <Link
-                      key={course.label}
-                      href={course.href}
-                      className="site-nav-courses-link"
+                      href="/contact/"
+                      className="site-nav-courses-footer-cta"
                       onClick={(event) => {
                         event.currentTarget.blur();
                         setCoursesOpen(false);
                         setCoursesDismissed(true);
                       }}
                     >
-                      {course.label}
+                      Book Free Demo
+                      <ArrowRight size={14} />
                     </Link>
-                  ))}
+                  </div>
                 </div>
               </div>
             </div>
@@ -279,7 +344,7 @@ export default function Navbar() {
         </div>
 
         <div className="site-nav-drawer-inner">
-          <nav className="site-nav-drawer-links">
+          <nav className="site-nav-drawer-links" aria-label="Mobile navigation">
             <Link
               href="/"
               className={`nav-link${homeActive ? " is-active" : ""}`}
