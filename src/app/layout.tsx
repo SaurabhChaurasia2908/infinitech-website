@@ -36,7 +36,6 @@ const inter = Inter({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-inter",
-  weight: ["300", "400", "500", "600", "700"],
   preload: true,
   fallback: ["system-ui", "arial"],
 });
@@ -123,7 +122,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${poppins.variable}`}
+      className={`${inter.variable} ${poppins.variable} ${lato.variable}`}
       suppressHydrationWarning
     >
       <head>
