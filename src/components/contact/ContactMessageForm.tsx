@@ -7,24 +7,15 @@ import { useRouter } from "next/navigation";
 import PhoneInput, { CountryData } from "react-phone-input-2";
 import type { ReCAPTCHAProps } from "react-google-recaptcha";
 import { validateEmail } from "@/app/(lib)/types";
+import upcomingBatches from "@/data/upcomingBatches.json";
+import { SEO_CONFIG } from "@/lib/seo";
 
 const ReCAPTCHA = dynamic<ReCAPTCHAProps>(
   () => import("react-google-recaptcha"),
   { ssr: false },
 );
 
-const COURSES = [
-  "Full Stack Development",
-  "Data Science",
-  "Java",
-  "Python",
-  "React JS",
-  "Angular",
-  "Advanced JavaScript",
-  "AWS Cloud",
-  "Node.js",
-  "UI / UX Design",
-];
+const COURSES = upcomingBatches.map((batch) => batch.title);
 
 function SubmitArrowIcon() {
   return (
@@ -92,41 +83,68 @@ export default function ContactMessageForm() {
     setErrorMessage("");
 
     const api = process.env.NEXT_PUBLIC_API_URL;
-    if (!api) {
-      setServerError("Set NEXT_PUBLIC_API_URL before submitting.");
-      return;
-    }
+    const recipientEmail =
+      process.env.NEXT_PUBLIC_CONTACT_EMAIL || SEO_CONFIG.contact.email;
 
     try {
       setIsLoading(true);
       setServerError("");
-      const response = await fetch(api, {
-        method: "POST",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          company: course,
-          phone: phone || "N/A",
-          message: message || "Contact page enquiry",
-          type: process.env.NEXT_PUBLIC_LEAD_TYPE || "Infinitech ContactPage",
-          recaptchaToken: recaptchaValue,
-          server: process.env.NEXT_PUBLIC_SERVER,
-          duedlKey: process.env.NEXT_PUBLIC_LEAD_KEY || "INFINITECH",
-        }),
-      });
 
-      const responseData = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        throw new Error(responseData.message || "Request failed");
+      if (api) {
+        const response = await fetch(api, {
+          method: "POST",
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            company: course,
+            phone: phone || "N/A",
+            message: message || "Contact page enquiry",
+            type: process.env.NEXT_PUBLIC_LEAD_TYPE || "Infinitech ContactPage",
+            recaptchaToken: recaptchaValue,
+            server: process.env.NEXT_PUBLIC_SERVER,
+            duedlKey: process.env.NEXT_PUBLIC_LEAD_KEY || "INFINITECH",
+          }),
+        });
+
+        const responseData = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error(responseData.message || "Request failed");
+        }
+      } else {
+        const response = await fetch(
+          `https://formsubmit.co/ajax/${encodeURIComponent(recipientEmail)}`,
+          {
+            method: "POST",
+            headers: {
+              Accept: "application/json",
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              _subject: `New Infinitech Enquiry: ${course} — ${name}`,
+              _template: "table",
+              name,
+              email,
+              phone: phone || "N/A",
+              course,
+              message: message || "Contact page enquiry",
+            }),
+          },
+        );
+
+        const responseData = await response.json().catch(() => ({}));
+        if (!response.ok || responseData.success === "false") {
+          throw new Error(responseData.message || "Failed to send email");
+        }
       }
+
       router.push("/thankyou");
     } catch (error) {
       console.error("Error submitting form:", error);
-      setServerError("An unexpected error has occurred!");
+      setServerError("An unexpected error has occurred! Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -212,7 +230,7 @@ export default function ContactMessageForm() {
         <span className="contact-form-label">Your Message</span>
         <textarea
           className="contact-form-input contact-form-textarea"
-          placeholder="Enter Email Address"
+          placeholder="Enter your message"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           rows={4}

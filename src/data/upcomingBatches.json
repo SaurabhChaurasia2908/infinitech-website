@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Full Stack Development",
+    "icon": "/images/HomePage/fullStack.svg",
+    "date": "7th April 2026",
+    "mode": "Classroom/Online",
+    "seats": "6 Seats",
+    "href": "/contact/"
+  },
+  {
+    "title": "Python Development",
+    "icon": "/images/HomePage/python.svg",
+    "date": "10th April 2026",
+    "mode": "Online",
+    "seats": "6 Seats",
+    "href": "/contact/"
+  },
+  {
+    "title": "Node.js Development",
+    "icon": "/images/HomePage/nodejs.svg",
+    "date": "14th April 2026",
+    "mode": "Classroom/Online",
+    "seats": "5 Seats",
+    "href": "/contact/"
+  },
+  {
+    "title": "UI/UX Design",
+    "icon": "/images/HomePage/uiux.svg",
+    "date": "21st April 2026",
+    "mode": "Online",
+    "seats": "10 Seats",
+    "href": "/contact/"
+  }
+]

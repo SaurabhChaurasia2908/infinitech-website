@@ -1022,11 +1022,12 @@ main > section:not(:first-of-type) {
 
 .about-stat-label {
   margin-top: 8px;
-  color: #2d3b58;
-  font-family: var(--font-lato), Lato, sans-serif;
+  color: var(--Big-Stone-800, #2d3b58);
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
   font-size: 16px;
+  font-style: normal;
   font-weight: 400;
-  line-height: 1.4;
+  line-height: 24px;
 }
 
 @media (min-width: 768px) {
@@ -2727,9 +2728,9 @@ main > section:not(:first-of-type) {
 .placement-stat-divider {
   display: none;
   flex-shrink: 0;
-  width: 0;
+  width: 1px;
   height: 80px;
-  margin: 0 12px;
+  margin: 0;
   stroke-width: 1px;
   stroke: var(--Big-Stone-200, #dee2ea);
 }
@@ -2769,11 +2770,12 @@ main > section:not(:first-of-type) {
 
 .placement-stat-label {
   margin: 0;
-  color: #737373;
+  color: var(--Big-Stone-800, #2d3b58);
   font-family: var(--font-inter), Inter, system-ui, sans-serif;
-  font-size: 14px;
+  font-size: 16px;
+  font-style: normal;
   font-weight: 400;
-  line-height: 1.45;
+  line-height: 24px;
 }
 
 .placement-stat-icon {

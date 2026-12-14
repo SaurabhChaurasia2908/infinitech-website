@@ -1,4 +1,14 @@
 import { ArrowRight } from "lucide-react";
+import upcomingBatches from "@/data/upcomingBatches.json";
+
+type UpcomingBatch = {
+  title: string;
+  icon: string;
+  date: string;
+  mode: string;
+  seats: string;
+  href?: string;
+};
 
 function CalendarIcon() {
   return (
@@ -112,36 +122,7 @@ function UsersIcon() {
   );
 }
 
-const BATCHES = [
-  {
-    title: "Full Stack Development",
-    icon: "/images/HomePage/fullStack.svg",
-    date: "7th April 2026",
-    mode: "Classroom",
-    seats: "6 Seats",
-  },
-  {
-    title: "Python Development",
-    icon: "/images/HomePage/python.svg",
-    date: "10th April 2026",
-    mode: "Online",
-    seats: "6 Seats",
-  },
-  {
-    title: "Data Analytics",
-    icon: "/images/HomePage/dataAnalytics.svg",
-    date: "14th April 2026",
-    mode: "Classroom",
-    seats: "5 Seats",
-  },
-  {
-    title: "UI/UX Design",
-    icon: "/images/HomePage/uiux.svg",
-    date: "21st April 2026",
-    mode: "Online",
-    seats: "10 Seats",
-  },
-];
+const BATCHES: UpcomingBatch[] = upcomingBatches;
 
 export default function UpcomingBatchSchedule() {
   return (
@@ -179,7 +160,7 @@ export default function UpcomingBatchSchedule() {
               <span>{batch.seats}</span>
             </div>
 
-            <a href="/contact/" className="batch-reserve">
+            <a href={batch.href || "/contact/"} className="batch-reserve">
               Reserve seat
               <ArrowRight className="h-4 w-4" />
             </a>
