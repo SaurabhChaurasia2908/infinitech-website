@@ -29,7 +29,38 @@ const COMPANY = [
   { label: "Blog", href: "/blog/" },
 ];
 
-const SUPPORT = ["FAQ", "Student Login", "Privacy Policy", "Terms of Use"];
+const SUPPORT = [
+  { label: "FAQ", href: "/#faq" },
+  { label: "Privacy Policy", href: "/privacy/" },
+  { label: "Terms of Use", href: "/terms/" },
+];
+
+const SOCIAL = [
+  { label: "Facebook", href: SEO_CONFIG.socialLinks.facebook, Icon: Facebook },
+  { label: "Instagram", href: SEO_CONFIG.socialLinks.instagram, Icon: Instagram },
+  { label: "Twitter", href: SEO_CONFIG.socialLinks.twitter, Icon: Twitter },
+  { label: "LinkedIn", href: SEO_CONFIG.socialLinks.linkedin, Icon: Linkedin },
+].filter((item) => Boolean(item.href));
+
+function SocialLinks() {
+  if (SOCIAL.length === 0) return null;
+
+  return (
+    <div className="site-footer-social">
+      {SOCIAL.map(({ label, href, Icon }) => (
+        <a
+          key={label}
+          href={href}
+          aria-label={label}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <Icon className="site-footer-social-icon" strokeWidth={1.5} />
+        </a>
+      ))}
+    </div>
+  );
+}
 
 function FooterLogo() {
   return (
@@ -82,8 +113,8 @@ export default function FooterComponent() {
             <h3 className="site-footer-heading">Support</h3>
             <ul className="site-footer-links">
               {SUPPORT.map((item) => (
-                <li key={item}>
-                  <a href="/contact/">{item}</a>
+                <li key={item.label}>
+                  <a href={item.href}>{item.label}</a>
                 </li>
               ))}
             </ul>
@@ -122,40 +153,7 @@ export default function FooterComponent() {
               </time>
             </span>
           </p>
-          <div className="site-footer-social">
-            <a
-              href={SEO_CONFIG.socialLinks.facebook || "#"}
-              aria-label="Facebook"
-              rel={SEO_CONFIG.socialLinks.facebook ? "noopener noreferrer" : undefined}
-              target={SEO_CONFIG.socialLinks.facebook ? "_blank" : undefined}
-            >
-              <Facebook className="site-footer-social-icon" strokeWidth={1.5} />
-            </a>
-            <a
-              href={SEO_CONFIG.socialLinks.instagram || "#"}
-              aria-label="Instagram"
-              rel={SEO_CONFIG.socialLinks.instagram ? "noopener noreferrer" : undefined}
-              target={SEO_CONFIG.socialLinks.instagram ? "_blank" : undefined}
-            >
-              <Instagram className="site-footer-social-icon" strokeWidth={1.5} />
-            </a>
-            <a
-              href={SEO_CONFIG.socialLinks.twitter || "#"}
-              aria-label="Twitter"
-              rel={SEO_CONFIG.socialLinks.twitter ? "noopener noreferrer" : undefined}
-              target={SEO_CONFIG.socialLinks.twitter ? "_blank" : undefined}
-            >
-              <Twitter className="site-footer-social-icon" strokeWidth={1.5} />
-            </a>
-            <a
-              href={SEO_CONFIG.socialLinks.linkedin || "#"}
-              aria-label="LinkedIn"
-              rel={SEO_CONFIG.socialLinks.linkedin ? "noopener noreferrer" : undefined}
-              target={SEO_CONFIG.socialLinks.linkedin ? "_blank" : undefined}
-            >
-              <Linkedin className="site-footer-social-icon" strokeWidth={1.5} />
-            </a>
-          </div>
+          <SocialLinks />
         </div>
       </div>
     </footer>

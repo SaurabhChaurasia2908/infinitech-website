@@ -133,7 +133,8 @@ export const angularCourse: CoursePageContent = {
       },
     ],
     seatMeta: [
-      { label: "Start Date", value: "Rolling Batches", icon: "calendar" },
+      { label: "Next Batch", value: "15th January 2027", icon: "calendar" },
+      { label: "Course Fee", value: "Shared on counselling · EMI available", icon: "fee" },
       { label: "Duration", value: "40-45 Hours", icon: "clock" },
       { label: "Schedule", value: "Weekday / Weekend", icon: "calendar" },
       { label: "Mode", value: "Online / Offline", icon: "laptop" },
@@ -199,7 +200,7 @@ export const angularCourse: CoursePageContent = {
       {
         icon: "award",
         title: "Career-Centric Coaching & Certification",
-        body: "Structured guidance, mentor feedback, and a professional certificate that strengthens your career profile.",
+        body: "Angular mentors review your TypeScript modules, reactive forms, and RxJS streams before the certificate is issued.",
         accent: true,
       },
       {
@@ -210,12 +211,12 @@ export const angularCourse: CoursePageContent = {
       {
         icon: "briefcase",
         title: "Expert Placement Cell",
-        body: "Get resume support, mock interviews, and hiring assistance from a dedicated placement cell.",
+        body: "Placement practice is an Angular screen: a service, a route guard, and a form error you have to explain.",
       },
       {
         icon: "sparkles",
         title: "Confidence Building",
-        body: "Practice speaking, problem-solving, and interviewing until you feel ready for every opportunity.",
+        body: "You walk through dependency injection and a failing HTTP call, which is how Angular interviews usually start.",
       },
     ],
     image: "/images/Course/angular/angular.webp",

@@ -3,8 +3,8 @@ import { Fragment } from "react";
 const STATS = [
   { value: "10,000", suffix: "+", label: "Students Trained" },
   { value: "1000", suffix: "+", label: "Career Transformations" },
-  { value: "15", suffix: "+", label: "Years of Training Excellence" },
-  { value: "25", suffix: "+", label: "Industry-Focused Courses" },
+  { value: "8", suffix: "+", label: "Years Since 2018" },
+  { value: "12", suffix: "+", label: "Industry-Focused Courses" },
 ];
 
 function StatDivider() {

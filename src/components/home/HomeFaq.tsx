@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, Minus, Plus } from "lucide-react";
-import { HOME_FAQ_ITEMS } from "@/lib/faq";
+import { HOME_FAQ_ITEMS, type FaqItem } from "@/lib/faq";
 
 function TickIcon() {
   return (
@@ -50,19 +50,25 @@ function WhatsAppIcon() {
   );
 }
 
-const FAQ_ITEMS = HOME_FAQ_ITEMS;
-
 const MENTOR_POINTS = [
   "Free, No-Commitment Session",
   "One-on-One With a Real Trainer",
   "Response Within 24 Hours",
 ];
 
-export default function HomeFaq() {
+export default function HomeFaq({
+  items = HOME_FAQ_ITEMS,
+}: {
+  items?: FaqItem[];
+}) {
   const [openIndex, setOpenIndex] = useState(0);
 
+  useEffect(() => {
+    setOpenIndex(0);
+  }, [items]);
+
   return (
-    <section className="faq-section page-gutter">
+    <section id="faq" className="faq-section page-gutter">
       <div className="faq-layout">
         <div className="faq-aside">
           <div className="faq-heading">
@@ -79,7 +85,7 @@ export default function HomeFaq() {
           <div className="faq-cta-card">
             <img
               src="/images/HomePage/questionMark.svg"
-              alt=""
+              alt="Question mark"
               width={56}
               height={56}
               className="faq-cta-badge"
@@ -118,7 +124,7 @@ export default function HomeFaq() {
         </div>
 
         <div className="faq-list">
-          {FAQ_ITEMS.map((item, index) => {
+          {items.map((item, index) => {
             const isOpen = openIndex === index;
             return (
               <div

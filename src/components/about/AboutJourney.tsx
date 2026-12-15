@@ -5,28 +5,10 @@ import { useVisibleInterval } from "@/components/motion/useVisibleInterval";
 
 const MILESTONES = [
   {
-    year: "2010",
+    year: "2018",
     title: "Started Our Journey",
     description:
-      "Started as a specialized PHP and web development training institute in Mumbai with a vision to provide practical coding education.",
-  },
-  {
-    year: "2012",
-    title: "Expanded Our Curriculum",
-    description:
-      "Expanded curriculum to include CMS platforms, MySQL, JavaScript, and advanced backend development.",
-  },
-  {
-    year: "2013",
-    title: "Introduced Real-World Learning",
-    description:
-      "Introduced live project-based learning and placement assistance programs.",
-  },
-  {
-    year: "2016",
-    title: "Scaled Across Centres",
-    description:
-      "Expanded training centres and strengthened industry partnerships to help more students become job-ready.",
+      "Founded Infinitech in Mulund West, Mumbai, to teach practical web development instead of theory-only classes.",
   },
   {
     year: "2019",
@@ -35,10 +17,22 @@ const MILESTONES = [
       "Built structured mentorship, interview preparation, and portfolio reviews into every programme.",
   },
   {
+    year: "2021",
+    title: "Classroom and Live Online",
+    description:
+      "Ran the same project-based curriculum in the Mulund classroom and in weekday and weekend live online batches.",
+  },
+  {
     year: "2023",
     title: "Modern Stack & AI Skills",
     description:
       "Added modern full-stack tracks and AI-assisted coding foundations to keep learners industry-aligned.",
+  },
+  {
+    year: "2026",
+    title: "10,000+ Students Trained",
+    description:
+      "Crossed 10,000 students trained, with 500+ students placed through 500+ hiring partners.",
   },
 ];
 

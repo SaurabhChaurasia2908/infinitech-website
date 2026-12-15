@@ -1,7 +1,7 @@
 import HomeFaq from "@/components/home/HomeFaq";
 import PlacementStats from "@/components/placement/PlacementStats";
 import JsonLd from "@/components/seo/JsonLd";
-import { HOME_FAQ_ITEMS } from "@/lib/faq";
+import { COURSE_FAQ_ITEMS } from "@/lib/faq";
 import {
   buildBreadcrumbSchema,
   buildCourseSchema,
@@ -16,6 +16,8 @@ import CourseWhyChoose from "./CourseWhyChoose";
 import type { CoursePageContent } from "./types";
 
 export default function CoursePage({ course }: { course: CoursePageContent }) {
+  const faqs = COURSE_FAQ_ITEMS[course.slug] ?? [];
+
   return (
     <main className="bg-white">
       <JsonLd data={buildCourseSchema(course)} />
@@ -25,14 +27,14 @@ export default function CoursePage({ course }: { course: CoursePageContent }) {
           { name: course.meta.title, path: `/courses/${course.slug}` },
         ])}
       />
-      <JsonLd data={buildFaqSchema(HOME_FAQ_ITEMS)} />
+      <JsonLd data={buildFaqSchema(faqs)} />
       <CourseHero hero={course.hero} />
       <PlacementStats />
       <CourseOverview overview={course.overview} />
       <CourseCurriculum curriculum={course.curriculum} />
       <CourseTrainingWorks training={course.training} />
       <CourseWhyChoose why={course.why} />
-      <HomeFaq />
+      <HomeFaq items={faqs} />
       <CourseFooterCta footerCta={course.footerCta} />
     </main>
   );

@@ -219,8 +219,7 @@ export default function Programmes() {
                       >
                         <img
                           src={tag.icon}
-                          alt=""
-                          aria-hidden="true"
+                          alt={`${tag.label} icon`}
                           className="h-3.5 w-3.5 object-contain"
                         />
                         {tag.label}

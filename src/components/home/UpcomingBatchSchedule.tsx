@@ -140,7 +140,7 @@ export default function UpcomingBatchSchedule() {
           <article key={batch.title} className="batch-row">
             <div className="batch-course">
               <span className="batch-course-icon">
-                <img src={batch.icon} alt="" width={32} height={32} />
+                <img src={batch.icon} alt={`${batch.title} icon`} width={32} height={32} />
               </span>
               <h3 className="batch-course-title">{batch.title}</h3>
             </div>

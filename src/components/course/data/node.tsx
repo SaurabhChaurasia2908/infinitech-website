@@ -139,7 +139,8 @@ export const nodeCourse: CoursePageContent = {
       },
     ],
     seatMeta: [
-      { label: "Start Date", value: "Rolling Batches", icon: "calendar" },
+      { label: "Next Batch", value: "12th January 2027", icon: "calendar" },
+      { label: "Course Fee", value: "Shared on counselling · EMI available", icon: "fee" },
       { label: "Duration", value: "40-45 Hours", icon: "clock" },
       { label: "Schedule", value: "Weekday / Weekend", icon: "calendar" },
       { label: "Mode", value: "Online / Offline", icon: "laptop" },
@@ -205,7 +206,7 @@ export const nodeCourse: CoursePageContent = {
       {
         icon: "award",
         title: "Career-Centric Coaching & Certification",
-        body: "Structured guidance, mentor feedback, and a professional certificate that strengthens your career profile.",
+        body: "Node mentors check your Express routes, validation, and JWT flow, and the certificate follows a working API.",
         accent: true,
       },
       {
@@ -216,12 +217,12 @@ export const nodeCourse: CoursePageContent = {
       {
         icon: "briefcase",
         title: "Expert Placement Cell",
-        body: "Get resume support, mock interviews, and hiring assistance from a dedicated placement cell.",
+        body: "Mocks ask you to add a field to an API and say what status code a bad request should return.",
       },
       {
         icon: "sparkles",
         title: "Confidence Building",
-        body: "Practice speaking, problem-solving, and interviewing until you feel ready for every opportunity.",
+        body: "You trace one request from the route to the database and explain where a password is hashed.",
       },
     ],
     image: "/images/Course/node/nodeCert.webp",

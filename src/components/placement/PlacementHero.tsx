@@ -31,10 +31,9 @@ export default function PlacementHero() {
             <span className="placement-hero-title-accent">Success</span>
           </h1>
           <p className="placement-hero-copy">
-            Infinitech Training Institute has empowered many students since
-            2008. Turning learning into careers. Most of the students from our
-            latest batch were placed within 90 days after completing the
-            program
+            Infinitech Training Institute has trained students since 2018.
+            Turning learning into careers. Placement support starts after the
+            internship and project work are complete.
           </p>
           <div className="placement-hero-cta-row">
             <a href="/contact/" className="demo-btn placement-hero-btn">
@@ -49,7 +48,7 @@ export default function PlacementHero() {
             <RatingStars />
             <span className="placement-hero-rating-score">4.3</span>
             <span className="placement-hero-rating-text">
-              850+ Google reviews across all centres
+              550+ Google reviews across all centres
             </span>
           </div>
         </div>

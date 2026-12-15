@@ -219,6 +219,15 @@ function HighlightIcon({
   return <CertIcon />;
 }
 
+function FeeIcon() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3" y="6" width="18" height="12" rx="2" stroke="#2D3B58" strokeWidth="1.5" />
+      <path d="M7 12h10M12 9.5v5" stroke="#2D3B58" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 function MetaIcon({
   type,
 }: {
@@ -226,6 +235,7 @@ function MetaIcon({
 }) {
   if (type === "calendar") return <CalendarIcon />;
   if (type === "clock") return <ClockIcon />;
+  if (type === "fee") return <FeeIcon />;
   return <LaptopIcon />;
 }
 
@@ -456,7 +466,12 @@ export default function CourseCurriculum({
 
                 <p className="curriculum-privacy">
                   <PrivacyShield />
-                  No Spam, 100% Privacy
+                  <span>
+                    Your name, phone, and email are used only to reply.{" "}
+                    <a href="/privacy/">Privacy Policy</a>
+                    {" · "}
+                    <a href="/terms/">Terms</a>
+                  </span>
                 </p>
               </div>
             </form>

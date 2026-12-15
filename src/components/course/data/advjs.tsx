@@ -136,7 +136,8 @@ export const advjsCourse: CoursePageContent = {
       },
     ],
     seatMeta: [
-      { label: "Start Date", value: "Rolling Batches", icon: "calendar" },
+      { label: "Next Batch", value: "18th January 2027", icon: "calendar" },
+      { label: "Course Fee", value: "Shared on counselling · EMI available", icon: "fee" },
       { label: "Duration", value: "30-35 Hours", icon: "clock" },
       { label: "Schedule", value: "Weekday / Weekend", icon: "calendar" },
       { label: "Mode", value: "Online / Offline", icon: "laptop" },
@@ -202,7 +203,7 @@ export const advjsCourse: CoursePageContent = {
       {
         icon: "award",
         title: "Career-Centric Coaching & Certification",
-        body: "Structured guidance, mentor feedback, and a professional certificate that strengthens your career profile.",
+        body: "Mentors ask you to predict a closure or a Promise chain before they sign the JavaScript certificate.",
         accent: true,
       },
       {
@@ -213,12 +214,12 @@ export const advjsCourse: CoursePageContent = {
       {
         icon: "briefcase",
         title: "Expert Placement Cell",
-        body: "Get resume support, mock interviews, and hiring assistance from a dedicated placement cell.",
+        body: "Interview drills use real JavaScript questions: this, async bugs, and a DOM update that runs twice.",
       },
       {
         icon: "sparkles",
         title: "Confidence Building",
-        body: "Practice speaking, problem-solving, and interviewing until you feel ready for every opportunity.",
+        body: "You explain event loop order out loud, because that is the question that follows a JavaScript coding task.",
       },
     ],
     image: "/images/Course/advJs/javascriptCert.webp",

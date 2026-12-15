@@ -6,7 +6,7 @@ import PlacementHero from "@/components/placement/PlacementHero";
 import PlacementStats from "@/components/placement/PlacementStats";
 import PlacementStudents from "@/components/placement/PlacementStudents";
 import JsonLd from "@/components/seo/JsonLd";
-import { HOME_FAQ_ITEMS } from "@/lib/faq";
+import { PLACEMENT_FAQ_ITEMS } from "@/lib/faq";
 import {
   SEO_CONFIG,
   buildBreadcrumbSchema,
@@ -53,13 +53,13 @@ export default function PlacementPage() {
           { name: "Placement", path: "/placement" },
         ])}
       />
-      <JsonLd data={buildFaqSchema(HOME_FAQ_ITEMS)} />
+      <JsonLd data={buildFaqSchema(PLACEMENT_FAQ_ITEMS)} />
       <PlacementHero />
       <PlacementStats />
       <PlacementCompanies />
       <PlacementCellWorks />
       <PlacementStudents />
-      <HomeFaq />
+      <HomeFaq items={PLACEMENT_FAQ_ITEMS} />
       <CareerResources />
     </main>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { CoursePageContent } from "@/components/course/types";
 import type { FaqItem } from "@/lib/faq";
+import { BLOG_POSTS } from "@/data/blogPosts";
 import { SITE_NAME, SITE_URL } from "@/components/Utils/constants";
 
 /**
@@ -10,13 +11,11 @@ import { SITE_NAME, SITE_URL } from "@/components/Utils/constants";
 export const SEO_CONFIG = {
   siteName: SITE_NAME,
   legalName: "Infinitech Training Institute",
-  // TODO: Set NEXT_PUBLIC_SITE_URL in your production environment (e.g., https://www.infinitech.in)
   siteUrl: SITE_URL.replace(/\/+$/, ""),
   locale: "en_IN",
   language: "en-IN",
   foundingDate: "2018",
-  // TODO: Update whenever major site content is refreshed (ISO 8601 date)
-  lastUpdated: "2026-12-09",
+  lastUpdated: "2026-12-15",
   // TODO: Replace with a dedicated 1200x630 Open Graph PNG/JPG image (e.g., /images/og-default.jpg)
   defaultOgImage: "/images/HomePage/homepageBanner.webp",
   defaultOgImageWidth: 1200,
@@ -383,63 +382,6 @@ export function buildFounderPersonSchema() {
   };
 }
 
-export const BLOG_POSTS_META = [
-  {
-    title: "Best Programming Languages to Learn in 2026",
-    description:
-      "A practical guide to choosing the right language based on your career goals.",
-    image: "/images/HomePage/bestProgramming.webp",
-    category: "Career Roadmap",
-    datePublished: "2026-01-15",
-    dateModified: SEO_CONFIG.lastUpdated,
-  },
-  {
-    title: "Full Stack Developer Career Guide Everything You Need to Know",
-    description:
-      "From skills to salary what it takes to build a career in full stack development.",
-    image: "/images/HomePage/fullStackBlogs.webp",
-    category: "Full Stack",
-    datePublished: "2026-02-04",
-    dateModified: SEO_CONFIG.lastUpdated,
-  },
-  {
-    title: "How to Get Your First IT Job With No Experience",
-    description:
-      "Step-by-step advice for freshers and career switchers entering the IT industry.",
-    image: "/images/HomePage/job.webp",
-    category: "Career Roadmap",
-    datePublished: "2026-02-20",
-    dateModified: SEO_CONFIG.lastUpdated,
-  },
-  {
-    title: "Frontend Roadmap for Beginners",
-    description:
-      "HTML, CSS, JavaScript and React fundamentals to build modern web interfaces.",
-    image: "/images/HomePage/bestProgramming.webp",
-    category: "Frontend",
-    datePublished: "2026-03-10",
-    dateModified: SEO_CONFIG.lastUpdated,
-  },
-  {
-    title: "Backend Essentials Every Developer Should Know",
-    description:
-      "APIs, databases and server concepts explained for aspiring backend engineers.",
-    image: "/images/HomePage/fullStackBlogs.webp",
-    category: "Backend",
-    datePublished: "2026-04-02",
-    dateModified: SEO_CONFIG.lastUpdated,
-  },
-  {
-    title: "Building Projects That Get You Hired",
-    description:
-      "How to structure portfolio projects that impress recruiters and hiring managers.",
-    image: "/images/HomePage/job.webp",
-    category: "Full Stack",
-    datePublished: "2026-04-18",
-    dateModified: SEO_CONFIG.lastUpdated,
-  },
-] as const;
-
 export function buildBlogSchema() {
   const url = canonicalUrl("/blog");
   return {
@@ -454,14 +396,15 @@ export function buildBlogSchema() {
     publisher: {
       "@id": `${SEO_CONFIG.siteUrl}/#organization`,
     },
-    blogPost: BLOG_POSTS_META.map((post) => ({
+    blogPost: BLOG_POSTS.map((post) => ({
       "@type": "BlogPosting",
       headline: post.title,
       description: post.description,
       image: absoluteAssetUrl(post.image),
       articleSection: post.category,
       datePublished: post.datePublished,
-      dateModified: post.dateModified,
+      dateModified: SEO_CONFIG.lastUpdated,
+      url: canonicalUrl(`/blog/${post.slug}`),
       author: {
         "@type": "Person",
         name: SEO_CONFIG.founder.name,
@@ -470,7 +413,7 @@ export function buildBlogSchema() {
       publisher: {
         "@id": `${SEO_CONFIG.siteUrl}/#organization`,
       },
-      mainEntityOfPage: url,
+      mainEntityOfPage: canonicalUrl(`/blog/${post.slug}`),
     })),
   };
 }

@@ -223,7 +223,8 @@ export const pythonCourse: CoursePageContent = {
       },
     ],
     seatMeta: [
-      { label: "Start Date", value: "10th April 2024", icon: "calendar" },
+      { label: "Next Batch", value: "8th January 2027", icon: "calendar" },
+      { label: "Course Fee", value: "Shared on counselling · EMI available", icon: "fee" },
       { label: "Duration", value: "35-40 Hours", icon: "clock" },
       { label: "Schedule", value: "Weekday", icon: "calendar" },
       { label: "Mode", value: "Online", icon: "laptop" },
@@ -289,7 +290,7 @@ export const pythonCourse: CoursePageContent = {
       {
         icon: "award",
         title: "Career-Centric Coaching & Certification",
-        body: "Structured guidance, mentor feedback, and a professional certificate that strengthens your career profile.",
+        body: "Python mentors review your scripts line by line and sign off a certificate only after the automation and API projects run.",
         accent: true,
       },
       {
@@ -300,12 +301,12 @@ export const pythonCourse: CoursePageContent = {
       {
         icon: "briefcase",
         title: "Expert Placement Cell",
-        body: "Get resume support, mock interviews, and hiring assistance from a dedicated placement cell.",
+        body: "Mocks focus on Python developer and automation interviews: explaining a script, an API call, and a bug you fixed.",
       },
       {
         icon: "sparkles",
         title: "Confidence Building",
-        body: "Practice speaking, problem-solving, and interviewing until you feel ready for every opportunity.",
+        body: "You demo your Python project aloud, including what broke when the spreadsheet or email step failed.",
       },
     ],
     image: "/images/Course/python/certification.webp",

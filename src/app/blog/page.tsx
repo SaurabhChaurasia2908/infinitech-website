@@ -2,7 +2,7 @@ import BlogArticles from "@/components/blog/BlogArticles";
 import BlogHero from "@/components/blog/BlogHero";
 import HomeFaq from "@/components/home/HomeFaq";
 import JsonLd from "@/components/seo/JsonLd";
-import { HOME_FAQ_ITEMS } from "@/lib/faq";
+import { BLOG_FAQ_ITEMS } from "@/lib/faq";
 import {
   buildBlogSchema,
   buildBreadcrumbSchema,
@@ -34,10 +34,10 @@ export default function BlogPage() {
           { name: "Blog", path: "/blog" },
         ])}
       />
-      <JsonLd data={buildFaqSchema(HOME_FAQ_ITEMS)} />
+      <JsonLd data={buildFaqSchema(BLOG_FAQ_ITEMS)} />
       <BlogHero />
       <BlogArticles />
-      <HomeFaq />
+      <HomeFaq items={BLOG_FAQ_ITEMS} />
     </main>
   );
 }

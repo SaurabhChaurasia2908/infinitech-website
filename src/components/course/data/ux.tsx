@@ -133,7 +133,8 @@ export const uxCourse: CoursePageContent = {
       },
     ],
     seatMeta: [
-      { label: "Start Date", value: "Rolling Batches", icon: "calendar" },
+      { label: "Next Batch", value: "19th January 2027", icon: "calendar" },
+      { label: "Course Fee", value: "Shared on counselling · EMI available", icon: "fee" },
       { label: "Duration", value: "35-40 Hours", icon: "clock" },
       { label: "Schedule", value: "Weekday / Weekend", icon: "calendar" },
       { label: "Mode", value: "Online / Offline", icon: "laptop" },
@@ -199,7 +200,7 @@ export const uxCourse: CoursePageContent = {
       {
         icon: "award",
         title: "Career-Centric Coaching & Certification",
-        body: "Structured guidance, mentor feedback, and a professional certificate that strengthens your career profile.",
+        body: "Design mentors critique the case study narrative, not only the frames, before the UI/UX certificate is signed.",
         accent: true,
       },
       {
@@ -210,12 +211,12 @@ export const uxCourse: CoursePageContent = {
       {
         icon: "briefcase",
         title: "Expert Placement Cell",
-        body: "Get portfolio support, mock interviews, and hiring assistance from a dedicated placement cell.",
+        body: "The placement cell rehearses your case study with you and sends the prototype link only after that review.",
       },
       {
         icon: "sparkles",
         title: "Confidence Building",
-        body: "Practice speaking, critique, and interviewing until you feel ready for every opportunity.",
+        body: "You defend a layout decision and a user quote from research, which is how design interviews are scored.",
       },
     ],
     image: "/images/Course/ux/uxCertificate.webp",

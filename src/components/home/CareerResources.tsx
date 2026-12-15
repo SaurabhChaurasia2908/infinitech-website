@@ -1,22 +1,12 @@
 import { ArrowRight } from "lucide-react";
+import { BLOG_POSTS } from "@/data/blogPosts";
 
-const ARTICLES = [
-  {
-    title: "Best Programming Languages to Learn in 2026",
-    body: "A practical guide to choosing the right language based on your career goals.",
-    image: "/images/HomePage/bestProgramming.webp",
-  },
-  {
-    title: "Full Stack Developer Career Guide Everything You Need to Know",
-    body: "From skills to salary what it takes to build a career in full stack development.",
-    image: "/images/HomePage/fullStackBlogs.webp",
-  },
-  {
-    title: "How to Get Your First IT Job With No Experience",
-    body: "Step-by-step advice for freshers and career switchers entering the IT industry.",
-    image: "/images/HomePage/job.webp",
-  },
-];
+const ARTICLES = BLOG_POSTS.slice(0, 3).map((post) => ({
+  title: post.title,
+  body: post.description,
+  image: post.image,
+  href: `/blog/${post.slug}/`,
+}));
 
 export default function CareerResources() {
   return (
@@ -41,7 +31,7 @@ export default function CareerResources() {
             <div className="resources-card-copy">
               <h3 className="resources-card-title">{article.title}</h3>
               <p className="resources-card-body">{article.body}</p>
-              <a href="/blog/" className="resources-card-btn">
+              <a href={article.href} className="resources-card-btn">
                 View Article
                 <ArrowRight className="h-4 w-4" />
               </a>

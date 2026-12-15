@@ -194,7 +194,7 @@ export default function AboutTrainers() {
                           key={`${trainer.name}-${item.label}`}
                           className="trainer-stack-item"
                         >
-                          <img src={item.icon} alt="" aria-hidden="true" />
+                          <img src={item.icon} alt={`${item.label} icon`} />
                           <span>{item.label}</span>
                         </li>
                       ))}

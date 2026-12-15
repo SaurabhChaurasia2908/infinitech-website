@@ -14,7 +14,7 @@ export type CourseHighlight = {
 export type CourseSeatMeta = {
   label: string;
   value: string;
-  icon: "calendar" | "clock" | "laptop";
+  icon: "calendar" | "clock" | "laptop" | "fee";
 };
 
 export type CourseAudienceIcon =

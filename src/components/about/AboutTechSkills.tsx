@@ -321,7 +321,7 @@ export default function AboutTechSkills() {
                     <li key={skill.label} className="tech-skills-pill">
                       <Image
                         src={skill.icon}
-                        alt=""
+                        alt={`${skill.label} icon`}
                         width={18}
                         height={18}
                         className="tech-skills-pill-icon"
@@ -348,7 +348,7 @@ export default function AboutTechSkills() {
                 <li key={skill.label} className="tech-skills-pill">
                   <Image
                     src={skill.icon}
-                    alt=""
+                    alt={`${skill.label} icon`}
                     width={18}
                     height={18}
                     className="tech-skills-pill-icon"

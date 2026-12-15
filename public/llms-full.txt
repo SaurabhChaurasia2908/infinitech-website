@@ -2,16 +2,14 @@
 
 > Infinitech Training Institute is a practical, career-focused IT training institute located in Mulund West, Mumbai, India. Founded in 2018 by Jigar Pandya, Infinitech trains beginners, college students, graduates, and career switchers through hands-on coding projects, a built-in guaranteed internship, and placement assistance with 500+ hiring partners.
 
-<!-- TODO: Replace https://infinitech.in with your production domain URL if different -->
-
-**Last Updated:** 2026-12-09
+**Last Updated:** 2026-12-15
 
 ---
 
 ## 1. Organization Overview & Key Facts
 
 - **Official Name:** Infinitech Training Institute (also known as Infinitech)
-- **Founded:** 2010
+- **Founded:** 2018
 - **Founder & Lead Mentor:** Jigar Pandya (18+ years industry experience, 7,000+ students mentored, C-DAC Web Department Module Lead)
 - **Location:** Office No. 1205, 12th Floor, Manisha Corporate Park, M.G. Road, Opp. Mulund Station, Mulund West, Mumbai, Maharashtra 400080, India
 - **Delivery Formats:** Classroom training (Mumbai) and Live Online instructor-led batches (weekday & weekend schedules)
@@ -29,9 +27,9 @@
 ## 2. Leadership & E-E-A-T Credentials
 
 ### Jigar Pandya — Founder & Lead Mentor
-- **URL:** https://infinitech.in/meet-jigar/
+- **URL:** https://infinitech-website-sigma.vercel.app/meet-jigar/
 - **Experience:** 18+ years in software engineering, technical mentoring, and IT consulting.
-- **Impact:** Personally mentored 7,000+ students and working professionals and helped place 1,200+ candidates in the IT industry.
+- **Impact:** Personally mentored 7,000+ students and working professionals and helped place 500+ candidates in the IT industry.
 - **Technical Expertise:** HTML, CSS, JavaScript, jQuery, AJAX, JSON, React JS, Angular, Python, PHP, MySQL, Node.js, MongoDB, Django, CodeIgniter, Tailwind CSS, and Python with Large Language Models (LLM).
 - **Institutional Associations:** Web Department Module Lead associated with C-DAC Training Centers at Mumbai (Bandra) and Nashik; Founder of Infinitech Labs and PHP Labs; Mentor at Cloudesign Technology Solutions LLP.
 
@@ -40,7 +38,7 @@
 ## 3. Detailed Course Catalog
 
 ### Python Programming Course
-- **URL:** https://infinitech.in/courses/python/
+- **URL:** https://infinitech-website-sigma.vercel.app/courses/python/
 - **Certification:** Professional Python Certification Program
 - **Duration:** 35–40 Hours (flexible weekday/weekend batches)
 - **Tools & Stack:** Python 3.x, IDLE, PIP, Openpyxl, Python-Docx, Smtplib
@@ -48,7 +46,7 @@
 - **Core Modules:** Python Installation & Syntax, Control Structures & Loops, Operators, Lists/Tuples/Sets/Dictionaries, Functions (`*args`, `**kwargs`), Lambda expressions (`map`, `filter`, `sorted`), File Handling, Automation, and Project Implementation.
 
 ### React JS Course
-- **URL:** https://infinitech.in/courses/react/
+- **URL:** https://infinitech-website-sigma.vercel.app/courses/react/
 - **Certification:** Professional React JS Certification Program
 - **Duration:** 40–45 Hours (flexible weekday/weekend batches)
 - **Tools & Stack:** React, JavaScript, HTML, CSS, Node.js, REST APIs
@@ -56,7 +54,7 @@
 - **Core Modules:** React Setup & JSX, State/Events/Forms, Hooks (`useEffect`, custom hooks, `useRef`, `useMemo`, `useCallback`), React Router Navigation, REST API CRUD Integration, and State Management.
 
 ### Angular Course
-- **URL:** https://infinitech.in/courses/angular/
+- **URL:** https://infinitech-website-sigma.vercel.app/courses/angular/
 - **Certification:** Professional Angular Certification Program
 - **Duration:** 40–45 Hours (flexible weekday/weekend batches)
 - **Tools & Stack:** Angular, TypeScript, HTML, CSS, RxJS, Node.js
@@ -64,7 +62,7 @@
 - **Core Modules:** Angular CLI & TypeScript Basics, Components/Directives/Pipes, Services & Dependency Injection, Angular Router & Lazy Loading, Template-Driven & Reactive Forms, RxJS Observables & Async Patterns.
 
 ### Advanced JavaScript Course
-- **URL:** https://infinitech.in/courses/advjs/
+- **URL:** https://infinitech-website-sigma.vercel.app/courses/advjs/
 - **Certification:** Professional Advanced JavaScript Certification Program
 - **Duration:** 30–35 Hours (flexible weekday/weekend batches)
 - **Tools & Stack:** JavaScript, ES6+, HTML, CSS, Browser APIs, Node.js
@@ -72,7 +70,7 @@
 - **Core Modules:** Execution Context & Call Stack, Closures & `this` Binding, Objects/Prototypes/ES6 Classes, Modern ES6+ Features, Asynchronous JavaScript (Callbacks, Promises, `async/await`), DOM & Browser APIs, Functional Patterns.
 
 ### AWS Cloud Course
-- **URL:** https://infinitech.in/courses/aws/
+- **URL:** https://infinitech-website-sigma.vercel.app/courses/aws/
 - **Certification:** Professional AWS Cloud Certification Program
 - **Duration:** 35–40 Hours (flexible weekday/weekend batches)
 - **Tools & Stack:** AWS, EC2, S3, IAM, VPC, Linux
@@ -80,7 +78,7 @@
 - **Core Modules:** Cloud Fundamentals & AWS Global Infrastructure, Identity & Access Management (IAM), Compute with EC2 & Auto Scaling, Storage & Databases (S3, EBS, RDS), Networking Essentials (VPC, Subnets, Load Balancers, Route 53), Application Services (Elastic Beanstalk, Lambda, API Gateway).
 
 ### Node.js Course
-- **URL:** https://infinitech.in/courses/node/
+- **URL:** https://infinitech-website-sigma.vercel.app/courses/node/
 - **Certification:** Professional Node.js Certification Program
 - **Duration:** 40–45 Hours (flexible weekday/weekend batches)
 - **Tools & Stack:** Node.js, Express.js, JavaScript, MongoDB, REST APIs, JWT Auth
@@ -88,7 +86,7 @@
 - **Core Modules:** Node.js Runtime & Event Loop, Express.js Routing & Middleware, REST API Design & Validation, Databases & Models (MongoDB/SQL), Authentication & Security (JWT, password hashing, RBAC).
 
 ### UI/UX Design Course
-- **URL:** https://infinitech.in/courses/ux/
+- **URL:** https://infinitech-website-sigma.vercel.app/courses/ux/
 - **Certification:** Professional UI/UX Design Certification Program
 - **Duration:** 35–40 Hours (flexible weekday/weekend batches)
 - **Tools & Stack:** Figma, Wireframes, Prototyping, UI Design Systems, User Research, Portfolio Case Studies
@@ -124,10 +122,10 @@ Yes. Flexible EMI and installment plans are available so students can start lear
 
 ## 5. Primary Site Index
 
-- Home: https://infinitech.in/
-- About Us: https://infinitech.in/about/
-- Placements: https://infinitech.in/placement/
-- Meet Jigar Pandya: https://infinitech.in/meet-jigar/
-- Blog: https://infinitech.in/blog/
-- Contact & Free Demo: https://infinitech.in/contact/
-- Sitemap: https://infinitech.in/sitemap.xml
+- Home: https://infinitech-website-sigma.vercel.app/
+- About Us: https://infinitech-website-sigma.vercel.app/about/
+- Placements: https://infinitech-website-sigma.vercel.app/placement/
+- Meet Jigar Pandya: https://infinitech-website-sigma.vercel.app/meet-jigar/
+- Blog: https://infinitech-website-sigma.vercel.app/blog/
+- Contact & Free Demo: https://infinitech-website-sigma.vercel.app/contact/
+- Sitemap: https://infinitech-website-sigma.vercel.app/sitemap.xml

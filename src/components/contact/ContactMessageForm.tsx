@@ -246,6 +246,12 @@ export default function ContactMessageForm() {
       {errorMessage ? <p className="contact-form-hint">{errorMessage}</p> : null}
       {serverError ? <p className="contact-form-error">{serverError}</p> : null}
 
+      <p className="contact-form-hint">
+        By sending this form you agree that we may use your name, email, and
+        phone to reply. Read the <a href="/privacy/">Privacy Policy</a> and{" "}
+        <a href="/terms/">Terms of Use</a>.
+      </p>
+
       <button type="submit" disabled={isLoading} className="contact-form-submit">
         {isLoading ? "Sending..." : "Enroll Now"}
         <SubmitArrowIcon />

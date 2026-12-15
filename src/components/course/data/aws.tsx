@@ -133,7 +133,8 @@ export const awsCourse: CoursePageContent = {
       },
     ],
     seatMeta: [
-      { label: "Start Date", value: "Rolling Batches", icon: "calendar" },
+      { label: "Next Batch", value: "22nd January 2027", icon: "calendar" },
+      { label: "Course Fee", value: "Shared on counselling · EMI available", icon: "fee" },
       { label: "Duration", value: "35-40 Hours", icon: "clock" },
       { label: "Schedule", value: "Weekday / Weekend", icon: "calendar" },
       { label: "Mode", value: "Online / Offline", icon: "laptop" },
@@ -199,7 +200,7 @@ export const awsCourse: CoursePageContent = {
       {
         icon: "award",
         title: "Career-Centric Coaching & Certification",
-        body: "Structured guidance, mentor feedback, and a professional certificate that strengthens your career profile.",
+        body: "AWS mentors review your IAM policy and a deployment log before the course certificate is issued.",
         accent: true,
       },
       {
@@ -210,12 +211,12 @@ export const awsCourse: CoursePageContent = {
       {
         icon: "briefcase",
         title: "Expert Placement Cell",
-        body: "Get resume support, mock interviews, and hiring assistance from a dedicated placement cell.",
+        body: "Placement conversations focus on which AWS service you chose and what the monthly cost would be.",
       },
       {
         icon: "sparkles",
         title: "Confidence Building",
-        body: "Practice speaking, problem-solving, and interviewing until you feel ready for every opportunity.",
+        body: "You describe a VPC mistake and how you fixed access, which is a typical cloud-support interview.",
       },
     ],
     image: "/images/Course/aws/awsCert.webp",

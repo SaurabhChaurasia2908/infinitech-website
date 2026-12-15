@@ -257,7 +257,7 @@ function CalloutGraphic() {
     <span className="launchpad-callout-media" aria-hidden="true">
       <img
         src="/images/Aboutus/infographic_chart_with_rocket_1.webp"
-        alt=""
+        alt="Infographic of career growth after practical training"
         className="launchpad-callout-media-img"
       />
     </span>

@@ -51,7 +51,7 @@ export default function AboutHero() {
           <div className="about-hero-rating">
             <RatingStars />
             <span className="font-semibold text-[#1C2430]">4.3</span>
-            <span>950+ Google reviews across all centres</span>
+            <span>550+ Google reviews across all centres</span>
           </div>
         </div>
 

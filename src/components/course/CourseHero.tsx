@@ -47,7 +47,7 @@ export default function CourseHero({
             <RatingStars />
             <span className="course-hero-rating-score">4.3</span>
             <span className="course-hero-rating-text">
-              950+ Google reviews across all centres
+              550+ Google reviews across all centres
             </span>
           </div>
         </div>

@@ -10,7 +10,7 @@ import AboutVisionMission from "@/components/about/AboutVisionMission";
 import HomeFaq from "@/components/home/HomeFaq";
 import PlacementCompanies from "@/components/placement/PlacementCompanies";
 import JsonLd from "@/components/seo/JsonLd";
-import { HOME_FAQ_ITEMS } from "@/lib/faq";
+import { ABOUT_FAQ_ITEMS } from "@/lib/faq";
 import {
   SEO_CONFIG,
   buildBreadcrumbSchema,
@@ -57,7 +57,7 @@ export default function AboutPage() {
           { name: "About Us", path: "/about" },
         ])}
       />
-      <JsonLd data={buildFaqSchema(HOME_FAQ_ITEMS)} />
+      <JsonLd data={buildFaqSchema(ABOUT_FAQ_ITEMS)} />
       <AboutHero />
       <AboutStats />
       <AboutLaunchpad />
@@ -68,7 +68,7 @@ export default function AboutPage() {
       <AboutTrainers />
       <PlacementCompanies />
       <AboutLearning />
-      <HomeFaq />
+      <HomeFaq items={ABOUT_FAQ_ITEMS} />
     </main>
   );
 }

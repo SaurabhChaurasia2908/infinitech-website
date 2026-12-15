@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { BLOG_POSTS } from "@/data/blogPosts";
 
 const CATEGORIES = [
   "All Blogs",
@@ -10,44 +11,13 @@ const CATEGORIES = [
   "Full Stack",
 ] as const;
 
-const ARTICLES = [
-  {
-    title: "Best Programming Languages to Learn in 2026",
-    body: "A practical guide to choosing the right language based on your career goals.",
-    image: "/images/HomePage/bestProgramming.webp",
-    category: "Career Roadmap",
-  },
-  {
-    title: "Full Stack Developer Career Guide Everything You Need to Know",
-    body: "From skills to salary what it takes to build a career in full stack development.",
-    image: "/images/HomePage/fullStackBlogs.webp",
-    category: "Full Stack",
-  },
-  {
-    title: "How to Get Your First IT Job With No Experience",
-    body: "Step-by-step advice for freshers and career switchers entering the IT industry.",
-    image: "/images/HomePage/job.webp",
-    category: "Career Roadmap",
-  },
-  {
-    title: "Frontend Roadmap for Beginners",
-    body: "HTML, CSS, JavaScript and React fundamentals to build modern web interfaces.",
-    image: "/images/HomePage/bestProgramming.webp",
-    category: "Frontend",
-  },
-  {
-    title: "Backend Essentials Every Developer Should Know",
-    body: "APIs, databases and server concepts explained for aspiring backend engineers.",
-    image: "/images/HomePage/fullStackBlogs.webp",
-    category: "Backend",
-  },
-  {
-    title: "Building Projects That Get You Hired",
-    body: "How to structure portfolio projects that impress recruiters and hiring managers.",
-    image: "/images/HomePage/job.webp",
-    category: "Full Stack",
-  },
-] as const;
+const ARTICLES = BLOG_POSTS.map((post) => ({
+  title: post.title,
+  body: post.description,
+  image: post.image,
+  category: post.category,
+  href: `/blog/${post.slug}/`,
+}));
 
 const PAGE_SIZE = 6;
 
@@ -60,15 +30,7 @@ export default function BlogArticles() {
     return ARTICLES.filter((article) => article.category === category);
   }, [category]);
 
-  const pagedSource = useMemo(() => {
-    const base = filtered.length ? filtered : [...ARTICLES];
-    return Array.from({ length: 5 }, (_, pageIndex) =>
-      base.map((article, index) => ({
-        ...article,
-        id: `${article.title}-${pageIndex}-${index}`,
-      })),
-    ).flat();
-  }, [filtered]);
+  const pagedSource = filtered;
 
   const pages = Math.max(1, Math.ceil(pagedSource.length / PAGE_SIZE));
   const currentPage = Math.min(page, pages);
@@ -99,7 +61,7 @@ export default function BlogArticles() {
 
       <div className="resources-grid">
         {pageItems.map((article) => (
-          <article key={article.id} className="resources-card">
+          <article key={article.href} className="resources-card">
             <img
               src={article.image}
               alt={article.title}
@@ -108,7 +70,7 @@ export default function BlogArticles() {
             <div className="resources-card-copy">
               <h2 className="resources-card-title">{article.title}</h2>
               <p className="resources-card-body">{article.body}</p>
-              <a href="/blog/" className="resources-card-btn">
+              <a href={article.href} className="resources-card-btn">
                 View Article
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
