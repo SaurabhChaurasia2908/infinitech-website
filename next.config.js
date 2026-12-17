@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "export", // static export for S3 + CloudFront
+  // Security headers live in vercel.json (next.config headers are ignored with output: "export").
 
   images: {
     unoptimized: true, // required for static export
@@ -32,41 +33,8 @@ const nextConfig = {
     esmExternals: "loose",
   },
 
-  webpack: (config, { isServer }) => {
-    config.optimization.concatenateModules = true;
-    config.optimization.minimize = true;
-
-    if (!isServer) {
-      config.optimization.chunkIds = "deterministic";
-      config.optimization.moduleIds = "deterministic";
-      config.optimization.runtimeChunk = "single";
-
-      config.optimization.splitChunks = {
-        chunks: "all",
-        cacheGroups: {
-          default: false,
-          vendors: false,
-          vendor: {
-            name: "vendor",
-            chunks: "all",
-            test: /node_modules/,
-            priority: 20,
-            maxSize: 244000,
-          },
-          common: {
-            name: "common",
-            minChunks: 2,
-            chunks: "all",
-            priority: 10,
-            reuseExistingChunk: true,
-            maxSize: 244000,
-          },
-        },
-      };
-    }
-
-    return config;
-  },
+  // Avoid custom splitChunks — it caused CSS files to be injected as <script>, which
+  // throws MIME / console errors in the browser.
 };
 
 module.exports = nextConfig;

@@ -1,23 +1,7 @@
-import { ArrowRight, Star } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import GoogleRatingLink from "@/components/common/GoogleRatingLink";
+import SmartImage from "@/components/common/SmartImage";
 import type { CoursePageContent } from "./types";
-
-function RatingStars() {
-  return (
-    <div className="course-hero-stars" aria-hidden="true">
-      {[0, 1, 2, 3, 4].map((index) => (
-        <span key={index} className="course-hero-star">
-          <Star className="course-hero-star-base" fill="currentColor" />
-          <span
-            className="course-hero-star-fill"
-            style={{ width: index < 4 ? "100%" : "50%" }}
-          >
-            <Star fill="currentColor" />
-          </span>
-        </span>
-      ))}
-    </div>
-  );
-}
 
 export default function CourseHero({
   hero,
@@ -43,22 +27,23 @@ export default function CourseHero({
               Talk to a Career Advisor
             </a>
           </div>
-          <div className="course-hero-rating">
-            <RatingStars />
-            <span className="course-hero-rating-score">4.3</span>
-            <span className="course-hero-rating-text">
-              550+ Google reviews across all centres
-            </span>
-          </div>
+          <GoogleRatingLink
+            className="course-hero-rating hover:underline"
+            scoreClassName="course-hero-rating-score"
+            textClassName="course-hero-rating-text"
+            starVariant="hero"
+          />
         </div>
 
         <div className="course-hero-visual">
-          <img
+          <SmartImage
             src={hero.image}
             alt={hero.imageAlt}
             className="course-hero-image"
             width={584}
             height={466}
+            priority
+            sizes="(max-width: 768px) 92vw, (max-width: 1024px) 70vw, 584px"
           />
         </div>
       </div>

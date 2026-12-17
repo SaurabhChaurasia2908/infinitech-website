@@ -136,14 +136,14 @@ export default function WhoIsInfinitechFor() {
         </div>
 
         {isSwipeLayout ? (
-          <div className="audience-dots" role="tablist" aria-label="Audience slides">
+          <div className="audience-dots" role="group" aria-label="Audience slides">
             {AUDIENCES.map((item, index) => (
               <button
                 key={item.title}
                 type="button"
                 className={`audience-dot${active === index ? " is-active" : ""}`}
                 aria-label={`Go to ${item.title}`}
-                aria-selected={active === index}
+                aria-current={active === index ? "true" : undefined}
                 onClick={() => scrollToIndex(index)}
               />
             ))}

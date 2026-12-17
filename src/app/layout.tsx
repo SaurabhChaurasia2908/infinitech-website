@@ -19,7 +19,8 @@ const poppins = Poppins({
   display: "swap",
   variable: "--font-poppins",
   weight: ["400", "600", "700"],
-  preload: true,
+  // Body font is critical; display fonts swap in without blocking LCP.
+  preload: false,
   fallback: ["system-ui", "arial"],
 });
 
@@ -28,7 +29,7 @@ const lato = Lato({
   display: "swap",
   variable: "--font-lato",
   weight: ["400", "700"],
-  preload: true,
+  preload: false,
   fallback: ["system-ui", "arial"],
 });
 
@@ -36,6 +37,7 @@ const inter = Inter({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-inter",
+  weight: ["400", "700"],
   preload: true,
   fallback: ["system-ui", "arial"],
 });
@@ -56,6 +58,7 @@ export const metadata: Metadata = {
     email: true,
     address: true,
   },
+  manifest: "/site.webmanifest",
   icons: {
     icon: [
       { url: "/images/HomePage/infinitechLogo.svg", type: "image/svg+xml" },

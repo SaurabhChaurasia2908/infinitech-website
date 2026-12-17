@@ -163,6 +163,7 @@ export default function ContactDetails() {
               </li>
             ))}
           </ul>
+
         </div>
 
         <div className="contact-message-card">

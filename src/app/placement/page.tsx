@@ -14,9 +14,10 @@ import {
   buildPageMetadata,
   canonicalUrl,
 } from "@/lib/seo";
+import "@/styles/placement.scss";
 
 export const metadata = buildPageMetadata({
-  title: "IT Placement Success & Hiring Partners | Infinitech",
+  title: "IT Training with Placement Support in Mumbai | Infinitech",
   description:
     "Explore Infinitech student placements across 500+ hiring partners. See how our placement cell, mock interviews, and live projects help students get hired.",
   path: "/placement",
@@ -34,7 +35,7 @@ const placementPageSchema = {
   "@type": "WebPage",
   "@id": `${canonicalUrl("/placement")}#webpage`,
   url: canonicalUrl("/placement"),
-  name: "Placement Success & Hiring Partners | Infinitech",
+  name: "IT Training with Placement Support in Mumbai | Infinitech",
   description:
     "Discover how Infinitech Training Institute's placement cell connects trained students with 500+ IT hiring partners and MNCs.",
   dateModified: SEO_CONFIG.lastUpdated,

@@ -127,8 +127,8 @@ export default function Testimonials() {
             <span className="testimonials-title-accent">Results.</span>
           </h2>
           <p className="testimonials-subtitle">
-            The problem isn&apos;t lack of effort. It&apos;s hidden friction in
-            how the brain learns, stores, and recalls
+            Hear from Infinitech graduates who moved into developer roles after
+            projects, internship, and interview prep.
           </p>
         </div>
 

@@ -97,6 +97,9 @@ export default function CourseWhyChoose({
             src={why.image}
             alt={why.imageAlt}
             className="why-visual-image"
+            loading="lazy"
+            decoding="async"
+            fetchPriority="low"
           />
         </div>
       </div>

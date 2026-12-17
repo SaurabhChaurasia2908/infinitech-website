@@ -18,6 +18,8 @@ import {
   buildPageMetadata,
   canonicalUrl,
 } from "@/lib/seo";
+import "@/styles/about.scss";
+import "@/styles/placement.scss";
 
 export const metadata = buildPageMetadata({
   title: "About Infinitech | Practical IT Training Institute Mumbai",

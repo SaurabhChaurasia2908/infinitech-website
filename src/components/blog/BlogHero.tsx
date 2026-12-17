@@ -39,7 +39,8 @@ export default function BlogHero() {
       <div className="page-gutter blog-hero-inner">
         <div className="blog-hero-copy">
           <h1 className="blog-hero-title">
-            Our <span className="blog-hero-title-accent">Blogs</span>
+            IT Career Guides and{" "}
+            <span className="blog-hero-title-accent">Coding Roadmaps</span>
           </h1>
           <p className="blog-hero-subtitle">
             In-depth tutorials, roadmaps, tips and industry insights to help you

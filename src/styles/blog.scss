@@ -1,0 +1,911 @@
+/* Auto-split from globals.scss — blog. Do not edit globals for these selectors. */
+
+.demo-btn,
+.explore-btn,
+.resources-card-btn,
+.why-card-cta,
+.faq-whatsapp-btn,
+.programme-arrow,
+.audience-arrow,
+.testimonials-arrow,
+.journey-nav,
+.blog-articles-page-nav,
+.blog-articles-page,
+.blog-category-filter {
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.resources-card,
+.audience-card,
+.why-card,
+.faq-cta-card,
+.faq-item,
+.blog-articles-section .resources-card,
+.course-overview-tool-card,
+.launchpad-approach-card,
+.placement-cell-card,
+.training-step-card {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.resources-card:hover,
+.audience-card:hover,
+.blog-articles-section .resources-card:hover,
+.course-overview-tool-card:hover,
+.launchpad-approach-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 4px 12px 0 rgba(40, 41, 61, 0.04),
+    0 18px 28px 0 rgba(96, 97, 112, 0.14);
+}
+
+.resources-card-image,
+.blog-articles-section .resources-card-image {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.resources-card:hover .resources-card-image,
+.blog-articles-section .resources-card:hover .resources-card-image {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+.site-header,
+  .site-nav-courses-dropdown,
+  .site-header-chevron,
+  .demo-btn,
+  .explore-btn,
+  .resources-card,
+  .audience-card,
+  .resources-card-image,
+  .blog-articles-section .resources-card-image {
+    transition: none !important;
+  }
+.demo-btn:hover,
+  .explore-btn:hover,
+  .resources-card:hover,
+  .audience-card:hover,
+  .blog-articles-section .resources-card:hover,
+  .course-overview-tool-card:hover,
+  .launchpad-approach-card:hover {
+    transform: none !important;
+  }
+.resources-card:hover .resources-card-image,
+  .blog-articles-section .resources-card:hover .resources-card-image {
+    transform: none !important;
+  }
+}
+
+.blog-hero {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 320px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  background-color: #0d1628;
+  background-image: url("/images/Blog/blogsBg.webp");
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: cover;
+  overflow: hidden;
+}
+
+.blog-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #0d1628 0%,
+    rgba(13, 22, 40, 0.94) 38%,
+    rgba(13, 22, 40, 0.55) 62%,
+    rgba(13, 22, 40, 0.18) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.blog-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  padding-top: 48px;
+  padding-bottom: 48px;
+  align-items: center;
+}
+
+.blog-hero-copy {
+  display: flex;
+  width: 100%;
+  max-width: 625px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.blog-hero-title {
+  margin: 0;
+  width: 625px;
+  max-width: 100%;
+  color: var(--Big-Stone-50, #f8f9fa);
+  font-family: var(--font-lato), Lato, sans-serif;
+  font-size: 42px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.blog-hero-title-accent {
+  font-family: var(--font-lato), Lato, sans-serif;
+  font-size: 42px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  background: var(--Button, linear-gradient(180deg, #dea508 0%, #dd8600 100%));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.blog-hero-subtitle {
+  margin: 0;
+  width: 610px;
+  max-width: 100%;
+  color: var(--big-stone-2200, #dee2ea);
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 32px; /* 160% */
+}
+
+.blog-hero-search {
+  display: flex;
+  width: 100%;
+  max-width: 608px;
+  padding: 16px;
+  justify-content: space-between;
+  align-items: center;
+  flex: 1 0 0;
+  border-radius: 8px;
+  border: 1px solid var(--Big-Stone-800, #2d3b58);
+  background: var(--Big-Stone-950, #0d1628);
+  box-sizing: border-box;
+}
+
+.blog-hero-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--slate-200, #e2e8f0);
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 120%; /* 19.2px */
+}
+
+.blog-hero-search-input::placeholder {
+  color: var(--slate-200, #e2e8f0);
+  opacity: 0.85;
+}
+
+.blog-hero-search-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+}
+
+.blog-article-shell {
+  padding-top: 48px;
+  padding-bottom: 72px;
+}
+
+.blog-article {
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  color: #3a4350;
+}
+
+@media (min-width: 1280px) {
+.blog-article {
+    max-width: 820px;
+  }
+}
+
+@media (min-width: 2560px) {
+.blog-article {
+    max-width: 920px;
+  }
+}
+
+.blog-article-kicker {
+  margin: 0;
+  /* Darkened from #f2184f (~4.18:1) to meet WCAG AA 4.5:1 on white */
+  color: #b01038;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.blog-article-title {
+  margin: 12px 0 0;
+  color: #1c2430;
+  font-family: var(--font-poppins), Poppins, system-ui, sans-serif;
+  font-size: clamp(28px, 2.4vw, 40px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.blog-article-meta {
+  margin: 12px 0 0;
+  color: #5e6772;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.blog-article-image {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  margin-top: 28px;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.blog-article-body {
+  margin-top: 28px;
+}
+
+.blog-article-section + .blog-article-section {
+  margin-top: 28px;
+}
+
+.blog-article-heading,
+.legal-article h2 {
+  margin: 0;
+  color: #1c2430;
+  font-family: var(--font-poppins), Poppins, system-ui, sans-serif;
+  font-size: clamp(22px, 1.6vw, 28px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.blog-article-body p,
+.legal-article p {
+  margin: 12px 0 0;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.blog-article-back {
+  margin: 40px 0 0;
+}
+
+.blog-articles-section {
+  padding-top: 40px;
+  padding-bottom: 56px;
+  background: #f8f9fa;
+}
+
+.blog-articles-section .resources-heading {
+  display: none;
+}
+
+.blog-articles-section .resources-grid {
+  gap: 24px;
+}
+
+.blog-articles-section .resources-card {
+  display: flex;
+  width: 100%;
+  max-width: 397.333px;
+  margin-inline: auto;
+  padding: 16px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  overflow: visible;
+  border-radius: 10px;
+  border: 1px solid var(--Big-Stone-200, #dee2ea);
+  background: #fff;
+  box-shadow:
+    0 2px 8px 0 rgba(40, 41, 61, 0.02),
+    0 16px 24px 0 rgba(96, 97, 112, 0.12);
+}
+
+.blog-articles-section .resources-card-image {
+  width: 100%;
+  height: 220px;
+  flex-shrink: 0;
+  aspect-ratio: 73 / 44;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.blog-articles-section .resources-card-copy {
+  display: flex;
+  width: 100%;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 0;
+}
+
+.blog-articles-section .resources-card-title {
+  color: var(--Big-Stone-800, #2d3b58);
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 32px;
+}
+
+.blog-articles-section .resources-card-body {
+  color: var(--neutral-500, #737373);
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.blog-articles-section .resources-card-btn {
+  display: flex;
+  height: 44px;
+  padding: 4px 16px;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  align-self: stretch;
+  width: 100%;
+  margin-top: auto;
+  border-radius: 10px;
+  border: 1px solid var(--Big-Stone-200, #dee2ea);
+  background: #fff;
+  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.06);
+  color: var(--Big-Stone-800, #2d3b58);
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.blog-articles-section .resources-card-btn svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+}
+
+.blog-category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.blog-category-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--Big-Stone-200, #dee2ea);
+  background: #fff;
+  color: var(--Big-Stone-800, #2d3b58);
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.blog-category-filter.is-active {
+  background: var(--Big-Stone-800, #2d3b58);
+  border-color: var(--Big-Stone-800, #2d3b58);
+  color: #fff;
+}
+
+.blog-articles-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.blog-articles-pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.blog-articles-page-nav,
+.blog-articles-page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--Big-Stone-200, #dee2ea);
+  background: #fff;
+  color: var(--Big-Stone-800, #2d3b58);
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.blog-articles-page-nav:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.blog-articles-page.is-active {
+  border-color: #f8bd05;
+  background: linear-gradient(180deg, #dea508 0%, #dd8600 100%);
+  color: #fff;
+}
+
+@media (max-width: 1023px) {
+.blog-hero {
+    min-height: 300px;
+    background-position: 70% center;
+  }
+.blog-hero-inner {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+.blog-hero-title,
+  .blog-hero-title-accent {
+    font-size: clamp(28px, 4vw + 12px, 36px);
+  }
+.blog-hero-subtitle {
+    font-size: 17px;
+    line-height: 28px;
+  }
+}
+
+@media (max-width: 639px) {
+.blog-hero {
+    min-height: 280px;
+    background-position: 78% center;
+  }
+.blog-hero::before {
+    background: linear-gradient(
+      180deg,
+      rgba(13, 22, 40, 0.88) 0%,
+      rgba(13, 22, 40, 0.78) 55%,
+      rgba(13, 22, 40, 0.92) 100%
+    );
+  }
+.blog-hero-inner {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+.blog-hero-copy {
+    gap: 16px;
+  }
+.blog-hero-title,
+  .blog-hero-title-accent {
+    font-size: clamp(26px, 6vw + 8px, 32px);
+  }
+.blog-hero-subtitle {
+    font-size: 15px;
+    line-height: 24px;
+  }
+.blog-hero-search {
+    padding: 14px;
+  }
+.blog-hero-search-input {
+    font-size: 15px;
+  }
+.blog-articles-section {
+    padding-top: 36px;
+    padding-bottom: 48px;
+  }
+}
+
+@media (min-width: 2560px) {
+.hero-title,
+  .hero-title-accent,
+  .about-hero-title,
+  .about-hero-title-accent,
+  .placement-hero-title,
+  .placement-hero-title-accent,
+  .course-hero-title,
+  .course-hero-title-accent,
+  .course-overview-title,
+  .course-overview-title-accent,
+  .blog-hero-title,
+  .blog-hero-title-accent,
+  .contact-hero-title,
+  .contact-hero-title-accent,
+  .hire-title,
+  .hire-title-accent,
+  .programmes-title,
+  .empower-title,
+  .empower-title-accent,
+  .training-title,
+  .training-title-accent,
+  .training-title-to,
+  .testimonials-title,
+  .testimonials-title-accent,
+  .audience-title,
+  .support-title,
+  .batch-title,
+  .faq-title,
+  .resources-title,
+  .it-guide-title,
+  .it-guide-title-accent,
+  .journey-title,
+  .journey-title-accent,
+  .curriculum-title,
+  .launchpad-title,
+  .launchpad-title-accent,
+  .vision-title,
+  .vision-title-accent,
+  .tech-skills-title,
+  .tech-skills-title-accent,
+  .founder-title,
+  .founder-title-accent,
+  .trainers-title,
+  .trainers-title-accent,
+  .about-learning-title,
+  .about-learning-title-accent,
+  .about-placements-title,
+  .about-placements-title-accent,
+  .placement-cell-title,
+  .placement-cell-title-accent,
+  .placement-students-title,
+  .placement-students-title-accent,
+  .meet-jigar-experience-title,
+  .meet-jigar-vision-title {
+    font-size: 48px;
+  }
+.contact-visit-title,
+  .contact-visit-title-accent,
+  .contact-panel-title,
+  .contact-panel-title-accent,
+  .founder-name,
+  .course-overview-subtitle,
+  .launchpad-story-heading,
+  .empower-initiatives-title,
+  .support-list-title,
+  .support-list-title-priority,
+  .batch-course-title,
+  .faq-cta-title,
+  .curriculum-aside-title,
+  .meet-jigar-highlights-title,
+  .vision-card-title,
+  .why-card-title,
+  .why-idle-title,
+  .placement-cell-card-title,
+  .training-step-title,
+  .journey-card-title,
+  .audience-card-title,
+  .resources-card-title,
+  .blog-articles-section .resources-card-title {
+    font-size: 28px;
+    line-height: 1.25;
+  }
+.hero-copy,
+  .about-hero-copy,
+  .placement-hero-copy,
+  .course-hero-copy,
+  .course-overview-body,
+  .blog-hero-subtitle,
+  .contact-hero-subtitle,
+  .contact-message-subtitle,
+  .testimonials-subtitle,
+  .audience-subtitle,
+  .batch-subtitle,
+  .faq-subtitle,
+  .resources-subtitle,
+  .curriculum-subtitle,
+  .journey-subtitle,
+  .launchpad-body,
+  .vision-subtitle,
+  .tech-skills-subtitle,
+  .founder-subtitle,
+  .founder-bio,
+  .trainers-subtitle,
+  .about-learning-subtitle,
+  .placement-cell-subtitle,
+  .placement-students-subtitle,
+  .meet-jigar-body,
+  .meet-jigar-experience-para,
+  .meet-jigar-vision-bio-text,
+  .empower-body,
+  .support-body,
+  .it-guide-body {
+    font-size: 20px;
+    line-height: 1.55;
+  }
+.demo-btn,
+  .explore-btn,
+  .placement-hero-btn,
+  .course-hero-btn,
+  .faq-whatsapp-btn,
+  .curriculum-enroll-btn,
+  .contact-form-submit,
+  .it-guide-btn,
+  .it-guide-btn-secondary,
+  .blog-articles-section .resources-card-btn,
+  .resources-card-btn {
+    height: 52px;
+    min-height: 52px;
+    padding-left: 22px;
+    padding-right: 22px;
+    font-size: 17px;
+  }
+.programme-arrow,
+  .testimonials-arrow,
+  .journey-nav,
+  .trainers-swiper-arrow,
+  .about-placements-arrow,
+  .blog-articles-page-nav,
+  .blog-articles-page {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+  }
+.blog-hero-copy,
+  .blog-hero-title {
+    max-width: 760px;
+    width: 100%;
+  }
+.blog-hero-search {
+    max-width: 720px;
+  }
+.blog-hero-inner {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+.blog-category-filter {
+    min-height: 48px;
+    padding: 12px 20px;
+    font-size: 16px;
+  }
+.empower-section,
+  .audience-section,
+  .batch-section,
+  .faq-section,
+  .resources-section,
+  .support-section,
+  .support-section-internship,
+  .curriculum-section,
+  .course-overview-section,
+  .testimonials,
+  .launchpad-section,
+  .vision-section,
+  .tech-skills-section,
+  .founder-section,
+  .trainers-section,
+  .about-learning-section,
+  .about-placements-section,
+  .placement-students-section,
+  .meet-jigar-experience,
+  .contact-details-section,
+  .contact-map-section,
+  .blog-articles-section {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+}
+
+@media (min-width: 3840px) {
+.hero-title,
+  .hero-title-accent,
+  .about-hero-title,
+  .about-hero-title-accent,
+  .placement-hero-title,
+  .placement-hero-title-accent,
+  .course-hero-title,
+  .course-hero-title-accent,
+  .course-overview-title,
+  .course-overview-title-accent,
+  .blog-hero-title,
+  .blog-hero-title-accent,
+  .contact-hero-title,
+  .contact-hero-title-accent,
+  .hire-title,
+  .hire-title-accent,
+  .programmes-title,
+  .empower-title,
+  .empower-title-accent,
+  .training-title,
+  .training-title-accent,
+  .training-title-to,
+  .testimonials-title,
+  .testimonials-title-accent,
+  .audience-title,
+  .support-title,
+  .batch-title,
+  .faq-title,
+  .resources-title,
+  .it-guide-title,
+  .it-guide-title-accent,
+  .journey-title,
+  .journey-title-accent,
+  .curriculum-title,
+  .launchpad-title,
+  .launchpad-title-accent,
+  .vision-title,
+  .vision-title-accent,
+  .tech-skills-title,
+  .tech-skills-title-accent,
+  .founder-title,
+  .founder-title-accent,
+  .trainers-title,
+  .trainers-title-accent,
+  .about-learning-title,
+  .about-learning-title-accent,
+  .about-placements-title,
+  .about-placements-title-accent,
+  .placement-cell-title,
+  .placement-cell-title-accent,
+  .placement-students-title,
+  .placement-students-title-accent,
+  .meet-jigar-experience-title,
+  .meet-jigar-vision-title {
+    font-size: 56px;
+  }
+.contact-visit-title,
+  .contact-visit-title-accent,
+  .contact-panel-title,
+  .contact-panel-title-accent,
+  .founder-name,
+  .course-overview-subtitle,
+  .launchpad-story-heading,
+  .empower-initiatives-title,
+  .support-list-title,
+  .support-list-title-priority,
+  .batch-course-title,
+  .faq-cta-title,
+  .curriculum-aside-title,
+  .meet-jigar-highlights-title,
+  .vision-card-title,
+  .why-card-title,
+  .why-idle-title,
+  .placement-cell-card-title,
+  .training-step-title,
+  .journey-card-title,
+  .audience-card-title,
+  .resources-card-title,
+  .blog-articles-section .resources-card-title {
+    font-size: 32px;
+    line-height: 1.25;
+  }
+.hero-copy,
+  .about-hero-copy,
+  .placement-hero-copy,
+  .course-hero-copy,
+  .course-overview-body,
+  .blog-hero-subtitle,
+  .contact-hero-subtitle,
+  .contact-message-subtitle,
+  .testimonials-subtitle,
+  .audience-subtitle,
+  .batch-subtitle,
+  .faq-subtitle,
+  .resources-subtitle,
+  .curriculum-subtitle,
+  .journey-subtitle,
+  .launchpad-body,
+  .vision-subtitle,
+  .tech-skills-subtitle,
+  .founder-subtitle,
+  .founder-bio,
+  .trainers-subtitle,
+  .about-learning-subtitle,
+  .placement-cell-subtitle,
+  .placement-students-subtitle,
+  .meet-jigar-body,
+  .meet-jigar-experience-para,
+  .meet-jigar-vision-bio-text,
+  .empower-body,
+  .support-body,
+  .it-guide-body {
+    font-size: 22px;
+    line-height: 1.55;
+  }
+.demo-btn,
+  .explore-btn,
+  .placement-hero-btn,
+  .course-hero-btn,
+  .faq-whatsapp-btn,
+  .curriculum-enroll-btn,
+  .contact-form-submit,
+  .it-guide-btn,
+  .it-guide-btn-secondary,
+  .blog-articles-section .resources-card-btn,
+  .resources-card-btn {
+    height: 56px;
+    min-height: 56px;
+    padding-left: 26px;
+    padding-right: 26px;
+    font-size: 18px;
+  }
+.programme-arrow,
+  .testimonials-arrow,
+  .journey-nav,
+  .trainers-swiper-arrow,
+  .about-placements-arrow,
+  .blog-articles-page-nav,
+  .blog-articles-page {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+  }
+.blog-hero-copy,
+  .blog-hero-title {
+    max-width: 880px;
+  }
+.blog-hero-search {
+    max-width: 800px;
+  }
+.blog-hero-inner {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+.blog-category-filter {
+    min-height: 52px;
+    padding: 14px 24px;
+    font-size: 17px;
+  }
+.empower-section,
+  .audience-section,
+  .batch-section,
+  .faq-section,
+  .resources-section,
+  .support-section,
+  .support-section-internship,
+  .curriculum-section,
+  .course-overview-section,
+  .testimonials,
+  .launchpad-section,
+  .vision-section,
+  .tech-skills-section,
+  .founder-section,
+  .trainers-section,
+  .about-learning-section,
+  .about-placements-section,
+  .placement-students-section,
+  .meet-jigar-experience,
+  .contact-details-section,
+  .contact-map-section,
+  .blog-articles-section {
+    padding-top: 88px;
+    padding-bottom: 88px;
+  }
+}

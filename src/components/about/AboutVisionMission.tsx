@@ -64,8 +64,8 @@ export default function AboutVisionMission() {
     <section className="vision-section page-gutter">
       <div className="vision-heading">
         <h2 className="vision-title">
-          OUR <span className="vision-title-accent">VISION</span> &amp;{" "}
-          <span className="vision-title-accent">MISSION</span> for the Course?
+          Our <span className="vision-title-accent">Vision</span> &amp;{" "}
+          <span className="vision-title-accent">Mission</span>
         </h2>
         <p className="vision-subtitle">
           Preparing the next generation of software professionals with
@@ -111,8 +111,7 @@ export default function AboutVisionMission() {
           <img
             src="/images/Aboutus/vission.webp"
             alt="Rocket launching from a laptop representing Infinitech vision"
-            className="vision-image"
-          />
+            className="vision-image" decoding="async" fetchPriority="low" loading="lazy" />
         </div>
       </div>
     </section>

@@ -1,25 +1,6 @@
-import { ArrowRight, Star } from "lucide-react";
-
-function RatingStars() {
-  return (
-    <div className="flex items-center gap-0.5" aria-hidden="true">
-      {[0, 1, 2, 3, 4].map((index) => (
-        <span key={index} className="relative inline-block h-[18px] w-[18px]">
-          <Star
-            className="h-[18px] w-[18px] text-[#E6E1DA]"
-            fill="currentColor"
-          />
-          <span
-            className="absolute inset-0 overflow-hidden text-[#F5B301]"
-            style={{ width: index < 4 ? "100%" : "30%" }}
-          >
-            <Star className="h-[18px] w-[18px]" fill="currentColor" />
-          </span>
-        </span>
-      ))}
-    </div>
-  );
-}
+import { ArrowRight } from "lucide-react";
+import GoogleRatingLink from "@/components/common/GoogleRatingLink";
+import SmartImage from "@/components/common/SmartImage";
 
 export default function AboutHero() {
   return (
@@ -48,18 +29,21 @@ export default function AboutHero() {
               Talk to a Career Advisor
             </a>
           </div>
-          <div className="about-hero-rating">
-            <RatingStars />
-            <span className="font-semibold text-[#1C2430]">4.3</span>
-            <span>550+ Google reviews across all centres</span>
-          </div>
+          <GoogleRatingLink
+            className="about-hero-rating hover:underline"
+            scoreClassName="font-semibold text-[#1C2430]"
+          />
         </div>
 
         <div className="about-hero-visual relative">
-          <img
+          <SmartImage
             src="/images/Aboutus/abouUsBanner.webp"
             alt="Infinitech trainers and students together at the institute"
             className="about-hero-image"
+            width={584}
+            height={466}
+            priority
+            sizes="(max-width: 768px) 92vw, (max-width: 1024px) 70vw, 584px"
           />
           <span className="about-hero-fade" aria-hidden="true" />
         </div>

@@ -16,8 +16,7 @@ export const SEO_CONFIG = {
   language: "en-IN",
   foundingDate: "2018",
   lastUpdated: "2026-12-15",
-  // TODO: Replace with a dedicated 1200x630 Open Graph PNG/JPG image (e.g., /images/og-default.jpg)
-  defaultOgImage: "/images/HomePage/homepageBanner.webp",
+  defaultOgImage: "/images/og-default.webp",
   defaultOgImageWidth: 1200,
   defaultOgImageHeight: 630,
   logoPath: "/images/HomePage/infinitechLogo.svg",
@@ -60,11 +59,13 @@ export const SEO_CONFIG = {
     // TODO: Add Jigar Pandya's official LinkedIn/X/GitHub URLs
     sameAs: [] as string[],
   },
+  // Visible UI only — do not put AggregateRating in JSON-LD (self-serving).
   rating: {
     ratingValue: "4.3",
     reviewCount: "550",
-    bestRating: "5",
-    worstRating: "1",
+    label: "550+ Google reviews across all centres",
+    googleReviewsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Infinitech+Training+Institute+Mulund+West",
   },
 } as const;
 
@@ -196,6 +197,7 @@ export function buildOrganizationSchema() {
       latitude: SEO_CONFIG.contact.geo.latitude,
       longitude: SEO_CONFIG.contact.geo.longitude,
     },
+    hasMap: SEO_CONFIG.rating.googleReviewsUrl,
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -229,13 +231,6 @@ export function buildOrganizationSchema() {
       { "@type": "State", name: "Maharashtra" },
       { "@type": "Country", name: "India" },
     ],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: SEO_CONFIG.rating.ratingValue,
-      reviewCount: SEO_CONFIG.rating.reviewCount,
-      bestRating: SEO_CONFIG.rating.bestRating,
-      worstRating: SEO_CONFIG.rating.worstRating,
-    },
     ...(sameAs.length > 0 ? { sameAs } : {}),
   };
 }
@@ -388,7 +383,7 @@ export function buildBlogSchema() {
     "@context": "https://schema.org",
     "@type": "Blog",
     "@id": `${url}#blog`,
-    name: `${SEO_CONFIG.legalName} Blog & Career Resources`,
+    name: "IT Career Guides and Coding Roadmaps | Infinitech",
     description:
       "In-depth programming tutorials, IT career roadmaps, and web development guides from Infinitech Training Institute.",
     url,

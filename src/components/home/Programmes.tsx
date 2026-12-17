@@ -16,94 +16,94 @@ const PERKS = [
 
 const COURSES = [
   {
-    title: "Master Modern Web Development with React JS Training",
-    image: "/images/HomePage/react_homepage.webp",
-    href: "/courses/react/",
-    tags: [
-      { label: "TypeScript", icon: "/images/HomePage/stack/javascript.svg" },
-      { label: "HTML", icon: "/images/HomePage/stack/html.svg" },
-      { label: "CSS", icon: "/images/HomePage/stack/css.svg" },
-      { label: "JavaScript", icon: "/images/HomePage/stack/javascript.svg" },
-      { label: "Redux", icon: "/images/HomePage/stack/react.svg" },
-      { label: "Tailwind CSS", icon: "/images/HomePage/stack/css.svg" },
-    ],
-  },
-  {
-    title: "Master Python Programming & Automation",
+    title: "Python Programming Course",
     image: "/images/HomePage/python.webp",
     href: "/courses/python/",
     tags: [
-      { label: "Python", icon: "/images/HomePage/stack/python.svg" },
-      { label: "Django", icon: "/images/HomePage/stack/django.svg" },
+      { label: "Python 3.x", icon: "/images/HomePage/stack/python.svg" },
+      { label: "Openpyxl", icon: "/images/HomePage/stack/python.svg" },
+      { label: "Python-Docx", icon: "/images/HomePage/stack/python.svg" },
+      { label: "Smtplib", icon: "/images/HomePage/stack/automation.svg" },
       { label: "APIs", icon: "/images/HomePage/stack/apis.svg" },
       { label: "Automation", icon: "/images/HomePage/stack/automation.svg" },
     ],
   },
   {
-    title: "Master Backend Development with Node.js and MongoDB",
-    image: "/images/HomePage/node_homepage.webp",
-    href: "/courses/node/",
+    title: "React JS Course",
+    image: "/images/HomePage/react_homepage.webp",
+    href: "/courses/react/",
     tags: [
-      { label: "Express.js", icon: "/images/HomePage/stack/nodejs.svg" },
+      { label: "React", icon: "/images/HomePage/stack/react.svg" },
       { label: "JavaScript", icon: "/images/HomePage/stack/javascript.svg" },
-      { label: "REST APIs", icon: "/images/Aboutus/stack/rest-api.svg" },
-      { label: "API Integration", icon: "/images/HomePage/stack/apis.svg" },
-      { label: "Docker", icon: "/images/Aboutus/stack/deployment.svg" },
+      { label: "HTML", icon: "/images/HomePage/stack/html.svg" },
+      { label: "CSS", icon: "/images/HomePage/stack/css.svg" },
+      { label: "React Router", icon: "/images/Aboutus/stack/rest-api.svg" },
+      { label: "APIs", icon: "/images/HomePage/stack/apis.svg" },
     ],
   },
   {
-    title: "Master Modern Web Development: Advanced JavaScript",
+    title: "Angular Course",
+    image: "/images/HomePage/angular7_homepage.webp",
+    href: "/courses/angular/",
+    tags: [
+      { label: "Angular", icon: "/images/HomePage/stack/javascript.svg" },
+      { label: "TypeScript", icon: "/images/HomePage/stack/javascript.svg" },
+      { label: "HTML", icon: "/images/HomePage/stack/html.svg" },
+      { label: "CSS", icon: "/images/HomePage/stack/css.svg" },
+      { label: "RxJS", icon: "/images/HomePage/stack/apis.svg" },
+      { label: "Reactive Forms", icon: "/images/HomePage/stack/css.svg" },
+    ],
+  },
+  {
+    title: "Advanced JavaScript Course",
     image: "/images/HomePage/js_homepage.webp",
     href: "/courses/advjs/",
     tags: [
-      {
-        label: "JavaScript (ES6+)",
-        icon: "/images/HomePage/stack/javascript.svg",
-      },
-      { label: "TypeScript", icon: "/images/HomePage/stack/javascript.svg" },
-      { label: "DOM Manipulation", icon: "/images/HomePage/stack/html.svg" },
+      { label: "JavaScript", icon: "/images/HomePage/stack/javascript.svg" },
+      { label: "ES6+", icon: "/images/HomePage/stack/javascript.svg" },
+      { label: "HTML", icon: "/images/HomePage/stack/html.svg" },
+      { label: "CSS", icon: "/images/HomePage/stack/css.svg" },
+      { label: "DOM", icon: "/images/HomePage/stack/html.svg" },
       { label: "Async/Await", icon: "/images/HomePage/stack/apis.svg" },
     ],
   },
   {
-    title: "Master Responsive Web Design: HTML5, CSS3, & Bootstrap",
-    image: "/images/HomePage/ux_homepage.webp",
-    href: "/courses/ux/",
-    tags: [
-      { label: "HTML", icon: "/images/HomePage/stack/html.svg" },
-      { label: "CSS", icon: "/images/HomePage/stack/css.svg" },
-      { label: "Bootstrap", icon: "/images/Aboutus/stack/bootstrap.svg" },
-      {
-        label: "Responsive Web Design",
-        icon: "/images/Aboutus/stack/responsive.svg",
-      },
-      { label: "Flexbox", icon: "/images/HomePage/stack/css.svg" },
-    ],
-  },
-  {
-    title: "Master AWS Cloud & DevOps: Architecting the Future of IT",
+    title: "AWS Cloud Course",
     image: "/images/HomePage/aws_homepage.webp",
     href: "/courses/aws/",
     tags: [
       { label: "AWS", icon: "/images/Aboutus/stack/hosting.svg" },
-      { label: "Terraform", icon: "/images/Aboutus/stack/deployment.svg" },
-      { label: "Ansible", icon: "/images/HomePage/stack/automation.svg" },
-      { label: "Jenkins", icon: "/images/Aboutus/stack/debug.svg" },
-      { label: "Docker", icon: "/images/Aboutus/stack/deployment.svg" },
-      { label: "Kubernetes", icon: "/images/HomePage/stack/microservices.svg" },
+      { label: "EC2", icon: "/images/Aboutus/stack/deployment.svg" },
+      { label: "S3", icon: "/images/Aboutus/stack/database-design.svg" },
+      { label: "IAM", icon: "/images/Aboutus/stack/auth.svg" },
+      { label: "VPC", icon: "/images/HomePage/stack/apis.svg" },
+      { label: "Lambda", icon: "/images/HomePage/stack/automation.svg" },
     ],
   },
   {
-    title: "Master Modern Web Development: Angular 7",
-    image: "/images/HomePage/angular7_homepage.webp",
-    href: "/courses/angular/",
+    title: "Node.js Course",
+    image: "/images/HomePage/node_homepage.webp",
+    href: "/courses/node/",
     tags: [
-      { label: "TypeScript", icon: "/images/HomePage/stack/javascript.svg" },
-      { label: "RxJS", icon: "/images/HomePage/stack/apis.svg" },
-      { label: "NgRx", icon: "/images/HomePage/stack/react.svg" },
-      { label: "Components", icon: "/images/HomePage/stack/html.svg" },
-      { label: "Routing", icon: "/images/Aboutus/stack/rest-api.svg" },
-      { label: "Forms", icon: "/images/HomePage/stack/css.svg" },
+      { label: "Node.js", icon: "/images/HomePage/stack/nodejs.svg" },
+      { label: "Express", icon: "/images/HomePage/stack/apis.svg" },
+      { label: "JavaScript", icon: "/images/HomePage/stack/javascript.svg" },
+      { label: "MongoDB", icon: "/images/Aboutus/stack/mysql.svg" },
+      { label: "REST APIs", icon: "/images/Aboutus/stack/rest-api.svg" },
+      { label: "JWT Auth", icon: "/images/Aboutus/stack/auth.svg" },
+    ],
+  },
+  {
+    title: "UI/UX Design Course",
+    image: "/images/HomePage/ux_homepage.webp",
+    href: "/courses/ux/",
+    tags: [
+      { label: "Figma", icon: "/images/Aboutus/stack/uiux.svg" },
+      { label: "Wireframes", icon: "/images/Aboutus/stack/responsive.svg" },
+      { label: "Prototyping", icon: "/images/HomePage/stack/apis.svg" },
+      { label: "UI Systems", icon: "/images/HomePage/stack/css.svg" },
+      { label: "Research", icon: "/images/Aboutus/stack/debug.svg" },
+      { label: "Portfolio", icon: "/images/Aboutus/stack/cms.svg" },
     ],
   },
 ];
@@ -151,8 +151,8 @@ export default function Programmes() {
             <span className="hire-title-accent">IT Programmes</span>
           </h2>
           <p className="mt-3 max-w-[560px] text-[15px] leading-6 text-[#7A828C]">
-            The problem isn&apos;t lack of effort. It&apos;s hidden friction in
-            how the brain learns, stores, and recalls
+            Pick a track companies hire for—Python, React, Angular, Node.js,
+            AWS, Advanced JavaScript, or UI/UX—with live projects in every batch.
           </p>
         </div>
         <div className="hidden shrink-0 gap-3 sm:flex">
@@ -221,6 +221,9 @@ export default function Programmes() {
                           src={tag.icon}
                           alt={`${tag.label} icon`}
                           className="h-3.5 w-3.5 object-contain"
+                          loading="lazy"
+                          decoding="async"
+                          fetchPriority="low"
                         />
                         {tag.label}
                       </span>

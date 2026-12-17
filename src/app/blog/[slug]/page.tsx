@@ -9,6 +9,7 @@ import {
   buildPageMetadata,
   canonicalUrl,
 } from "@/lib/seo";
+import "@/styles/blog.scss";
 
 type ArticleParams = { slug: string };
 
@@ -71,45 +72,39 @@ export default function BlogArticlePage({ params }: { params: ArticleParams }) {
           { name: post.title, path: `/blog/${post.slug}` },
         ])}
       />
-      <article className="page-gutter mx-auto max-w-3xl py-12">
-        <p className="text-sm font-semibold uppercase tracking-wide text-[#F2184F]">
-          {post.category}
-        </p>
-        <h1 className="poppinsFont mt-3 text-3xl font-semibold leading-tight text-[#1C2430] sm:text-4xl">
-          {post.title}
-        </h1>
-        <p className="mt-3 text-sm text-[#5E6772]">
-          <time dateTime={post.datePublished}>{post.datePublished}</time>
-          {" · "}
-          {SEO_CONFIG.founder.name}
-        </p>
-        <img
-          src={post.image}
-          alt={post.title}
-          className="mt-8 w-full rounded-2xl object-cover"
-          width={1200}
-          height={630}
-        />
-        <div className="mt-8 space-y-8 text-[#3A4350]">
-          {post.sections.map((section) => (
-            <section key={section.heading}>
-              <h2 className="poppinsFont text-2xl font-semibold text-[#1C2430]">
-                {section.heading}
-              </h2>
-              {section.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="mt-3 leading-7">
-                  {paragraph}
-                </p>
-              ))}
-            </section>
-          ))}
-        </div>
-        <p className="mt-10">
-          <Link href="/blog/" className="demo-btn inline-flex">
-            Back to all articles
-          </Link>
-        </p>
-      </article>
+      <div className="page-gutter blog-article-shell">
+        <article className="blog-article">
+          <p className="blog-article-kicker">{post.category}</p>
+          <h1 className="blog-article-title">{post.title}</h1>
+          <p className="blog-article-meta">
+            <time dateTime={post.datePublished}>{post.datePublished}</time>
+            {" · "}
+            {SEO_CONFIG.founder.name}
+          </p>
+          <img
+            src={post.image}
+            alt={post.title}
+            className="blog-article-image"
+            width={1200}
+            height={630}
+          />
+          <div className="blog-article-body">
+            {post.sections.map((section) => (
+              <section key={section.heading} className="blog-article-section">
+                <h2 className="blog-article-heading">{section.heading}</h2>
+                {section.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </section>
+            ))}
+          </div>
+          <p className="blog-article-back">
+            <Link href="/blog/" className="demo-btn inline-flex">
+              Back to all articles
+            </Link>
+          </p>
+        </article>
+      </div>
     </main>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, Briefcase } from "lucide-react";
+import SmartImage from "@/components/common/SmartImage";
 
 function ShieldCheckIcon() {
   return (
@@ -161,8 +162,8 @@ export default function WhyInfinitech() {
           <span className="hire-title-accent">Infinitech</span>
         </h2>
         <p className="why-subtitle mt-3">
-          The problem isn&apos;t lack of effort. It&apos;s hidden friction in
-          how the brain learns, stores, and recalls
+          Hire-ready skills, a built-in internship, and mentors who stay with
+          you until the offer letter.
         </p>
       </div>
 
@@ -224,12 +225,11 @@ export default function WhyInfinitech() {
         </div>
 
         <div className="why-visual">
-          <img
+          <SmartImage
             src="/images/HomePage/chooseInfinitectBanner.webp"
             alt="Infinitech mentors teaching students in a classroom"
             className="why-visual-image"
-            loading="lazy"
-            decoding="async"
+            sizes="(max-width: 768px) 92vw, 560px"
           />
         </div>
       </div>

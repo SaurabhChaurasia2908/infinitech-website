@@ -14,6 +14,8 @@ import CourseOverview from "./CourseOverview";
 import CourseTrainingWorks from "./CourseTrainingWorks";
 import CourseWhyChoose from "./CourseWhyChoose";
 import type { CoursePageContent } from "./types";
+import "@/styles/course.scss";
+import "@/styles/placement.scss";
 
 export default function CoursePage({ course }: { course: CoursePageContent }) {
   const faqs = COURSE_FAQ_ITEMS[course.slug] ?? [];
@@ -31,7 +33,10 @@ export default function CoursePage({ course }: { course: CoursePageContent }) {
       <CourseHero hero={course.hero} />
       <PlacementStats />
       <CourseOverview overview={course.overview} />
-      <CourseCurriculum curriculum={course.curriculum} />
+      <CourseCurriculum
+        curriculum={course.curriculum}
+        courseName={course.meta.title}
+      />
       <CourseTrainingWorks training={course.training} />
       <CourseWhyChoose why={course.why} />
       <HomeFaq items={faqs} />

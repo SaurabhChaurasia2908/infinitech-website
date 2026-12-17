@@ -7,6 +7,7 @@ import {
   buildFounderPersonSchema,
   buildPageMetadata,
 } from "@/lib/seo";
+import "@/styles/meet-jigar.scss";
 
 export const metadata = buildPageMetadata({
   title: "Meet Jigar Pandya | Founder & Lead IT Mentor at Infinitech",

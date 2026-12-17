@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import SmartImage from "@/components/common/SmartImage";
 
 function TickIcon() {
   return (
@@ -82,12 +83,11 @@ export default function InternshipCareer() {
             </a>
           </div>
           <div className="support-image support-image-internship">
-            <img
+            <SmartImage
               src="/images/HomePage/GuaranteeIntership.webp"
               alt="Mentor reviewing code with a student during internship training"
               className="support-image-internship-photo"
-              loading="lazy"
-              decoding="async"
+              sizes="(max-width: 768px) 92vw, 560px"
             />
           </div>
         </div>
@@ -96,12 +96,11 @@ export default function InternshipCareer() {
       <section className="support-section support-section-priority page-gutter">
         <div className="support-layout support-layout-priority">
           <div className="support-image support-image-priority">
-            <img
+            <SmartImage
               src="/images/HomePage/priority.webp"
               alt="Infinitech graduate holding a completion certificate"
               className="support-image-priority-photo"
-              loading="lazy"
-              decoding="async"
+              sizes="(max-width: 768px) 92vw, 560px"
             />
           </div>
           <div className="support-copy support-copy-priority">

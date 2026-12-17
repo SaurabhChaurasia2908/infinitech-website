@@ -13,10 +13,19 @@
 
 - [Home](https://infinitech-website-sigma.vercel.app/): Overview of IT programmes, stats, hiring partners, training methodology, upcoming batches, and FAQs.
 - [About Us](https://infinitech-website-sigma.vercel.app/about/): Institute story, vision, mission, technical stack, trainers, and practical learning philosophy.
-- [Placement Success](https://infinitech-website-sigma.vercel.app/placement/): Placement statistics, hiring partners, placement cell workflow, and placed student profiles.
+- [IT Training with Placement Support in Mumbai](https://infinitech-website-sigma.vercel.app/placement/): Placement statistics, hiring partners, placement cell workflow, and placed student profiles.
 - [Meet Jigar Pandya](https://infinitech-website-sigma.vercel.app/meet-jigar/): Founder & Lead Mentor profile — 18+ years of industry experience, 7,000+ mentored, C-DAC Web Department Module Lead.
-- [Blog & Career Resources](https://infinitech-website-sigma.vercel.app/blog/): Programming tutorials, frontend/backend roadmaps, and IT job preparation guides.
-- [Contact Us & Free Demo](https://infinitech-website-sigma.vercel.app/contact/): Admissions enquiries, free demo class booking, corporate training, and Mulund West Mumbai campus details.
+- [IT Career Guides and Coding Roadmaps](https://infinitech-website-sigma.vercel.app/blog/): Programming tutorials, frontend/backend roadmaps, and IT job preparation guides.
+- [Contact Our IT Training Institute in Mulund West](https://infinitech-website-sigma.vercel.app/contact/): Admissions enquiries, free demo class booking, corporate training, and Mulund West Mumbai campus details.
+
+## Career Articles
+
+- [Best Programming Languages to Learn in 2026](https://infinitech-website-sigma.vercel.app/blog/best-programming-languages-2026/): How to pick a first language from roles Mumbai hiring partners actually interview for.
+- [Full Stack Developer Career Guide](https://infinitech-website-sigma.vercel.app/blog/full-stack-developer-career-guide/): What “full stack” means for junior interviews and how to sequence HTML, CSS, JavaScript, React or Angular, and Node.
+- [How to Get Your First IT Job With No Experience](https://infinitech-website-sigma.vercel.app/blog/first-it-job-with-no-experience/): Portfolio, internship, and interview steps for freshers and career switchers.
+- [Frontend Roadmap for Beginners](https://infinitech-website-sigma.vercel.app/blog/frontend-roadmap-for-beginners/): A practical path from HTML and CSS to JavaScript and one framework.
+- [Backend Essentials](https://infinitech-website-sigma.vercel.app/blog/backend-essentials/): APIs, databases, and Node.js basics that junior backend interviews test.
+- [Projects That Get You Hired](https://infinitech-website-sigma.vercel.app/blog/projects-that-get-you-hired/): Project ideas that show real skill to Infinitech hiring partners.
 
 ## IT Training Courses
 

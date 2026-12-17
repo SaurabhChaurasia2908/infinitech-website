@@ -9,9 +9,10 @@ import {
   buildFaqSchema,
   buildPageMetadata,
 } from "@/lib/seo";
+import "@/styles/blog.scss";
 
 export const metadata = buildPageMetadata({
-  title: "IT Career Blog, Tutorials & Developer Roadmaps | Infinitech",
+  title: "IT Career Guides and Coding Roadmaps | Infinitech",
   description:
     "Read practical coding tutorials, frontend and backend roadmaps, and IT career guides from Infinitech mentors to land your first software developer job.",
   path: "/blog",

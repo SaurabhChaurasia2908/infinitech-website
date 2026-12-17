@@ -65,8 +65,7 @@ export default function BlogArticles() {
             <img
               src={article.image}
               alt={article.title}
-              className="resources-card-image"
-            />
+              className="resources-card-image" decoding="async" fetchPriority="low" loading="lazy" />
             <div className="resources-card-copy">
               <h2 className="resources-card-title">{article.title}</h2>
               <p className="resources-card-body">{article.body}</p>

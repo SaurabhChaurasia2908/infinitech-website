@@ -36,8 +36,7 @@ export default function MeetJigarVision() {
             alt="Jigar Pandya mentoring students during a hands-on coding session"
             className="meet-jigar-vision-photo"
             width={560}
-            height={420}
-          />
+            height={420} decoding="async" fetchPriority="low" loading="lazy" />
         </div>
 
         <div className="meet-jigar-vision-copy">

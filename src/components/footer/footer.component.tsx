@@ -69,6 +69,9 @@ function FooterLogo() {
         src="/images/HomePage/footerInfinitexh.webp"
         alt={SITE_NAME}
         className="site-footer-logo"
+        loading="lazy"
+        decoding="async"
+        fetchPriority="low"
       />
     </a>
   );

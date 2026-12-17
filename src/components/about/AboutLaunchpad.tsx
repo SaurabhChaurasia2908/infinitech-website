@@ -258,8 +258,7 @@ function CalloutGraphic() {
       <img
         src="/images/Aboutus/infographic_chart_with_rocket_1.webp"
         alt="Infographic of career growth after practical training"
-        className="launchpad-callout-media-img"
-      />
+        className="launchpad-callout-media-img" decoding="async" fetchPriority="low" loading="lazy" />
     </span>
   );
 }
@@ -290,8 +289,8 @@ export default function AboutLaunchpad() {
             <p>
               Today, we help aspiring developers gain{" "}
               <span className="launchpad-emphasis">hands-on experience</span> in
-              PHP, Laravel, WordPress, Full Stack Development, APIs, databases,
-              version control systems, and modern web technologies.
+              Python, React, Angular, Advanced JavaScript, Node.js, AWS Cloud,
+              UI/UX, APIs, and version control through live projects.
             </p>
           </div>
         </div>
@@ -300,8 +299,7 @@ export default function AboutLaunchpad() {
           <img
             src="/images/Aboutus/launchpad.webp"
             alt="Infinitech office lobby and reception"
-            className="launchpad-image"
-          />
+            className="launchpad-image" decoding="async" fetchPriority="low" loading="lazy" />
           <span className="launchpad-fade" aria-hidden="true" />
         </div>
       </div>

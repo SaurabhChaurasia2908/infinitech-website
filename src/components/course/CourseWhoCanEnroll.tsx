@@ -110,6 +110,9 @@ export default function CourseWhoCanEnroll({
                     src={item.image}
                     alt={item.title}
                     className="audience-card-image"
+                    loading="lazy"
+                    decoding="async"
+                    fetchPriority="low"
                   />
                   <span className="audience-card-icon">
                     <Icon className="h-5 w-5" strokeWidth={2} />

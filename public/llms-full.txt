@@ -129,3 +129,11 @@ Yes. Flexible EMI and installment plans are available so students can start lear
 - Blog: https://infinitech-website-sigma.vercel.app/blog/
 - Contact & Free Demo: https://infinitech-website-sigma.vercel.app/contact/
 - Sitemap: https://infinitech-website-sigma.vercel.app/sitemap.xml
+
+### Career Articles
+- Best Programming Languages to Learn in 2026: https://infinitech-website-sigma.vercel.app/blog/best-programming-languages-2026/
+- Full Stack Developer Career Guide: https://infinitech-website-sigma.vercel.app/blog/full-stack-developer-career-guide/
+- How to Get Your First IT Job With No Experience: https://infinitech-website-sigma.vercel.app/blog/first-it-job-with-no-experience/
+- Frontend Roadmap for Beginners: https://infinitech-website-sigma.vercel.app/blog/frontend-roadmap-for-beginners/
+- Backend Essentials: https://infinitech-website-sigma.vercel.app/blog/backend-essentials/
+- Projects That Get You Hired: https://infinitech-website-sigma.vercel.app/blog/projects-that-get-you-hired/

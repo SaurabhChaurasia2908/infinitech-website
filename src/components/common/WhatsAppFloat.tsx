@@ -7,7 +7,7 @@ export default function WhatsAppFloat() {
       target="_blank"
       rel="noreferrer"
       aria-label="Talk to us on WhatsApp"
-      className="group fixed bottom-5 right-5 z-50 inline-flex h-[52px] items-center rounded-full bg-[#25D366] p-3.5 text-sm font-semibold text-white shadow-[0_10px_25px_rgba(37,211,102,0.38)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1ebe5d] hover:pr-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 sm:bottom-6 sm:right-6"
+      className="group fixed bottom-24 right-4 z-50 inline-flex h-[52px] items-center rounded-full bg-[#25D366] p-3.5 text-sm font-semibold text-white shadow-[0_10px_25px_rgba(37,211,102,0.38)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1ebe5d] hover:pr-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 sm:bottom-6 sm:right-6"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

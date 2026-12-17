@@ -27,6 +27,8 @@ export default function MeetJigarHero() {
             className="meet-jigar-photo"
             width={430}
             height={372}
+            decoding="async"
+            fetchPriority="high"
           />
         </div>
       </div>

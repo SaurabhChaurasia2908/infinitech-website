@@ -45,8 +45,7 @@ export default function AboutLearning() {
           <img
             src="/images/Aboutus/learning.webp"
             alt="Students attending a technical seminar at Infinitech"
-            className="about-learning-image"
-          />
+            className="about-learning-image" decoding="async" fetchPriority="low" loading="lazy" />
           <span className="about-learning-fade" aria-hidden="true" />
         </div>
 

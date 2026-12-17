@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import type { ReactNode } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
@@ -215,47 +214,50 @@ function ModernIcon() {
 
 const ROWS: SkillRow[] = [
   {
-    title: "Backend Development",
-    tone: "blue",
-    icon: <BackendIcon />,
-    skills: [
-      { label: "PHP", icon: "/images/Aboutus/stack/php.svg" },
-      { label: "Laravel", icon: "/images/Aboutus/stack/laravel.svg" },
-      { label: "CodeIgniter", icon: "/images/Aboutus/stack/codeigniter.svg" },
-      { label: "REST API Development", icon: "/images/Aboutus/stack/rest-api.svg" },
-      { label: "Authentication Systems", icon: "/images/Aboutus/stack/auth.svg" },
-    ],
-  },
-  {
     title: "Frontend Development",
     tone: "green",
     icon: <FrontendIcon />,
     skills: [
-      { label: "HTML5", icon: "/images/Aboutus/stack/html5.svg" },
-      { label: "CSS3", icon: "/images/Aboutus/stack/css3.svg" },
-      { label: "Bootstrap", icon: "/images/Aboutus/stack/bootstrap.svg" },
+      { label: "HTML", icon: "/images/Aboutus/stack/html5.svg" },
+      { label: "CSS", icon: "/images/Aboutus/stack/css3.svg" },
       { label: "JavaScript", icon: "/images/Aboutus/stack/javascript.svg" },
-      { label: "jQuery", icon: "/images/Aboutus/stack/jquery.svg" },
+      { label: "React", icon: "/images/HomePage/stack/react.svg" },
+      { label: "Angular", icon: "/images/Aboutus/stack/javascript.svg" },
       { label: "Responsive Web Design", icon: "/images/Aboutus/stack/responsive.svg" },
     ],
   },
   {
-    title: "Database Technologies",
-    tone: "purple",
-    icon: <DatabaseIcon />,
+    title: "Backend Development",
+    tone: "blue",
+    icon: <BackendIcon />,
     skills: [
-      { label: "MySQL", icon: "/images/Aboutus/stack/mysql.svg" },
-      { label: "Database Design", icon: "/images/Aboutus/stack/database-design.svg" },
-      { label: "Query Optimization", icon: "/images/Aboutus/stack/query.svg" },
+      { label: "Python", icon: "/images/HomePage/stack/python.svg" },
+      { label: "Node.js", icon: "/images/HomePage/stack/nodejs.svg" },
+      { label: "Express", icon: "/images/Aboutus/stack/rest-api.svg" },
+      { label: "REST APIs", icon: "/images/Aboutus/stack/rest-api.svg" },
+      { label: "JWT Auth", icon: "/images/Aboutus/stack/auth.svg" },
     ],
   },
   {
-    title: "CMS & Frameworks",
+    title: "Cloud & Data",
+    tone: "purple",
+    icon: <DatabaseIcon />,
+    skills: [
+      { label: "AWS Cloud", icon: "/images/Aboutus/stack/hosting.svg" },
+      { label: "EC2 & S3", icon: "/images/Aboutus/stack/deployment.svg" },
+      { label: "MongoDB", icon: "/images/Aboutus/stack/mysql.svg" },
+      { label: "Database Design", icon: "/images/Aboutus/stack/database-design.svg" },
+    ],
+  },
+  {
+    title: "UI/UX Design",
     tone: "yellow",
     icon: <CmsIcon />,
     skills: [
-      { label: "WordPress", icon: "/images/Aboutus/stack/wordpress.svg" },
-      { label: "Custom CMS Development", icon: "/images/Aboutus/stack/cms.svg" },
+      { label: "Figma", icon: "/images/Aboutus/stack/uiux.svg" },
+      { label: "Wireframes", icon: "/images/Aboutus/stack/responsive.svg" },
+      { label: "Prototyping", icon: "/images/HomePage/stack/apis.svg" },
+      { label: "UI Systems", icon: "/images/Aboutus/stack/cms.svg" },
     ],
   },
   {
@@ -266,18 +268,18 @@ const ROWS: SkillRow[] = [
       { label: "Git & GitHub", icon: "/images/Aboutus/stack/git.svg" },
       { label: "Deployment Basics", icon: "/images/Aboutus/stack/deployment.svg" },
       { label: "Debugging Techniques", icon: "/images/Aboutus/stack/debug.svg" },
-      { label: "Hosting & Server Basics", icon: "/images/Aboutus/stack/hosting.svg" },
+      { label: "Version Control", icon: "/images/Aboutus/stack/version-control.svg" },
     ],
   },
   {
-    title: "Modern Development Skills",
+    title: "Career-Ready Skills",
     tone: "cyan",
     icon: <ModernIcon />,
     skills: [
-      { label: "Full Stack Development", icon: "/images/Aboutus/stack/fullstack.svg" },
-      { label: "AI-Assisted Coding Basics", icon: "/images/Aboutus/stack/ai.svg" },
-      { label: "Version Control Workflows", icon: "/images/Aboutus/stack/version-control.svg" },
-      { label: "UI/UX", icon: "/images/Aboutus/stack/uiux.svg" },
+      { label: "Full Stack Projects", icon: "/images/Aboutus/stack/fullstack.svg" },
+      { label: "Automation", icon: "/images/HomePage/stack/automation.svg" },
+      { label: "Portfolio Building", icon: "/images/Aboutus/stack/cms.svg" },
+      { label: "Interview Prep", icon: "/images/Aboutus/stack/ai.svg" },
     ],
   },
 ];
@@ -319,12 +321,15 @@ export default function AboutTechSkills() {
                 <ul className="tech-skills-pills !content-start !flex-none">
                   {row.skills.map((skill) => (
                     <li key={skill.label} className="tech-skills-pill">
-                      <Image
+                      <img
                         src={skill.icon}
                         alt={`${skill.label} icon`}
                         width={18}
                         height={18}
                         className="tech-skills-pill-icon"
+                        loading="lazy"
+                        decoding="async"
+                        fetchPriority="low"
                       />
                       <span>{skill.label}</span>
                     </li>
@@ -346,12 +351,15 @@ export default function AboutTechSkills() {
             <ul className="tech-skills-pills">
               {row.skills.map((skill) => (
                 <li key={skill.label} className="tech-skills-pill">
-                  <Image
+                  <img
                     src={skill.icon}
                     alt={`${skill.label} icon`}
                     width={18}
                     height={18}
                     className="tech-skills-pill-icon"
+                    loading="lazy"
+                    decoding="async"
+                    fetchPriority="low"
                   />
                   <span>{skill.label}</span>
                 </li>

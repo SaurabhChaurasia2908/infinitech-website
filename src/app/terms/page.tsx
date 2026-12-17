@@ -33,14 +33,13 @@ export default function TermsPage() {
           { name: "Terms of Use", path: "/terms" },
         ])}
       />
-      <article className="page-gutter mx-auto max-w-3xl py-12 text-[#3A4350]">
-        <h1 className="poppinsFont text-3xl font-semibold text-[#1C2430] sm:text-4xl">
-          Terms of Use
-        </h1>
-        <p className="mt-3 text-sm text-[#5E6772]">
+      <div className="page-gutter blog-article-shell">
+      <article className="blog-article legal-article">
+        <h1 className="blog-article-title">Terms of Use</h1>
+        <p className="blog-article-meta">
           Last updated <time dateTime={SEO_CONFIG.lastUpdated}>{SEO_CONFIG.lastUpdated}</time>
         </p>
-        <div className="mt-8 space-y-6 leading-7">
+        <div className="blog-article-body">
           <p>
             These terms cover your use of the {SEO_CONFIG.legalName} website at{" "}
             {SEO_CONFIG.siteUrl} and the enquiries you send through it. Enrolment
@@ -101,6 +100,7 @@ export default function TermsPage() {
           </section>
         </div>
       </article>
+      </div>
     </main>
   );
 }

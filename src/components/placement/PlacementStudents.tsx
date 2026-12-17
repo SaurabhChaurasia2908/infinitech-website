@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import type { Swiper as SwiperInstance } from "swiper";
 import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
@@ -127,28 +128,41 @@ function LinkedInIcon() {
   );
 }
 
-function StudentCard({ student }: { student: Student }) {
+function StudentCard({
+  student,
+  heading = true,
+}: {
+  student: Student;
+  /** Desktop grid uses real headings; looped slider clones must not. */
+  heading?: boolean;
+}) {
+  const NameTag = heading ? "h3" : "p";
+
   return (
     <article className="placement-student-card">
       <div className="placement-student-image-wrap">
         <img
           src={student.image}
-          alt={student.name}
+          alt={heading ? student.name : ""}
           className="placement-student-image"
           width={260}
           height={229}
+          decoding="async"
+          fetchPriority="low"
+          loading="lazy"
         />
       </div>
 
       <div className="placement-student-meta">
         <div className="placement-student-copy">
-          <h3 className="placement-student-name">{student.name}</h3>
+          <NameTag className="placement-student-name">{student.name}</NameTag>
           <p className="placement-student-role">{student.role}</p>
         </div>
         <a
           href={student.linkedin}
           className="placement-student-linkedin"
-          aria-label={`${student.name} on LinkedIn`}
+          aria-label={heading ? `${student.name} on LinkedIn` : undefined}
+          tabIndex={heading ? undefined : -1}
           target="_blank"
           rel="noreferrer"
         >
@@ -165,9 +179,22 @@ function StudentCard({ student }: { student: Student }) {
   );
 }
 
+function markSwiperDuplicates(swiper: SwiperInstance) {
+  swiper.slides.forEach((slide) => {
+    const isDuplicate = slide.classList.contains("swiper-slide-duplicate");
+    slide.setAttribute("aria-hidden", isDuplicate ? "true" : "false");
+    if (isDuplicate) {
+      slide.setAttribute("inert", "");
+    } else {
+      slide.removeAttribute("inert");
+    }
+  });
+}
+
 export default function PlacementStudents() {
   const [year, setYear] = useState<(typeof YEARS)[number]>(2026);
   const [page, setPage] = useState(1);
+  const swiperRef = useRef<SwiperInstance | null>(null);
 
   const filtered = useMemo(
     () => STUDENTS.filter((student) => student.year === year),
@@ -186,6 +213,12 @@ export default function PlacementStudents() {
     setPage(1);
   };
 
+  useEffect(() => {
+    if (swiperRef.current) {
+      markSwiperDuplicates(swiperRef.current);
+    }
+  }, [year, filtered.length]);
+
   return (
     <section className="placement-students-section page-gutter">
       <div className="placement-students-header">
@@ -196,8 +229,8 @@ export default function PlacementStudents() {
           </span>
         </h2>
         <p className="placement-students-subtitle">
-          Join a diverse community of learners building real-world Python
-          expertise for today&apos;s IT industry.
+          Join graduates from Python, React, Angular, Node.js, AWS, and UI/UX
+          tracks who are building careers across today&apos;s IT industry.
         </p>
       </div>
 
@@ -241,6 +274,12 @@ export default function PlacementStudents() {
             pauseOnMouseEnter: true,
           }}
           pagination={{ clickable: true }}
+          onSwiper={(swiper) => {
+            swiperRef.current = swiper;
+            markSwiperDuplicates(swiper);
+          }}
+          onSlideChange={markSwiperDuplicates}
+          onUpdate={markSwiperDuplicates}
           breakpoints={{
             0: {
               slidesPerView: 2,
@@ -266,7 +305,7 @@ export default function PlacementStudents() {
         >
           {filtered.slice(0, 16).map((student) => (
             <SwiperSlide key={student.id}>
-              <StudentCard student={student} />
+              <StudentCard student={student} heading={false} />
             </SwiperSlide>
           ))}
         </Swiper>

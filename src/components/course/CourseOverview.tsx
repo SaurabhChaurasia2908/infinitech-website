@@ -72,6 +72,9 @@ export default function CourseOverview({
             className="course-overview-image"
             width={560}
             height={480}
+            loading="lazy"
+            decoding="async"
+            fetchPriority="low"
           />
         </div>
       </div>
@@ -82,7 +85,15 @@ export default function CourseOverview({
           {overview.tools.map(({ label, iconSrc }) => (
             <li key={label} className="course-overview-tool-card">
               <span className="course-overview-tool-icon">
-                <img src={iconSrc} alt={label} width={32} height={32} />
+                <img
+                  src={iconSrc}
+                  alt={label}
+                  width={32}
+                  height={32}
+                  loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
+                />
               </span>
               <span className="course-overview-tool-name">{label}</span>
             </li>
@@ -112,7 +123,15 @@ export default function CourseOverview({
                 >
                   <div className="course-overview-tool-card">
                     <span className="course-overview-tool-icon">
-                      <img src={iconSrc} alt={label} width={32} height={32} />
+                      <img
+                        src={iconSrc}
+                        alt={label}
+                        width={32}
+                        height={32}
+                        loading="lazy"
+                        decoding="async"
+                        fetchPriority="low"
+                      />
                     </span>
                     <span className="course-overview-tool-name">{label}</span>
                   </div>

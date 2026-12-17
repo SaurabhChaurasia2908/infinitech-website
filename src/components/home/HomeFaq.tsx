@@ -146,7 +146,7 @@ export default function HomeFaq({
                     <Plus className="faq-question-icon" strokeWidth={2} />
                   )}
                 </button>
-                {isOpen ? <p className="faq-answer">{item.answer}</p> : null}
+                <p className="faq-answer">{item.answer}</p>
               </div>
             );
           })}

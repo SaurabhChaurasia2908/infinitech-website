@@ -1,0 +1,2488 @@
+/* Auto-split from globals.scss — course. Do not edit globals for these selectors. */
+
+.demo-btn,
+.explore-btn,
+.resources-card-btn,
+.why-card-cta,
+.faq-whatsapp-btn,
+.programme-arrow,
+.audience-arrow,
+.testimonials-arrow,
+.journey-nav,
+.blog-articles-page-nav,
+.blog-articles-page,
+.blog-category-filter {
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.resources-card,
+.audience-card,
+.why-card,
+.faq-cta-card,
+.faq-item,
+.blog-articles-section .resources-card,
+.course-overview-tool-card,
+.launchpad-approach-card,
+.placement-cell-card,
+.training-step-card {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.resources-card:hover,
+.audience-card:hover,
+.blog-articles-section .resources-card:hover,
+.course-overview-tool-card:hover,
+.launchpad-approach-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 4px 12px 0 rgba(40, 41, 61, 0.04),
+    0 18px 28px 0 rgba(96, 97, 112, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+.site-header,
+  .site-nav-courses-dropdown,
+  .site-header-chevron,
+  .demo-btn,
+  .explore-btn,
+  .resources-card,
+  .audience-card,
+  .resources-card-image,
+  .blog-articles-section .resources-card-image {
+    transition: none !important;
+  }
+.demo-btn:hover,
+  .explore-btn:hover,
+  .resources-card:hover,
+  .audience-card:hover,
+  .blog-articles-section .resources-card:hover,
+  .course-overview-tool-card:hover,
+  .launchpad-approach-card:hover {
+    transform: none !important;
+  }
+}
+
+.course-hero-banner {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 28px;
+  padding-top: 32px;
+  padding-bottom: 36px;
+}
+
+.course-hero-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.course-hero-title {
+  width: 100%;
+  max-width: 625px;
+  margin: 0;
+  color: var(--Big-Stone-800, #2d3b58);
+  font-family: var(--font-lato), Lato, sans-serif;
+  font-size: 42px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.course-hero-title-accent {
+  font-family: var(--font-lato), Lato, sans-serif;
+  font-size: inherit;
+  font-style: normal;
+  font-weight: 700;
+  line-height: inherit;
+  background: var(--Button, linear-gradient(180deg, #dea508 0%, #dd8600 100%));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.course-hero-copy {
+  width: 100%;
+  max-width: 560px;
+  margin: 0;
+  color: var(--neutral-500, #737373);
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 30px;
+}
+
+.course-hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.course-hero-btn {
+  display: inline-flex;
+  height: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  line-height: 1;
+}
+
+.course-hero-rating {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  color: #5e6772;
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 14px;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.course-hero-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.course-hero-star {
+  position: relative;
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.course-hero-star-base {
+  width: 18px;
+  height: 18px;
+  color: #e6e1da;
+}
+
+.course-hero-star-fill {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: #f5b301;
+}
+
+.course-hero-star-fill svg {
+  width: 18px;
+  height: 18px;
+}
+
+.course-hero-rating-score {
+  font-weight: 600;
+  color: #1c2430;
+  line-height: 1;
+}
+
+.course-hero-rating-g {
+  display: inline-flex;
+  height: 16px;
+  width: 16px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #fff;
+  color: #4285f4;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.course-hero-rating-text {
+  line-height: 1.2;
+}
+
+.course-hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.course-hero-image {
+  display: block;
+  width: 100%;
+  max-width: 584px;
+  height: auto;
+  margin-inline: auto;
+  object-fit: contain;
+  object-position: center;
+}
+
+@media (min-width: 768px) {
+.course-hero-cta-row .course-hero-btn {
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+.course-hero-banner {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    column-gap: 32px;
+    align-items: center;
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+.course-hero-stack {
+    grid-column: 1;
+    align-self: center;
+    gap: 22px;
+  }
+.course-hero-visual {
+    grid-column: 2;
+    align-self: center;
+    justify-content: flex-end;
+  }
+.course-hero-image {
+    margin-inline: 0 0;
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+.course-hero-banner {
+    gap: 24px;
+    padding-top: 28px;
+    padding-bottom: 32px;
+  }
+.course-hero-stack {
+    gap: 18px;
+  }
+.course-hero-title {
+    font-size: clamp(30px, 3.5vw + 12px, 36px);
+  }
+.course-hero-copy {
+    max-width: 100%;
+    font-size: 17px;
+    line-height: 28px;
+  }
+.course-hero-image {
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 639px) {
+.course-hero-banner {
+    gap: 20px;
+    padding-top: 20px;
+    padding-bottom: 24px;
+  }
+.course-hero-visual {
+    order: -1;
+  }
+.course-hero-stack {
+    gap: 16px;
+  }
+.course-hero-title {
+    font-size: clamp(26px, 6vw + 8px, 32px);
+  }
+.course-hero-copy {
+    font-size: 15px;
+    line-height: 24px;
+  }
+.course-hero-cta-row {
+    gap: 12px;
+  }
+.course-hero-cta-row .course-hero-btn {
+    width: 100%;
+  }
+.course-hero-rating {
+    font-size: 13px;
+    gap: 6px;
+  }
+.course-hero-image {
+    max-width: 100%;
+  }
+}
+
+.course-overview-section {
+  padding-top: 48px;
+  padding-bottom: 56px;
+  background: #fff;
+}
+
+.course-overview-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 32px;
+}
+
+.course-overview-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+}
+
+.course-overview-title {
+  margin: 0;
+  color: var(--Big-Stone-800, #2d3b58);
+  font-family: var(--font-lato), Lato, sans-serif;
+  font-size: 42px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.course-overview-title-accent {
+  font-family: var(--font-lato), Lato, sans-serif;
+  font-size: inherit;
+  font-style: normal;
+  font-weight: 700;
+  line-height: inherit;
+  background: var(--Button, linear-gradient(180deg, #dea508 0%, #dd8600 100%));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.course-overview-subtitle {
+  margin: 0;
+  color: var(--Big-Stone-800, #2d3b58);
+  font-family: var(--font-lato), Lato, sans-serif;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+.course-overview-body {
+  margin: 0;
+  max-width: 560px;
+  color: var(--neutral-500, #737373);
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 26px;
+}
+
+.course-overview-duration {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.course-overview-duration-label,
+.course-overview-tools-label {
+  margin: 0;
+  color: var(--Big-Stone-800, #2d3b58);
+  font-family: var(--font-lato), Lato, sans-serif;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.course-overview-duration-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.course-overview-duration-icon-box {
+  display: flex;
+  width: 48px;
+  height: 48px;
+  padding: 12px;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1px solid var(--Lightning-Yellow-100, #fff0cf);
+  background: var(--lightning-yellow-250, #fff8e9);
+  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.06);
+}
+
+.course-overview-duration-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+}
+
+.course-overview-duration-text {
+  margin: 0;
+  color: var(--Big-Stone-800, #2d3b58);
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.course-overview-duration-text strong {
+  font-weight: 700;
+  color: var(--Big-Stone-800, #2d3b58);
+}
+
+.course-overview-duration-text span {
+  color: var(--neutral-500, #737373);
+  font-weight: 400;
+}
+
+.course-overview-tools {
+  display: flex;
+  width: 100%;
+  max-width: 1440px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.course-overview-tools-grid {
+  display: flex;
+  width: 100%;
+  max-width: 1440px;
+  align-items: center;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.course-overview-tool-card {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 56px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--Big-Stone-200, #dee2ea);
+  background: #fff;
+  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.06);
+}
+
+.course-overview-tool-icon {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+}
+
+.course-overview-tool-icon svg {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+}
+
+.course-overview-tool-name {
+  color: var(--Big-Stone-800, #2d3b58);
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.course-overview-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.course-overview-image {
+  display: block;
+  width: 100%;
+  max-width: 530.229px;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+@media (min-width: 1024px) {
+.course-overview-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    column-gap: 40px;
+    align-items: center;
+  }
+.course-overview-visual {
+    justify-content: flex-end;
+  }
+.course-overview-image {
+    width: 530.229px;
+    height: 353.486px;
+    max-width: 100%;
+    margin-inline: 0;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+.course-overview-section {
+    padding-top: 40px;
+    padding-bottom: 48px;
+  }
+.course-overview-title {
+    font-size: clamp(30px, 3.5vw + 12px, 36px);
+  }
+.course-overview-subtitle {
+    font-size: 22px;
+    line-height: 30px;
+  }
+}
+
+@media (max-width: 639px) {
+.course-overview-section {
+    padding-top: 32px;
+    padding-bottom: 40px;
+  }
+.course-overview-layout {
+    gap: 24px;
+  }
+.course-overview-visual {
+    order: -1;
+  }
+.course-overview-title {
+    font-size: clamp(26px, 6vw + 8px, 32px);
+  }
+.course-overview-subtitle {
+    font-size: 20px;
+    line-height: 28px;
+  }
+.course-overview-body {
+    font-size: 15px;
+    line-height: 24px;
+  }
+.course-overview-tools {
+    margin-top: 24px;
+  }
+.course-overview-tools-grid {
+    gap: 12px;
+  }
+.course-overview-tool-card {
+    flex: 0 0 auto;
+    min-width: 148px;
+    padding: 10px 12px;
+  }
+.course-overview-tool-name {
+    font-size: 14px;
+  }
+}
+
+.course-overview-tools-mobile {
+  display: none;
+  width: 100%;
+  overflow: hidden;
+}
+
+.course-overview-tools-swiper {
+  width: 100%;
+  overflow: hidden;
+  padding: 2px 0;
+}
+
+.course-overview-tools-swiper .swiper-wrapper {
+  transition-timing-function: linear !important;
+}
+
+.course-overview-tool-slide {
+  width: auto !important;
+}
+
+@media (max-width: 1023px) {
+.course-overview-tools-desktop {
+    display: none;
+  }
+.course-overview-tools-mobile {
+    display: block;
+  }
+}
+
+.curriculum-section {
+  background: #fff;
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.curriculum-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.curriculum-title {
+  margin: 0;
+  color: #2d3b58;
+  font-family: var(--font-lato), Lato, sans-serif;
+  font-size: 42px;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.curriculum-subtitle {
+  margin: 0;
+  color: #737373;
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 140%;
+}
+
+.curriculum-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.curriculum-modules {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: sticky;
+  top: 98px;
+  align-self: start;
+  padding-bottom: 32px;
+}
+
+.curriculum-module {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.curriculum-module-index {
+  position: relative;
+  display: flex;
+  width: 48px;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 8px;
+}
+
+.curriculum-module-number {
+  display: flex;
+  width: 48px;
+  padding: 8px 0;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  border: 1px solid #dee2ea;
+  background: #f5f6f8;
+  color: #737373;
+  font-family: var(--font-lato), Lato, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.06);
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+.curriculum-module-index.is-active .curriculum-module-number {
+  border: 1px solid var(--Lightning-Yellow-200, #ffe2a3);
+  background: var(--lightning-yellow-250, #fff8e9);
+  color: #dea508;
+}
+
+.curriculum-module-line {
+  position: absolute;
+  left: 50%;
+  top: 56px;
+  bottom: -14px;
+  width: 2px;
+  background: #dee2ea;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.curriculum-module-index.is-active .curriculum-module-line {
+  background: var(--Lightning-Yellow-200, #ffe2a3);
+}
+
+.curriculum-module-card {
+  border: 1px solid #dee2ea;
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.curriculum-module-trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.curriculum-module-trigger-main {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  width: 100%;
+}
+
+.curriculum-list-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+}
+
+.curriculum-module-title {
+  color: #2d3b58;
+  font-family: var(--font-lato), Lato, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.curriculum-module-chevron {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: #2d3b58;
+  transition: transform 0.25s ease;
+}
+
+.curriculum-module-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.curriculum-module:not(.is-open) .curriculum-topic-list {
+  display: none;
+}
+
+.curriculum-topic-list {
+  margin: 0;
+  padding: 0 18px 8px 18px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.curriculum-topic-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px dashed #dee2ea;
+  color: #737373;
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+.curriculum-topic-tick {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+}
+
+.curriculum-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: sticky;
+  top: 98px;
+}
+
+.curriculum-seat-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.curriculum-highlights,
+.curriculum-placed-card,
+.curriculum-seat-card {
+  border: 1px solid #dee2ea;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(40, 41, 61, 0.04);
+}
+
+.curriculum-placed-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.curriculum-placed-body {
+  width: 100%;
+  min-width: 0;
+}
+
+.curriculum-placed-swiper {
+  width: 100%;
+  position: relative;
+}
+
+.curriculum-placed-swiper .swiper-pagination {
+  position: static;
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.curriculum-placed-swiper .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  margin: 0 !important;
+  background: #dee2ea;
+  opacity: 1;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.curriculum-placed-swiper .swiper-pagination-bullet-active {
+  background: #f8bd05;
+  transform: scale(1.15);
+}
+
+.curriculum-placed-slide {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.curriculum-placed-photo-wrap {
+  width: 100%;
+  height: 320px;
+  align-self: stretch;
+  border-radius: 8px;
+  border: 1px solid var(--Big-Stone-200, #dee2ea);
+  background: #f8f9fa;
+  overflow: hidden;
+}
+
+.curriculum-placed-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.curriculum-placed-info {
+  display: flex;
+  padding: 16px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 16px;
+  align-self: stretch;
+  border-radius: 10px;
+  border: 1px solid var(--Big-Stone-200, #dee2ea);
+  background: #f8f9fa;
+  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.06);
+}
+
+.curriculum-placed-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.curriculum-placed-name {
+  margin: 0;
+  color: var(--Big-Stone-800, #2d3b58);
+  font-family: var(--font-lato), Lato, sans-serif;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.curriculum-placed-role {
+  margin: 0;
+  color: var(--neutral-500, #737373);
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.curriculum-placed-linkedin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 1px solid var(--Big-Stone-200, #dee2ea);
+  background: #fff;
+  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.06);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.curriculum-placed-linkedin-svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+}
+
+.curriculum-placed-linkedin:hover {
+  border-color: #d0d5dd;
+  background: #f9fafb;
+}
+
+.curriculum-placed-footer {
+  padding-top: 16px;
+  border-top: 1px solid var(--Big-Stone-200, #dee2ea);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.curriculum-placed-at {
+  color: var(--Big-Stone-800, #2d3b58);
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.curriculum-placed-company {
+  height: 24px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.curriculum-placed-company-name,
+.placement-student-company-name {
+  color: #2d3b58;
+  font-family: var(--font-lato), Lato, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: -0.01em;
+}
+
+.curriculum-placed-cta {
+  display: flex;
+  height: 44px;
+  padding: 4px 16px;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  align-self: stretch;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--Lightning-Yellow-400, #f8bd05);
+  background: var(--Button, linear-gradient(180deg, #dea508 0%, #dd8600 100%));
+}
+
+.curriculum-phone-row {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.curriculum-phone-code {
+  padding-left: 10px;
+  padding-right: 26px;
+  text-overflow: clip;
+}
+
+.curriculum-highlights {
+  padding: 22px;
+}
+
+.curriculum-aside-title {
+  margin: 0;
+  color: #2d3b58;
+  font-family: var(--font-lato), Lato, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 30px;
+}
+
+.curriculum-highlight-list {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.curriculum-highlight-item {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.curriculum-highlight-icon {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #f8f9fa;
+}
+
+.curriculum-highlight-icon svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+}
+
+.curriculum-highlight-title {
+  margin: 0 0 4px;
+  color: #2d3b58;
+  font-family: var(--font-lato), Lato, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.curriculum-highlight-body {
+  margin: 0;
+  color: #737373;
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.curriculum-seat-card {
+  padding: 22px;
+}
+
+.curriculum-seat-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.curriculum-seat-copy {
+  margin: 0;
+  color: #737373;
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.curriculum-seat-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.curriculum-seat-meta-item {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+
+.curriculum-seat-meta-item svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+}
+
+.curriculum-seat-meta-label {
+  margin: 0;
+  color: #737373;
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.curriculum-seat-meta-value {
+  margin: 2px 0 0;
+  color: #2d3b58;
+  font-family: var(--font-lato), Lato, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.curriculum-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.curriculum-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #2d3b58;
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.curriculum-required {
+  color: #fb2c36;
+}
+
+.curriculum-form-input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #dee2ea;
+  border-radius: 8px;
+  background: #fff;
+  color: #2d3b58;
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 140%;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.curriculum-form-input::placeholder {
+  color: #9aa3b2;
+}
+
+.curriculum-form-input:focus {
+  border-color: #dd8600;
+}
+
+.curriculum-form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%232D3B58' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 40px;
+}
+
+.curriculum-form-error {
+  margin: 0;
+  color: #fb2c36;
+  font-size: 13px;
+}
+
+.curriculum-enroll-btn {
+  display: flex;
+  width: 100%;
+  height: 44px;
+  padding: 4px 16px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.curriculum-privacy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  color: #737373;
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 18px;
+  text-align: center;
+  white-space: normal;
+}
+
+.curriculum-privacy a {
+  color: #1c2430;
+  text-decoration: underline;
+}
+
+@media (max-width: 1023px) {
+.curriculum-layout {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+.curriculum-modules,
+  .curriculum-aside {
+    position: static;
+    min-width: 0;
+    width: 100%;
+    padding-bottom: 0;
+  }
+.curriculum-module,
+  .curriculum-module-card,
+  .curriculum-placed-card,
+  .curriculum-seat-card {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+.curriculum-placed-card {
+    overflow: hidden;
+  }
+.curriculum-placed-photo-wrap {
+    height: 260px;
+  }
+}
+
+@media (max-width: 639px) {
+.curriculum-section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+.curriculum-title {
+    font-size: 32px;
+  }
+.curriculum-module {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 8px;
+  }
+.curriculum-module-index,
+  .curriculum-module-number {
+    width: 40px;
+  }
+.curriculum-module-number {
+    font-size: 14px;
+  }
+.curriculum-module-line {
+    top: 48px;
+  }
+.curriculum-module-trigger {
+    width: 100%;
+    padding: 14px;
+  }
+.curriculum-topic-list {
+    padding: 0 14px 6px;
+  }
+.curriculum-seat-meta {
+    grid-template-columns: 1fr;
+  }
+}
+
+.audience-section {
+  background: #fff;
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+
+.audience-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.audience-title {
+  color: #2d3b58;
+  font-family: var(--font-lato), Lato, sans-serif;
+  font-size: 42px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.audience-subtitle {
+  color: #737373;
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 140%;
+}
+
+.audience-swiper {
+  position: relative;
+  width: 100%;
+}
+
+.audience-swiper-nav {
+  display: none;
+}
+
+.audience-dots {
+  display: none;
+}
+
+.audience-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.audience-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid #dee2ea;
+  background: #fff;
+  box-shadow:
+    0 2px 8px 0 rgba(40, 41, 61, 0.02),
+    0 16px 24px 0 rgba(96, 97, 112, 0.1);
+}
+
+.audience-arrow {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #dea508 0%, #dd8600 100%);
+  color: #fff;
+  box-shadow: 0 8px 17px 0 rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+.audience-arrow:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.audience-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #dee2ea;
+  cursor: pointer;
+}
+
+.audience-dot.is-active {
+  width: 20px;
+  background: linear-gradient(180deg, #dea508 0%, #dd8600 100%);
+}
+
+.audience-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: visible;
+}
+
+.audience-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 14px 14px 0 0;
+}
+
+.audience-card-icon {
+  position: absolute;
+  left: 50%;
+  bottom: -22px;
+  z-index: 1;
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #dea508 0%, #dd8600 100%);
+  color: #fff;
+  box-shadow: 0 8px 17px 0 rgba(0, 0, 0, 0.12);
+  transform: translateX(-50%);
+}
+
+.audience-card-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 36px 18px 24px;
+  text-align: center;
+}
+
+.audience-card-title {
+  color: #2d3b58;
+  font-family: var(--font-lato), Lato, sans-serif;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.audience-card-body {
+  color: #737373;
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+}
+
+@media (max-width: 1023px) {
+.audience-title,
+  .support-title,
+  .batch-title,
+  .faq-title,
+  .resources-title {
+    font-size: 32px;
+  }
+.audience-swiper-nav {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+.audience-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+  }
+.audience-grid {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 0;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+.audience-grid::-webkit-scrollbar {
+    display: none;
+  }
+.audience-card {
+    flex: 0 0 min(300px, 78vw);
+    scroll-snap-align: start;
+  }
+}
+
+.course-footer-cta {
+  display: flex;
+  width: 100%;
+  padding-top: 0;
+  padding-bottom: 0;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: var(--Big-Stone-950, #0d1628);
+  box-sizing: border-box;
+}
+
+.course-footer-cta-card {
+  display: flex;
+  width: 100%;
+  max-width: none;
+  min-height: 321px;
+  margin-top: 48px;
+  margin-inline: auto;
+  padding: 16px 16px 16px 32px;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  align-self: stretch;
+  border-radius: 10px;
+  background: var(--Big-Stone-900, #202c45);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.course-footer-cta-copy {
+  display: flex;
+  width: 640px;
+  max-width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.course-footer-cta-title {
+  margin: 0;
+  color: var(--Big-Stone-50, #f8f9fa);
+  text-align: left;
+  font-family: var(--font-lato), Lato, sans-serif;
+  font-size: 42px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.course-footer-cta-title-accent {
+  font-family: var(--font-lato), Lato, sans-serif;
+  font-size: 42px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  background: var(--Button, linear-gradient(180deg, #dea508 0%, #dd8600 100%));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.course-footer-cta-body {
+  margin: 16px 0 24px;
+  color: var(--neutral-100, #f5f5f5);
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+}
+
+.course-footer-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.course-footer-cta-btn {
+  display: inline-flex;
+  height: 44px;
+  padding: 4px 16px;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  border-radius: 10px;
+  border: 0;
+  font-family: var(--font-inter), Inter, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: normal;
+  text-decoration: none;
+  white-space: nowrap;
+  box-sizing: border-box;
+  color: #fff;
+}
+
+.course-footer-cta-btn-primary {
+  border: 1px solid #f8bd05;
+  background: linear-gradient(180deg, #dea508 0%, #dd8600 100%);
+  box-shadow: 0 8px 17px 0 rgba(0, 0, 0, 0.1);
+}
+
+.course-footer-cta-btn-secondary {
+  background: var(--Big-Stone-600, #52678e);
+  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.06);
+}
+
+.course-footer-cta-arrow {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+}
+
+.course-footer-cta-image {
+  display: block;
+  width: 392px;
+  height: 292px;
+  max-width: 100%;
+  flex-shrink: 0;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+}
+
+@media (max-width: 1100px) {
+.course-footer-cta-card {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding: 20px;
+  }
+.course-footer-cta-copy {
+    width: 100%;
+  }
+.course-footer-cta-title,
+  .course-footer-cta-title-accent {
+    font-size: 32px;
+  }
+.course-footer-cta-image {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 392 / 292;
+  }
+}
+
+@media (max-width: 640px) {
+.course-footer-cta-card {
+    margin-top: 32px;
+    padding: 16px;
+    gap: 20px;
+  }
+.course-footer-cta-title,
+  .course-footer-cta-title-accent {
+    font-size: 28px;
+  }
+.course-footer-cta-body {
+    margin: 12px 0 20px;
+    font-size: 16px;
+  }
+.course-footer-cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+.course-footer-cta-btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 2560px) {
+.course-footer-cta-card {
+    min-height: 360px;
+    padding: 24px 24px 24px 40px;
+    gap: 32px;
+  }
+.course-footer-cta-copy {
+    width: 720px;
+  }
+.course-footer-cta-title,
+  .course-footer-cta-title-accent {
+    font-size: 48px;
+  }
+.course-footer-cta-body {
+    margin: 18px 0 28px;
+    font-size: 20px;
+  }
+.course-footer-cta-image {
+    width: 480px;
+    height: 358px;
+  }
+.course-footer-cta-btn {
+    height: 52px;
+    padding: 4px 20px;
+    font-size: 16px;
+  }
+.course-footer-cta-arrow {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@media (min-width: 3840px) {
+.course-footer-cta-card {
+    min-height: 400px;
+    padding: 28px 28px 28px 48px;
+  }
+.course-footer-cta-copy {
+    width: 800px;
+  }
+.course-footer-cta-title,
+  .course-footer-cta-title-accent {
+    font-size: 56px;
+  }
+.course-footer-cta-body {
+    font-size: 22px;
+  }
+.course-footer-cta-image {
+    width: 560px;
+    height: 418px;
+  }
+.course-footer-cta-btn {
+    height: 56px;
+    padding: 4px 24px;
+    font-size: 17px;
+  }
+.course-footer-cta-arrow {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 1439px) {
+.hero-title,
+  .hero-title-accent,
+  .about-hero-title,
+  .about-hero-title-accent,
+  .course-hero-title,
+  .course-hero-title-accent,
+  .course-overview-title,
+  .course-overview-title-accent,
+  .hire-title,
+  .hire-title-accent,
+  .programmes-title,
+  .empower-title,
+  .empower-title-accent,
+  .training-title,
+  .training-title-accent,
+  .training-title-to,
+  .testimonials-title,
+  .testimonials-title-accent,
+  .audience-title,
+  .support-title,
+  .support-title-priority,
+  .support-title-priority-accent,
+  .batch-title,
+  .faq-title,
+  .resources-title,
+  .it-guide-title,
+  .it-guide-title-accent,
+  .launchpad-title,
+  .launchpad-title-accent,
+  .vision-title,
+  .vision-title-accent,
+  .tech-skills-title,
+  .tech-skills-title-accent,
+  .founder-title,
+  .founder-title-accent,
+  .trainers-title,
+  .trainers-title-accent,
+  .about-placements-title,
+  .about-placements-title-accent,
+  .about-learning-title,
+  .about-learning-title-accent,
+  .journey-title,
+  .journey-title-accent {
+    font-size: clamp(28px, 2.6vw + 16px, 42px);
+  }
+.empower-title,
+  .support-body-priority,
+  .support-list-title-internship,
+  .support-list-internship,
+  .why-card-list,
+  .training-step-body,
+  .hero-copy,
+  .hero-title,
+  .about-hero-title,
+  .about-hero-copy,
+  .course-hero-title,
+  .course-hero-copy {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1439px) {
+.empower-section,
+  .testimonials,
+  .audience-section,
+  .batch-section,
+  .faq-section,
+  .resources-section,
+  .support-section,
+  .support-section-internship,
+  .launchpad-section,
+  .vision-section {
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+.audience-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    overflow: visible;
+  }
+.audience-card {
+    flex: unset;
+  }
+}
+
+@media (max-width: 1023px) {
+.empower-section,
+  .testimonials,
+  .audience-section,
+  .batch-section,
+  .faq-section,
+  .resources-section,
+  .support-section,
+  .support-section-internship,
+  .launchpad-section,
+  .vision-section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+.testimonials-subtitle,
+  .audience-subtitle,
+  .batch-subtitle,
+  .faq-subtitle,
+  .resources-subtitle {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+.audience-card {
+    flex-basis: min(280px, 82vw);
+  }
+}
+
+@media (max-width: 639px) {
+.hero-title,
+  .hero-title-accent,
+  .about-hero-title,
+  .about-hero-title-accent,
+  .course-hero-title,
+  .course-hero-title-accent,
+  .course-overview-title,
+  .course-overview-title-accent,
+  .hire-title,
+  .hire-title-accent,
+  .programmes-title,
+  .empower-title,
+  .empower-title-accent,
+  .training-title,
+  .training-title-accent,
+  .training-title-to,
+  .testimonials-title,
+  .testimonials-title-accent,
+  .audience-title,
+  .support-title,
+  .support-title-priority,
+  .support-title-priority-accent,
+  .batch-title,
+  .faq-title,
+  .resources-title,
+  .it-guide-title,
+  .it-guide-title-accent,
+  .launchpad-title,
+  .launchpad-title-accent,
+  .vision-title,
+  .vision-title-accent,
+  .tech-skills-title,
+  .tech-skills-title-accent,
+  .founder-title,
+  .founder-title-accent,
+  .trainers-title,
+  .trainers-title-accent,
+  .about-placements-title,
+  .about-placements-title-accent,
+  .about-learning-title,
+  .about-learning-title-accent,
+  .journey-title,
+  .journey-title-accent {
+    font-size: 26px;
+  }
+.hero-cta-row,
+  .about-hero-cta-row,
+  .course-hero-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+.hero-cta-row .demo-btn,
+  .hero-cta-row .explore-btn,
+  .about-hero-cta-row .demo-btn,
+  .about-hero-cta-row .explore-btn,
+  .course-hero-cta-row .course-hero-btn,
+  .it-guide-btn,
+  .batch-reserve,
+  .resources-card-btn {
+    width: 100%;
+    justify-content: center;
+  }
+.empower-section,
+  .testimonials,
+  .audience-section,
+  .batch-section,
+  .faq-section,
+  .resources-section,
+  .support-section,
+  .support-section-internship {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+}
+
+@media (min-width: 2560px) {
+.hero-title,
+  .hero-title-accent,
+  .about-hero-title,
+  .about-hero-title-accent,
+  .placement-hero-title,
+  .placement-hero-title-accent,
+  .course-hero-title,
+  .course-hero-title-accent,
+  .course-overview-title,
+  .course-overview-title-accent,
+  .blog-hero-title,
+  .blog-hero-title-accent,
+  .contact-hero-title,
+  .contact-hero-title-accent,
+  .hire-title,
+  .hire-title-accent,
+  .programmes-title,
+  .empower-title,
+  .empower-title-accent,
+  .training-title,
+  .training-title-accent,
+  .training-title-to,
+  .testimonials-title,
+  .testimonials-title-accent,
+  .audience-title,
+  .support-title,
+  .batch-title,
+  .faq-title,
+  .resources-title,
+  .it-guide-title,
+  .it-guide-title-accent,
+  .journey-title,
+  .journey-title-accent,
+  .curriculum-title,
+  .launchpad-title,
+  .launchpad-title-accent,
+  .vision-title,
+  .vision-title-accent,
+  .tech-skills-title,
+  .tech-skills-title-accent,
+  .founder-title,
+  .founder-title-accent,
+  .trainers-title,
+  .trainers-title-accent,
+  .about-learning-title,
+  .about-learning-title-accent,
+  .about-placements-title,
+  .about-placements-title-accent,
+  .placement-cell-title,
+  .placement-cell-title-accent,
+  .placement-students-title,
+  .placement-students-title-accent,
+  .meet-jigar-experience-title,
+  .meet-jigar-vision-title {
+    font-size: 48px;
+  }
+.contact-visit-title,
+  .contact-visit-title-accent,
+  .contact-panel-title,
+  .contact-panel-title-accent,
+  .founder-name,
+  .course-overview-subtitle,
+  .launchpad-story-heading,
+  .empower-initiatives-title,
+  .support-list-title,
+  .support-list-title-priority,
+  .batch-course-title,
+  .faq-cta-title,
+  .curriculum-aside-title,
+  .meet-jigar-highlights-title,
+  .vision-card-title,
+  .why-card-title,
+  .why-idle-title,
+  .placement-cell-card-title,
+  .training-step-title,
+  .journey-card-title,
+  .audience-card-title,
+  .resources-card-title,
+  .blog-articles-section .resources-card-title {
+    font-size: 28px;
+    line-height: 1.25;
+  }
+.hero-copy,
+  .about-hero-copy,
+  .placement-hero-copy,
+  .course-hero-copy,
+  .course-overview-body,
+  .blog-hero-subtitle,
+  .contact-hero-subtitle,
+  .contact-message-subtitle,
+  .testimonials-subtitle,
+  .audience-subtitle,
+  .batch-subtitle,
+  .faq-subtitle,
+  .resources-subtitle,
+  .curriculum-subtitle,
+  .journey-subtitle,
+  .launchpad-body,
+  .vision-subtitle,
+  .tech-skills-subtitle,
+  .founder-subtitle,
+  .founder-bio,
+  .trainers-subtitle,
+  .about-learning-subtitle,
+  .placement-cell-subtitle,
+  .placement-students-subtitle,
+  .meet-jigar-body,
+  .meet-jigar-experience-para,
+  .meet-jigar-vision-bio-text,
+  .empower-body,
+  .support-body,
+  .it-guide-body {
+    font-size: 20px;
+    line-height: 1.55;
+  }
+.about-stat-label,
+  .placement-stat-label,
+  .curriculum-module-title,
+  .curriculum-topic-item,
+  .curriculum-highlight-body,
+  .curriculum-seat-copy,
+  .curriculum-form-label,
+  .contact-info-content,
+  .contact-form-label,
+  .contact-form-input,
+  .site-header-nav .nav-link,
+  .demo-btn,
+  .explore-btn,
+  .placement-hero-btn,
+  .course-hero-btn {
+    font-size: 17px;
+  }
+.contact-info-label,
+  .curriculum-highlight-title,
+  .about-learning-list-heading,
+  .about-learning-item,
+  .empower-item,
+  .meet-jigar-highlight-item,
+  .meet-jigar-vision-stat,
+  .meet-jigar-vision-name,
+  .founder-highlight,
+  .tech-skills-row-title {
+    font-size: 20px;
+  }
+.demo-btn,
+  .explore-btn,
+  .placement-hero-btn,
+  .course-hero-btn,
+  .faq-whatsapp-btn,
+  .curriculum-enroll-btn,
+  .contact-form-submit,
+  .it-guide-btn,
+  .it-guide-btn-secondary,
+  .blog-articles-section .resources-card-btn,
+  .resources-card-btn {
+    height: 52px;
+    min-height: 52px;
+    padding-left: 22px;
+    padding-right: 22px;
+    font-size: 17px;
+  }
+.curriculum-highlight-icon,
+  .why-card-icon,
+  .contact-info-icon,
+  .course-overview-duration-icon-box,
+  .launchpad-approach-icon-box,
+  .curriculum-module-index,
+  .curriculum-module-number {
+    width: 48px;
+    height: 48px;
+  }
+.why-idle-icon svg,
+  .curriculum-highlight-icon svg,
+  .contact-info-icon svg,
+  .course-overview-duration-icon,
+  .launchpad-approach-icon,
+  .about-learning-tick,
+  .empower-tick,
+  .meet-jigar-highlight-check,
+  .meet-jigar-vision-check,
+  .founder-check,
+  .curriculum-topic-tick,
+  .curriculum-list-icon {
+    width: 28px;
+    height: 28px;
+  }
+.course-overview-tool-icon {
+    width: 40px;
+    height: 40px;
+  }
+.course-overview-tool-card {
+    min-height: 64px;
+    padding: 14px 18px;
+  }
+.trainers-heading,
+  .trainers-subtitle,
+  .trainers-swiper-wrap,
+  .vision-heading,
+  .vision-subtitle,
+  .tech-skills-heading,
+  .tech-skills-subtitle,
+  .tech-skills-list,
+  .tech-skills-row,
+  .founder-heading,
+  .founder-subtitle,
+  .founder-card,
+  .meet-jigar-inner,
+  .meet-jigar-experience-inner,
+  .meet-jigar-vision-inner,
+  .launchpad-callout,
+  .contact-details-layout,
+  .contact-map-frame,
+  .placement-companies-grid,
+  .about-placements-swiper-wrap,
+  .placement-students-grid,
+  .placement-students-swiper-wrap,
+  .it-guide-card,
+  .site-footer-inner,
+  .course-overview-tools,
+  .course-overview-tools-grid,
+  .journey-inner {
+    max-width: 1600px;
+  }
+.about-hero-image,
+  .placement-hero-image,
+  .course-hero-image {
+    max-width: 720px;
+  }
+.curriculum-layout {
+    gap: 48px;
+  }
+.curriculum-aside {
+    top: 108px;
+  }
+.curriculum-highlight-item {
+    gap: 16px;
+  }
+.contact-form-input,
+  .curriculum-form-input {
+    min-height: 52px;
+    font-size: 17px;
+  }
+.empower-section,
+  .audience-section,
+  .batch-section,
+  .faq-section,
+  .resources-section,
+  .support-section,
+  .support-section-internship,
+  .curriculum-section,
+  .course-overview-section,
+  .testimonials,
+  .launchpad-section,
+  .vision-section,
+  .tech-skills-section,
+  .founder-section,
+  .trainers-section,
+  .about-learning-section,
+  .about-placements-section,
+  .placement-students-section,
+  .meet-jigar-experience,
+  .contact-details-section,
+  .contact-map-section,
+  .blog-articles-section {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+.hero-banner,
+  .about-hero-banner,
+  .placement-hero-banner,
+  .course-hero-banner {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+}
+
+@media (min-width: 3840px) {
+.hero-title,
+  .hero-title-accent,
+  .about-hero-title,
+  .about-hero-title-accent,
+  .placement-hero-title,
+  .placement-hero-title-accent,
+  .course-hero-title,
+  .course-hero-title-accent,
+  .course-overview-title,
+  .course-overview-title-accent,
+  .blog-hero-title,
+  .blog-hero-title-accent,
+  .contact-hero-title,
+  .contact-hero-title-accent,
+  .hire-title,
+  .hire-title-accent,
+  .programmes-title,
+  .empower-title,
+  .empower-title-accent,
+  .training-title,
+  .training-title-accent,
+  .training-title-to,
+  .testimonials-title,
+  .testimonials-title-accent,
+  .audience-title,
+  .support-title,
+  .batch-title,
+  .faq-title,
+  .resources-title,
+  .it-guide-title,
+  .it-guide-title-accent,
+  .journey-title,
+  .journey-title-accent,
+  .curriculum-title,
+  .launchpad-title,
+  .launchpad-title-accent,
+  .vision-title,
+  .vision-title-accent,
+  .tech-skills-title,
+  .tech-skills-title-accent,
+  .founder-title,
+  .founder-title-accent,
+  .trainers-title,
+  .trainers-title-accent,
+  .about-learning-title,
+  .about-learning-title-accent,
+  .about-placements-title,
+  .about-placements-title-accent,
+  .placement-cell-title,
+  .placement-cell-title-accent,
+  .placement-students-title,
+  .placement-students-title-accent,
+  .meet-jigar-experience-title,
+  .meet-jigar-vision-title {
+    font-size: 56px;
+  }
+.contact-visit-title,
+  .contact-visit-title-accent,
+  .contact-panel-title,
+  .contact-panel-title-accent,
+  .founder-name,
+  .course-overview-subtitle,
+  .launchpad-story-heading,
+  .empower-initiatives-title,
+  .support-list-title,
+  .support-list-title-priority,
+  .batch-course-title,
+  .faq-cta-title,
+  .curriculum-aside-title,
+  .meet-jigar-highlights-title,
+  .vision-card-title,
+  .why-card-title,
+  .why-idle-title,
+  .placement-cell-card-title,
+  .training-step-title,
+  .journey-card-title,
+  .audience-card-title,
+  .resources-card-title,
+  .blog-articles-section .resources-card-title {
+    font-size: 32px;
+    line-height: 1.25;
+  }
+.hero-copy,
+  .about-hero-copy,
+  .placement-hero-copy,
+  .course-hero-copy,
+  .course-overview-body,
+  .blog-hero-subtitle,
+  .contact-hero-subtitle,
+  .contact-message-subtitle,
+  .testimonials-subtitle,
+  .audience-subtitle,
+  .batch-subtitle,
+  .faq-subtitle,
+  .resources-subtitle,
+  .curriculum-subtitle,
+  .journey-subtitle,
+  .launchpad-body,
+  .vision-subtitle,
+  .tech-skills-subtitle,
+  .founder-subtitle,
+  .founder-bio,
+  .trainers-subtitle,
+  .about-learning-subtitle,
+  .placement-cell-subtitle,
+  .placement-students-subtitle,
+  .meet-jigar-body,
+  .meet-jigar-experience-para,
+  .meet-jigar-vision-bio-text,
+  .empower-body,
+  .support-body,
+  .it-guide-body {
+    font-size: 22px;
+    line-height: 1.55;
+  }
+.about-stat-label,
+  .placement-stat-label,
+  .curriculum-module-title,
+  .curriculum-topic-item,
+  .curriculum-highlight-body,
+  .curriculum-seat-copy,
+  .curriculum-form-label,
+  .contact-info-content,
+  .contact-form-label,
+  .contact-form-input,
+  .site-header-nav .nav-link,
+  .demo-btn,
+  .explore-btn,
+  .placement-hero-btn,
+  .course-hero-btn {
+    font-size: 18px;
+  }
+.contact-info-label,
+  .curriculum-highlight-title,
+  .about-learning-list-heading,
+  .about-learning-item,
+  .empower-item,
+  .meet-jigar-highlight-item,
+  .meet-jigar-vision-stat,
+  .meet-jigar-vision-name,
+  .founder-highlight,
+  .tech-skills-row-title {
+    font-size: 22px;
+  }
+.demo-btn,
+  .explore-btn,
+  .placement-hero-btn,
+  .course-hero-btn,
+  .faq-whatsapp-btn,
+  .curriculum-enroll-btn,
+  .contact-form-submit,
+  .it-guide-btn,
+  .it-guide-btn-secondary,
+  .blog-articles-section .resources-card-btn,
+  .resources-card-btn {
+    height: 56px;
+    min-height: 56px;
+    padding-left: 26px;
+    padding-right: 26px;
+    font-size: 18px;
+  }
+.curriculum-highlight-icon,
+  .why-card-icon,
+  .contact-info-icon,
+  .course-overview-duration-icon-box,
+  .launchpad-approach-icon-box,
+  .curriculum-module-index,
+  .curriculum-module-number {
+    width: 56px;
+    height: 56px;
+  }
+.why-idle-icon svg,
+  .curriculum-highlight-icon svg,
+  .contact-info-icon svg,
+  .course-overview-duration-icon,
+  .launchpad-approach-icon,
+  .about-learning-tick,
+  .empower-tick,
+  .meet-jigar-highlight-check,
+  .meet-jigar-vision-check,
+  .founder-check,
+  .curriculum-topic-tick,
+  .curriculum-list-icon {
+    width: 32px;
+    height: 32px;
+  }
+.course-overview-tool-icon {
+    width: 48px;
+    height: 48px;
+  }
+.course-overview-tool-card {
+    min-height: 72px;
+    padding: 16px 20px;
+  }
+.trainers-heading,
+  .trainers-subtitle,
+  .trainers-swiper-wrap,
+  .vision-heading,
+  .vision-subtitle,
+  .tech-skills-heading,
+  .tech-skills-subtitle,
+  .tech-skills-list,
+  .tech-skills-row,
+  .founder-heading,
+  .founder-subtitle,
+  .founder-card,
+  .meet-jigar-inner,
+  .meet-jigar-experience-inner,
+  .meet-jigar-vision-inner,
+  .launchpad-callout,
+  .contact-details-layout,
+  .contact-map-frame,
+  .placement-companies-grid,
+  .about-placements-swiper-wrap,
+  .placement-students-grid,
+  .placement-students-swiper-wrap,
+  .it-guide-card,
+  .site-footer-inner,
+  .course-overview-tools,
+  .course-overview-tools-grid,
+  .journey-inner {
+    max-width: 1800px;
+  }
+.about-hero-image,
+  .placement-hero-image,
+  .course-hero-image {
+    max-width: 820px;
+  }
+.curriculum-layout {
+    gap: 56px;
+  }
+.curriculum-aside {
+    top: 120px;
+  }
+.contact-form-input,
+  .curriculum-form-input {
+    min-height: 56px;
+    font-size: 18px;
+  }
+.empower-section,
+  .audience-section,
+  .batch-section,
+  .faq-section,
+  .resources-section,
+  .support-section,
+  .support-section-internship,
+  .curriculum-section,
+  .course-overview-section,
+  .testimonials,
+  .launchpad-section,
+  .vision-section,
+  .tech-skills-section,
+  .founder-section,
+  .trainers-section,
+  .about-learning-section,
+  .about-placements-section,
+  .placement-students-section,
+  .meet-jigar-experience,
+  .contact-details-section,
+  .contact-map-section,
+  .blog-articles-section {
+    padding-top: 88px;
+    padding-bottom: 88px;
+  }
+.hero-banner,
+  .about-hero-banner,
+  .placement-hero-banner,
+  .course-hero-banner {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+}

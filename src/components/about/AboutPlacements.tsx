@@ -108,8 +108,7 @@ export default function AboutPlacements() {
                 <img
                   src={partner.src}
                   alt={partner.alt}
-                  className="about-placements-logo"
-                />
+                  className="about-placements-logo" decoding="async" fetchPriority="low" loading="lazy" />
               </div>
             </SwiperSlide>
           ))}

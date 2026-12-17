@@ -1,25 +1,6 @@
-import { ArrowRight, Star } from "lucide-react";
-
-function RatingStars() {
-  return (
-    <div className="flex items-center gap-0.5" aria-hidden="true">
-      {[0, 1, 2, 3, 4].map((index) => (
-        <span key={index} className="relative inline-block h-[18px] w-[18px]">
-          <Star
-            className="h-[18px] w-[18px] text-[#E6E1DA]"
-            fill="currentColor"
-          />
-          <span
-            className="absolute inset-0 overflow-hidden text-[#F5B301]"
-            style={{ width: index < 4 ? "100%" : "30%" }}
-          >
-            <Star className="h-[18px] w-[18px]" fill="currentColor" />
-          </span>
-        </span>
-      ))}
-    </div>
-  );
-}
+import { ArrowRight } from "lucide-react";
+import GoogleRatingLink from "@/components/common/GoogleRatingLink";
+import SmartImage from "@/components/common/SmartImage";
 
 export default function HomeHero() {
   return (
@@ -39,12 +20,14 @@ export default function HomeHero() {
         </div>
 
         <div className="hero-visual relative">
-          <img
+          <SmartImage
             src="/images/HomePage/homepageBanner.webp"
             alt="Infinitech student with a laptop and programming skills"
             className="hero-banner-image"
-            fetchPriority="high"
-            decoding="async"
+            width={640}
+            height={606}
+            priority
+            sizes="(max-width: 768px) 92vw, (max-width: 1024px) 70vw, 640px"
           />
           <span
             className="hero-banner-fade hero-banner-fade-left"
@@ -70,11 +53,10 @@ export default function HomeHero() {
               Explore Courses
             </a>
           </div>
-          <div className="mt-6 flex flex-wrap items-center gap-2 text-sm text-[#5E6772]">
-            <RatingStars />
-            <span className="font-semibold text-[#1C2430]">4.3</span>
-            <span>550+ Google reviews across all centres</span>
-          </div>
+          <GoogleRatingLink
+            className="mt-6 inline-flex flex-wrap items-center gap-2 text-sm text-[#5E6772] hover:underline"
+            scoreClassName="font-semibold text-[#1C2430]"
+          />
         </div>
       </div>
     </section>

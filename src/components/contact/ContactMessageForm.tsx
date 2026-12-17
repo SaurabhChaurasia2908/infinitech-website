@@ -1,13 +1,20 @@
 "use client";
 
 import "react-phone-input-2/lib/style.css";
-import { FormEvent, useState } from "react";
+import {
+  FormEvent,
+  KeyboardEvent,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import PhoneInput, { CountryData } from "react-phone-input-2";
 import type { ReCAPTCHAProps } from "react-google-recaptcha";
 import { validateEmail } from "@/app/(lib)/types";
-import upcomingBatches from "@/data/upcomingBatches.json";
 import { SEO_CONFIG } from "@/lib/seo";
 
 const ReCAPTCHA = dynamic<ReCAPTCHAProps>(
@@ -15,7 +22,16 @@ const ReCAPTCHA = dynamic<ReCAPTCHAProps>(
   { ssr: false },
 );
 
-const COURSES = upcomingBatches.map((batch) => batch.title);
+const COURSE_OPTIONS = [
+  "Python Programming",
+  "React JS",
+  "Angular",
+  "Advanced JavaScript",
+  "AWS Cloud",
+  "Node.js",
+  "UI/UX Design",
+  "Full Stack Development",
+] as const;
 
 function SubmitArrowIcon() {
   return (
@@ -37,6 +53,157 @@ function SubmitArrowIcon() {
         />
       </svg>
     </span>
+  );
+}
+
+function CourseCombobox({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  const listId = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const filtered = useMemo(() => {
+    const query = value.trim().toLowerCase();
+    if (!query) return [...COURSE_OPTIONS];
+    return COURSE_OPTIONS.filter((item) =>
+      item.toLowerCase().includes(query),
+    );
+  }, [value]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    return () => document.removeEventListener("mousedown", onPointerDown);
+  }, [open]);
+
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [value, open]);
+
+  const pick = (item: string) => {
+    onChange(item);
+    setOpen(false);
+  };
+
+  const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setOpen(true);
+      setActiveIndex((index) =>
+        filtered.length === 0 ? 0 : Math.min(index + 1, filtered.length - 1),
+      );
+      return;
+    }
+    if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setOpen(true);
+      setActiveIndex((index) => Math.max(index - 1, 0));
+      return;
+    }
+    if (event.key === "Enter" && open && filtered[activeIndex]) {
+      event.preventDefault();
+      pick(filtered[activeIndex]);
+      return;
+    }
+    if (event.key === "Escape") {
+      setOpen(false);
+    }
+  };
+
+  return (
+    <div
+      ref={rootRef}
+      className={`contact-course-combobox${open ? " is-open" : ""}`}
+    >
+      <div className="contact-course-control">
+        <input
+          className="contact-form-input contact-course-input"
+          role="combobox"
+          aria-expanded={open}
+          aria-controls={listId}
+          aria-autocomplete="list"
+          placeholder="Select or type a course"
+          value={value}
+          onChange={(e) => {
+            onChange(e.target.value);
+            setOpen(true);
+          }}
+          onFocus={() => setOpen(true)}
+          onKeyDown={onKeyDown}
+          autoComplete="off"
+          required
+        />
+        <button
+          type="button"
+          className="contact-course-toggle"
+          aria-label={open ? "Close course list" : "Open course list"}
+          tabIndex={-1}
+          onClick={() => setOpen((current) => !current)}
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+            className="contact-course-chevron"
+          >
+            <path
+              d="M6 9l6 6 6-6"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <div
+        id={listId}
+        className="contact-course-menu"
+        role="listbox"
+        aria-label="Preferred course options"
+        aria-hidden={!open}
+      >
+        <div className="contact-course-menu-inner">
+          {filtered.length > 0 ? (
+            filtered.map((item, index) => (
+              <button
+                key={item}
+                type="button"
+                role="option"
+                tabIndex={-1}
+                aria-selected={value === item}
+                className={`contact-course-option${
+                  index === activeIndex ? " is-active" : ""
+                }${value === item ? " is-selected" : ""}`}
+                onMouseEnter={() => setActiveIndex(index)}
+                onClick={() => pick(item)}
+              >
+                {item}
+              </button>
+            ))
+          ) : (
+            <p className="contact-course-empty">
+              No match — keep typing your preferred course.
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -204,26 +371,12 @@ export default function ContactMessageForm() {
           />
         </div>
 
-        <label className="contact-form-field">
-          <span className="contact-form-label">
+        <div className="contact-form-field">
+          <span className="contact-form-label" id="preferred-course-label">
             Preferred Course <span className="contact-form-required">*</span>
           </span>
-          <select
-            className="contact-form-input contact-form-select"
-            value={course}
-            onChange={(e) => setCourse(e.target.value)}
-            required
-          >
-            <option value="" disabled>
-              Select Batch
-            </option>
-            {COURSES.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-        </label>
+          <CourseCombobox value={course} onChange={setCourse} />
+        </div>
       </div>
 
       <label className="contact-form-field">

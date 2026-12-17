@@ -8,13 +8,13 @@ import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 const COURSES = [
   {
     label: "Python",
-    subtitle: "Django, Flask, REST APIs",
+    subtitle: "Automation, Excel, APIs",
     href: "/courses/python/",
     image: "/images/HomePage/python.webp",
   },
   {
     label: "React JS",
-    subtitle: "Hooks, Redux, Next.js",
+    subtitle: "Hooks, Router, APIs",
     href: "/courses/react/",
     image: "/images/HomePage/react_homepage.webp",
   },
@@ -32,7 +32,7 @@ const COURSES = [
   },
   {
     label: "AWS Cloud",
-    subtitle: "EC2, S3, Lambda, CI/CD",
+    subtitle: "EC2, S3, IAM, Lambda",
     href: "/courses/aws/",
     image: "/images/HomePage/aws_homepage.webp",
   },
@@ -174,6 +174,10 @@ export default function Navbar() {
               src="/images/HomePage/infinitechLogo.svg"
               alt="Infinitech"
               className="site-header-logo-img"
+              width={160}
+              height={40}
+              decoding="async"
+              fetchPriority="low"
             />
           </Link>
 
@@ -331,6 +335,10 @@ export default function Navbar() {
               src="/images/HomePage/infinitechLogo.svg"
               alt="Infinitech"
               className="site-header-logo-img"
+              width={160}
+              height={40}
+              decoding="async"
+              fetchPriority="low"
             />
           </Link>
           <button

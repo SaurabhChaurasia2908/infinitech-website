@@ -60,8 +60,9 @@ export default function TrainingWorks() {
               </span>
             </h2>
             <p className="training-copy mt-5 max-w-[520px]">
-              The problem isn&apos;t lack of effort. It&apos;s hidden friction
-              in how the brain learns, stores, and recalls
+              Four clear stages: learn the fundamentals, ship portfolio
+              projects, complete your internship, then interview with our
+              placement cell.
             </p>
           </div>
 

@@ -19,6 +19,7 @@ import {
   buildHomeCourseCatalogSchema,
   buildPageMetadata,
 } from "@/lib/seo";
+import "@/styles/home.scss";
 
 export const metadata = buildPageMetadata({
   title: "Infinitech | Career-Focused IT Training Institute Mumbai",
@@ -33,7 +34,7 @@ export const metadata = buildPageMetadata({
     "Full Stack course Mumbai",
     "Python React Angular Node AWS UI UX training",
   ],
-  ogImage: "/images/HomePage/homepageBanner.webp",
+  ogImage: "/images/og-default.webp",
   ogImageAlt: "Infinitech Training Institute — Career-Focused IT Training in Mumbai",
 });
 

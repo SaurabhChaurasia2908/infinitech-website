@@ -168,8 +168,7 @@ export default function AboutTrainers() {
                   <img
                     src={trainer.image}
                     alt={trainer.name}
-                    className="trainer-card-photo"
-                  />
+                    className="trainer-card-photo" decoding="async" fetchPriority="low" loading="lazy" />
                 </div>
 
                 <div className="trainer-card-body">
@@ -194,7 +193,7 @@ export default function AboutTrainers() {
                           key={`${trainer.name}-${item.label}`}
                           className="trainer-stack-item"
                         >
-                          <img src={item.icon} alt={`${item.label} icon`} />
+                          <img src={item.icon} alt={`${item.label} icon`} decoding="async" fetchPriority="low" loading="lazy" />
                           <span>{item.label}</span>
                         </li>
                       ))}

@@ -5,7 +5,7 @@ export const advjsCourse: CoursePageContent = {
   meta: {
     title: "Advanced JavaScript Course",
     description:
-      "Master Advanced JavaScript with Infinitech Training Institute. Deep dive into ES6+, async patterns, DOM mastery, and modern JS for frontend and full-stack careers.",
+      "Master Advanced JavaScript at Infinitech. Learn ES6+, async patterns, DOM, and modern JS for frontend and full-stack careers in Mumbai.",
     keywords:
       "Advanced JavaScript course, JS training Mumbai, ES6, async JavaScript, Infinitech JavaScript",
   },

@@ -81,8 +81,7 @@ export default function AboutFounder() {
           <img
             src="/images/Aboutus/founder.webp"
             alt="Jigar Pandya, Founder of Infinitech"
-            className="founder-card-photo"
-          />
+            className="founder-card-photo" decoding="async" fetchPriority="low" loading="lazy" />
         </div>
 
         <div className="founder-card-content">
@@ -91,8 +90,7 @@ export default function AboutFounder() {
             <img
               src="/images/HomePage/infinitechLogo.svg"
               alt="Infinitech"
-              className="founder-card-logo"
-            />
+              className="founder-card-logo" decoding="async" fetchPriority="low" loading="lazy" />
           </div>
 
           <h3 className="founder-name">Jigar Pandya</h3>

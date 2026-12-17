@@ -66,8 +66,8 @@ export default function PlacementCellWorks() {
               </span>
             </h2>
             <p className="placement-cell-subtitle">
-              A structured learning path from Python fundamentals to real-world
-              projects and job readiness.
+              From completed projects and internship work to mock interviews and
+              hiring-partner referrals—support that fits every Infinitech track.
             </p>
           </div>
 

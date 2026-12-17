@@ -97,6 +97,29 @@ export const PLACEMENT_FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
+export const CONTACT_FAQ_ITEMS: FaqItem[] = [
+  {
+    question: "How do I reach the Mulund West centre?",
+    answer:
+      "We are in Manisha Corporate Park on M.G. Road, opposite Mulund Station. From the West exit, walk toward M.G. Road; the tower is across from the station. Take the lift to the 12th floor, Office 1205.",
+  },
+  {
+    question: "Is parking available nearby?",
+    answer:
+      "Visitor parking is available in Manisha Corporate Park on a first-come basis. Paid public parking and pay-and-park lots sit around Mulund Station and M.G. Road if the basement is full.",
+  },
+  {
+    question: "When should I visit for counselling?",
+    answer:
+      "Walk-ins and booked demos run Monday–Saturday 10:30 AM–8:30 PM and Sunday 10:00 AM–2:00 PM. Book a free demo on this page so a trainer can prepare your counselling slot.",
+  },
+  {
+    question: "Can I join an online batch if I cannot come to Mumbai?",
+    answer:
+      "Yes. Live online weekday and weekend batches follow the same curriculum as the classroom. Call or WhatsApp +91 9619 404 202 to match a batch.",
+  },
+];
+
 export const BLOG_FAQ_ITEMS: FaqItem[] = [
   {
     question: "Who writes these articles?",

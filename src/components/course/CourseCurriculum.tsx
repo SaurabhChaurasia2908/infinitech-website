@@ -7,11 +7,19 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
+import { validateEmail } from "@/app/(lib)/types";
 import {
   LATEST_PLACED_STUDENTS,
   type PlacedStudentItem,
 } from "@/components/placement/placedStudentsData";
+import { SEO_CONFIG } from "@/lib/seo";
 import type { CoursePageContent } from "./types";
+
+const BATCH_OPTIONS = [
+  { value: "weekday-morning", label: "Weekday Morning" },
+  { value: "weekday-evening", label: "Weekday Evening" },
+  { value: "weekend", label: "Weekend" },
+] as const;
 
 function LinkedInIcon() {
   return (
@@ -54,6 +62,9 @@ function PlacedStudentSlide({ student }: { student: PlacedStudentItem }) {
           className="curriculum-placed-photo"
           width={360}
           height={240}
+          loading="lazy"
+          decoding="async"
+          fetchPriority="low"
         />
       </div>
 
@@ -241,8 +252,10 @@ function MetaIcon({
 
 export default function CourseCurriculum({
   curriculum,
+  courseName,
 }: {
   curriculum: CoursePageContent["curriculum"];
+  courseName: string;
 }) {
   const modules = curriculum.modules;
   const seatMeta = curriculum.seatMeta;
@@ -259,15 +272,102 @@ export default function CourseCurriculum({
   const [email, setEmail] = useState("");
   const [batch, setBatch] = useState("");
   const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!fullName.trim() || !phone.trim() || !email.trim() || !batch) {
-      setError("Please fill out all required fields.");
+    const trimmedName = fullName.trim();
+    const trimmedEmail = email.trim();
+    const trimmedPhone = phone.trim();
+    const batchLabel =
+      BATCH_OPTIONS.find((option) => option.value === batch)?.label || batch;
+
+    if (
+      !trimmedName ||
+      !trimmedPhone ||
+      !trimmedEmail ||
+      !batch ||
+      !validateEmail(trimmedEmail)
+    ) {
+      setError(
+        !trimmedEmail || validateEmail(trimmedEmail)
+          ? "Please fill out all required fields."
+          : "Invalid email format.",
+      );
       return;
     }
+    if (isLoading) return;
+
     setError("");
-    router.push("/thankyou/");
+    setIsLoading(true);
+
+    const fullPhone = `${countryCode} ${trimmedPhone}`;
+    const enquiryMessage = `Course: ${courseName}\nPreferred batch: ${batchLabel}`;
+    const api = process.env.NEXT_PUBLIC_API_URL;
+    const recipientEmail =
+      process.env.NEXT_PUBLIC_CONTACT_EMAIL || SEO_CONFIG.contact.email;
+
+    try {
+      if (api) {
+        const response = await fetch(api, {
+          method: "POST",
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            name: trimmedName,
+            email: trimmedEmail,
+            company: `${courseName} — ${batchLabel}`,
+            phone: fullPhone,
+            message: enquiryMessage,
+            course: courseName,
+            batch: batchLabel,
+            type: "Infinitech CoursePage",
+            server: process.env.NEXT_PUBLIC_SERVER,
+            duedlKey: process.env.NEXT_PUBLIC_LEAD_KEY || "INFINITECH",
+          }),
+        });
+
+        const responseData = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error(responseData.message || "Request failed");
+        }
+      } else {
+        const response = await fetch(
+          `https://formsubmit.co/ajax/${encodeURIComponent(recipientEmail)}`,
+          {
+            method: "POST",
+            headers: {
+              Accept: "application/json",
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              _subject: `New Infinitech Course Enquiry: ${courseName} — ${trimmedName}`,
+              _template: "table",
+              name: trimmedName,
+              email: trimmedEmail,
+              phone: fullPhone,
+              course: courseName,
+              batch: batchLabel,
+              message: enquiryMessage,
+            }),
+          },
+        );
+
+        const responseData = await response.json().catch(() => ({}));
+        if (!response.ok || responseData.success === "false") {
+          throw new Error(responseData.message || "Failed to send email");
+        }
+      }
+
+      router.push("/thankyou/");
+    } catch (submitError) {
+      console.error("Error submitting course form:", submitError);
+      setError("An unexpected error has occurred! Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -313,16 +413,14 @@ export default function CourseCurriculum({
                       strokeWidth={2}
                     />
                   </button>
-                  {isOpen ? (
-                    <ul className="curriculum-topic-list">
-                      {module.topics.map((topic) => (
-                        <li key={topic} className="curriculum-topic-item">
-                          <TopicTick />
-                          <span>{topic}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
+                  <ul className="curriculum-topic-list">
+                    {module.topics.map((topic) => (
+                      <li key={topic} className="curriculum-topic-item">
+                        <TopicTick />
+                        <span>{topic}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             );
@@ -450,17 +548,23 @@ export default function CourseCurriculum({
                   <option value="" disabled>
                     Select Preferred Batch
                   </option>
-                  <option value="weekday-morning">Weekday Morning</option>
-                  <option value="weekday-evening">Weekday Evening</option>
-                  <option value="weekend">Weekend</option>
+                  {BATCH_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
                 </select>
               </label>
 
               {error ? <p className="curriculum-form-error">{error}</p> : null}
 
               <div className="curriculum-seat-footer">
-                <button type="submit" className="demo-btn curriculum-enroll-btn">
-                  Enroll Now
+                <button
+                  type="submit"
+                  className="demo-btn curriculum-enroll-btn"
+                  disabled={isLoading}
+                >
+                  {isLoading ? "Sending..." : "Enroll Now"}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
 
