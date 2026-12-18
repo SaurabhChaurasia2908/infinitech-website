@@ -341,7 +341,7 @@
 .placement-stat-wrap {
   display: flex;
   align-items: center;
-  gap: 0;
+  gap: 28px;
   min-width: 0;
 }
 
@@ -546,6 +546,9 @@
     flex-wrap: nowrap;
     justify-content: space-between;
     padding: 32px clamp(40px, calc(100vw * 100 / 1440), 100px);
+  }
+.placement-stat-wrap {
+    gap: 32px;
   }
 .placement-stat-divider {
     display: block;

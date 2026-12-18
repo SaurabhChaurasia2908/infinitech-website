@@ -1,5 +1,3 @@
-import { Fragment } from "react";
-
 function StarIcon() {
   return (
     <svg
@@ -186,7 +184,7 @@ export default function PlacementStats() {
       aria-label="Placement outcomes and support"
     >
       {STATS.map((stat, index) => (
-        <Fragment key={stat.label}>
+        <div key={stat.label} className="placement-stat-wrap">
           {index > 0 ? <StatDivider /> : null}
           <div className="placement-stat-item">
             <p className="placement-stat-value">
@@ -196,7 +194,7 @@ export default function PlacementStats() {
             </p>
             <p className="placement-stat-label">{stat.label}</p>
           </div>
-        </Fragment>
+        </div>
       ))}
     </section>
   );

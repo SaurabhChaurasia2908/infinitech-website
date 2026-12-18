@@ -2343,8 +2343,34 @@ main > section:not(:first-of-type) {
 }
 
 /* ---- Shared stat number styles (home + about) ---- */
-.about-stat-item {
+.about-stat-wrap {
+  display: flex;
+  align-items: center;
+  gap: 28px;
   flex: 1 1 45%;
+  min-width: 0;
+}
+
+.about-stat-divider {
+  display: none;
+  flex-shrink: 0;
+  width: 1px;
+  height: 80px;
+}
+
+@media (min-width: 1024px) {
+  .about-stat-wrap {
+    flex: 1 1 0;
+    gap: 32px;
+  }
+
+  .about-stat-divider {
+    display: block;
+  }
+}
+
+.about-stat-item {
+  flex: 1 1 auto;
   min-width: 0;
   text-align: left;
 }
@@ -2388,7 +2414,8 @@ main > section:not(:first-of-type) {
 }
 
 @media (max-width: 1023px) {
-  .stats-bar {
+  .stats-bar,
+  .about-stats-bar {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     justify-items: center;
@@ -2397,7 +2424,16 @@ main > section:not(:first-of-type) {
     padding: 28px 24px;
   }
 
-  .stats-bar .about-stat-item {
+  .stats-bar .about-stat-wrap,
+  .about-stats-bar .about-stat-wrap {
+    flex: unset;
+    width: 100%;
+    gap: 0;
+    justify-content: center;
+  }
+
+  .stats-bar .about-stat-item,
+  .about-stats-bar .about-stat-item {
     flex: unset;
     width: 100%;
     padding: 0;

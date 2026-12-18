@@ -188,12 +188,6 @@
   background: var(--Big-Stone-50, #f8f9fa);
 }
 
-.about-stat-item {
-  flex: 1 1 45%;
-  min-width: 0;
-  text-align: left;
-}
-
 .about-stat-value {
   display: inline-flex;
   align-items: baseline;
@@ -283,9 +277,6 @@
 .about-stats-bar {
     flex-wrap: nowrap;
     padding: 32px clamp(40px, calc(100vw * 100 / 1440), 100px);
-  }
-.about-stat-item {
-    flex: 0 1 auto;
   }
 }
 
