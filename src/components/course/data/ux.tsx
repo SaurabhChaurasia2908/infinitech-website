@@ -20,7 +20,7 @@ export const uxCourse: CoursePageContent = {
   overview: {
     subtitle: "Professional UI/UX Design Certification Program",
     body: "Master end-to-end product design — from user research and wireframes to high-fidelity UI and interactive prototypes. Build portfolio-ready case studies with mentor feedback and industry-focused practice.",
-    durationStrong: "35-40 Hours",
+    durationStrong: "35 Hours",
     durationNote: " (Flexible weekend/weekday batches)",
     image: "/images/Course/ux/uxFooter.webp",
     imageAlt: "UI/UX design workspace with wireframes and prototypes",
@@ -133,9 +133,9 @@ export const uxCourse: CoursePageContent = {
       },
     ],
     seatMeta: [
-      { label: "Next Batch", value: "19th January 2027", icon: "calendar" },
+      { label: "Next Batch", value: "5th of every month", icon: "calendar" },
       { label: "Course Fee", value: "Shared on counselling · EMI available", icon: "fee" },
-      { label: "Duration", value: "35-40 Hours", icon: "clock" },
+      { label: "Duration", value: "35 Hours", icon: "clock" },
       { label: "Schedule", value: "Weekday / Weekend", icon: "calendar" },
       { label: "Mode", value: "Online / Offline", icon: "laptop" },
     ],

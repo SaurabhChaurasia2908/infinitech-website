@@ -34,7 +34,7 @@ export default function CourseTrainingWorks({
   }, [steps.length]);
 
   return (
-    <section ref={sectionRef} className="training-works training-works-home">
+    <section ref={sectionRef} className="training-works">
       <div className="training-works-inner">
         <div className="grid w-full items-start gap-10 lg:grid-cols-[minmax(530px,0.9fr)_1.1fr] lg:gap-14">
           <div>

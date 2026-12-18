@@ -153,7 +153,7 @@ export const COURSE_FAQ_ITEMS: Record<string, FaqItem[]> = {
     {
       question: "How long is the Python programme?",
       answer:
-        "The classroom and live-online track is 35–40 hours, with weekday batches. The next intake opens on 8th January 2027.",
+        "The classroom and live-online track is 35 hours, with weekday and weekend batches. New intakes start on the 5th of every month.",
     },
     {
       question: "What is the Python course fee?",
@@ -180,7 +180,7 @@ export const COURSE_FAQ_ITEMS: Record<string, FaqItem[]> = {
     {
       question: "How long is the React JS course?",
       answer:
-        "Plan for 40–45 hours. Weekday and weekend batches are available, with the next intake on 11th January 2027.",
+        "Plan for 35 hours. Weekday and weekend batches are available, and new intakes start on the 5th of every month.",
     },
     {
       question: "What does the React course cost?",
@@ -207,7 +207,7 @@ export const COURSE_FAQ_ITEMS: Record<string, FaqItem[]> = {
     {
       question: "How long is the Angular course?",
       answer:
-        "The programme runs 40–45 hours. The next classroom and online intake is 15th January 2027.",
+        "The programme runs 35 hours. New classroom and online intakes start on the 5th of every month.",
     },
     {
       question: "Where do I see the Angular fee?",
@@ -234,7 +234,7 @@ export const COURSE_FAQ_ITEMS: Record<string, FaqItem[]> = {
     {
       question: "How long is Advanced JavaScript?",
       answer:
-        "The track is 30–35 hours. The next batch starts on 18th January 2027.",
+        "The track is 35 hours. New batches start on the 5th of every month.",
     },
     {
       question: "What is the fee for Advanced JavaScript?",
@@ -261,7 +261,7 @@ export const COURSE_FAQ_ITEMS: Record<string, FaqItem[]> = {
     {
       question: "How long is the AWS course?",
       answer:
-        "Expect 35–40 hours of live labs. The next intake is 22nd January 2027.",
+        "Expect 35 hours of live labs. New intakes start on the 5th of every month.",
     },
     {
       question: "Does the fee include an AWS certification exam?",
@@ -288,12 +288,12 @@ export const COURSE_FAQ_ITEMS: Record<string, FaqItem[]> = {
     {
       question: "How long is the Node.js programme?",
       answer:
-        "The course is 40–45 hours. The next batch listed on the homepage starts on 12th January 2027.",
+        "The course is 35 hours. New batches start on the 5th of every month.",
     },
     {
       question: "What is the Node.js course fee?",
       answer:
-        "Fees and EMI are explained on the free counselling call. The enquiry form does not take payment.",
+        "Fees and EMI are explained on the free counselling call. Use the contact form to request a callback — nothing is billed on the website.",
     },
     {
       question: "Do I need JavaScript first?",
@@ -315,7 +315,7 @@ export const COURSE_FAQ_ITEMS: Record<string, FaqItem[]> = {
     {
       question: "How long is the UI/UX course?",
       answer:
-        "The programme is 35–40 hours. The next online intake is 19th January 2027.",
+        "The programme is 35 hours. New online and classroom intakes start on the 5th of every month.",
     },
     {
       question: "What does UI/UX training cost?",

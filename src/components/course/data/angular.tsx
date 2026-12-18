@@ -20,7 +20,7 @@ export const angularCourse: CoursePageContent = {
   overview: {
     subtitle: "Professional Angular Certification Program",
     body: "Master Angular from fundamentals to production-ready single-page apps. Build reusable components, manage state with services and RxJS, work with forms and APIs, and ship polished enterprise UI with mentor guidance.",
-    durationStrong: "40-45 Hours",
+    durationStrong: "35 Hours",
     durationNote: " (Flexible weekend/weekday batches)",
     image: "/images/Course/angular/angularFooter.webp",
     imageAlt: "Angular development workspace and component architecture",
@@ -133,9 +133,9 @@ export const angularCourse: CoursePageContent = {
       },
     ],
     seatMeta: [
-      { label: "Next Batch", value: "15th January 2027", icon: "calendar" },
+      { label: "Next Batch", value: "5th of every month", icon: "calendar" },
       { label: "Course Fee", value: "Shared on counselling · EMI available", icon: "fee" },
-      { label: "Duration", value: "40-45 Hours", icon: "clock" },
+      { label: "Duration", value: "35 Hours", icon: "clock" },
       { label: "Schedule", value: "Weekday / Weekend", icon: "calendar" },
       { label: "Mode", value: "Online / Offline", icon: "laptop" },
     ],

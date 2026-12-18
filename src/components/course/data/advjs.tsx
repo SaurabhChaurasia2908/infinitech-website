@@ -20,7 +20,7 @@ export const advjsCourse: CoursePageContent = {
   overview: {
     subtitle: "Professional Advanced JavaScript Certification Program",
     body: "Go beyond basics and master how JavaScript really works. Learn deep language concepts, asynchronous programming, modular architecture, and browser APIs through hands-on projects and mentor feedback.",
-    durationStrong: "30-35 Hours",
+    durationStrong: "35 Hours",
     durationNote: " (Flexible weekend/weekday batches)",
     image: "/images/Course/advJs/jsFooter.webp",
     imageAlt: "Advanced JavaScript coding and modern ES features",
@@ -136,9 +136,9 @@ export const advjsCourse: CoursePageContent = {
       },
     ],
     seatMeta: [
-      { label: "Next Batch", value: "18th January 2027", icon: "calendar" },
+      { label: "Next Batch", value: "5th of every month", icon: "calendar" },
       { label: "Course Fee", value: "Shared on counselling · EMI available", icon: "fee" },
-      { label: "Duration", value: "30-35 Hours", icon: "clock" },
+      { label: "Duration", value: "35 Hours", icon: "clock" },
       { label: "Schedule", value: "Weekday / Weekend", icon: "calendar" },
       { label: "Mode", value: "Online / Offline", icon: "laptop" },
     ],

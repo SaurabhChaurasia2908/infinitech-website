@@ -1,25 +1,41 @@
 ﻿"use client";
 
-import { FormEvent, useState } from "react";
+import { useMemo, useState } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
-import { validateEmail } from "@/app/(lib)/types";
 import {
   LATEST_PLACED_STUDENTS,
   type PlacedStudentItem,
 } from "@/components/placement/placedStudentsData";
-import { SEO_CONFIG } from "@/lib/seo";
 import type { CoursePageContent } from "./types";
 
-const BATCH_OPTIONS = [
-  { value: "weekday-morning", label: "Weekday Morning" },
-  { value: "weekday-evening", label: "Weekday Evening" },
-  { value: "weekend", label: "Weekend" },
+const MONTH_NAMES = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
 ] as const;
+
+/** Next intake is the 5th of each month (today's 5th if still upcoming). */
+function getNextFifthBatchLabel(from = new Date()) {
+  const year = from.getFullYear();
+  const month = from.getMonth();
+  const day = from.getDate();
+  const target =
+    day <= 5 ? new Date(year, month, 5) : new Date(year, month + 1, 5);
+  return `5th ${MONTH_NAMES[target.getMonth()]} ${target.getFullYear()}`;
+}
 
 function LinkedInIcon() {
   return (
@@ -210,15 +226,6 @@ function TopicTick() {
   );
 }
 
-function PrivacyShield() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M8 1.5L13 3.5V7.5C13 10.8 10.7 13.6 8 14.5C5.3 13.6 3 10.8 3 7.5V3.5L8 1.5Z" stroke="#00A63E" strokeWidth="1.2" strokeLinejoin="round" />
-      <path d="M5.8 7.8L7.3 9.3L10.4 6.2" stroke="#00A63E" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 function HighlightIcon({
   type,
 }: {
@@ -252,123 +259,26 @@ function MetaIcon({
 
 export default function CourseCurriculum({
   curriculum,
-  courseName,
 }: {
   curriculum: CoursePageContent["curriculum"];
-  courseName: string;
 }) {
   const modules = curriculum.modules;
-  const seatMeta = curriculum.seatMeta;
+  const nextBatchLabel = useMemo(() => getNextFifthBatchLabel(), []);
+  const seatMeta = useMemo(
+    () =>
+      curriculum.seatMeta.map((item) =>
+        item.label === "Next Batch"
+          ? { ...item, value: nextBatchLabel }
+          : item,
+      ),
+    [curriculum.seatMeta, nextBatchLabel],
+  );
   const placedStudents =
     curriculum.placedStudents && curriculum.placedStudents.length > 0
       ? curriculum.placedStudents
       : LATEST_PLACED_STUDENTS;
   const hasMultipleStudents = placedStudents.length > 1;
-  const router = useRouter();
   const [openIndex, setOpenIndex] = useState(0);
-  const [fullName, setFullName] = useState("");
-  const [countryCode, setCountryCode] = useState("+91");
-  const [phone, setPhone] = useState("");
-  const [email, setEmail] = useState("");
-  const [batch, setBatch] = useState("");
-  const [error, setError] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const trimmedName = fullName.trim();
-    const trimmedEmail = email.trim();
-    const trimmedPhone = phone.trim();
-    const batchLabel =
-      BATCH_OPTIONS.find((option) => option.value === batch)?.label || batch;
-
-    if (
-      !trimmedName ||
-      !trimmedPhone ||
-      !trimmedEmail ||
-      !batch ||
-      !validateEmail(trimmedEmail)
-    ) {
-      setError(
-        !trimmedEmail || validateEmail(trimmedEmail)
-          ? "Please fill out all required fields."
-          : "Invalid email format.",
-      );
-      return;
-    }
-    if (isLoading) return;
-
-    setError("");
-    setIsLoading(true);
-
-    const fullPhone = `${countryCode} ${trimmedPhone}`;
-    const enquiryMessage = `Course: ${courseName}\nPreferred batch: ${batchLabel}`;
-    const api = process.env.NEXT_PUBLIC_API_URL;
-    const recipientEmail =
-      process.env.NEXT_PUBLIC_CONTACT_EMAIL || SEO_CONFIG.contact.email;
-
-    try {
-      if (api) {
-        const response = await fetch(api, {
-          method: "POST",
-          headers: {
-            Accept: "application/json",
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            name: trimmedName,
-            email: trimmedEmail,
-            company: `${courseName} — ${batchLabel}`,
-            phone: fullPhone,
-            message: enquiryMessage,
-            course: courseName,
-            batch: batchLabel,
-            type: "Infinitech CoursePage",
-            server: process.env.NEXT_PUBLIC_SERVER,
-            duedlKey: process.env.NEXT_PUBLIC_LEAD_KEY || "INFINITECH",
-          }),
-        });
-
-        const responseData = await response.json().catch(() => ({}));
-        if (!response.ok) {
-          throw new Error(responseData.message || "Request failed");
-        }
-      } else {
-        const response = await fetch(
-          `https://formsubmit.co/ajax/${encodeURIComponent(recipientEmail)}`,
-          {
-            method: "POST",
-            headers: {
-              Accept: "application/json",
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              _subject: `New Infinitech Course Enquiry: ${courseName} — ${trimmedName}`,
-              _template: "table",
-              name: trimmedName,
-              email: trimmedEmail,
-              phone: fullPhone,
-              course: courseName,
-              batch: batchLabel,
-              message: enquiryMessage,
-            }),
-          },
-        );
-
-        const responseData = await response.json().catch(() => ({}));
-        if (!response.ok || responseData.success === "false") {
-          throw new Error(responseData.message || "Failed to send email");
-        }
-      }
-
-      router.push("/thankyou/");
-    } catch (submitError) {
-      console.error("Error submitting course form:", submitError);
-      setError("An unexpected error has occurred! Please try again.");
-    } finally {
-      setIsLoading(false);
-    }
-  };
 
   return (
     <section id="curriculum" className="curriculum-section page-gutter">
@@ -463,7 +373,8 @@ export default function CourseCurriculum({
             <div className="curriculum-seat-heading">
               <h3 className="curriculum-aside-title">Reserve Your Seat</h3>
               <p className="curriculum-seat-copy">
-                Fill out the form and our team will get in touch with you.
+                New batches start on the 5th of every month. Share your details
+                on the contact form and our team will help you enroll.
               </p>
             </div>
 
@@ -479,106 +390,12 @@ export default function CourseCurriculum({
               ))}
             </div>
 
-            <form className="curriculum-form" onSubmit={handleSubmit} noValidate>
-              <label className="curriculum-form-field">
-                <span>
-                  Full Name<span className="curriculum-required">*</span>
-                </span>
-                <input
-                  type="text"
-                  className="curriculum-form-input"
-                  placeholder="Enter Full Name"
-                  value={fullName}
-                  onChange={(event) => setFullName(event.target.value)}
-                  required
-                />
-              </label>
-
-              <label className="curriculum-form-field">
-                <span>
-                  Phone Number<span className="curriculum-required">*</span>
-                </span>
-                <div className="curriculum-phone-row">
-                  <select
-                    className="curriculum-form-input curriculum-phone-code"
-                    value={countryCode}
-                    onChange={(event) => setCountryCode(event.target.value)}
-                    aria-label="Country code"
-                  >
-                    <option value="+91">+91</option>
-                    <option value="+1">+1</option>
-                    <option value="+44">+44</option>
-                    <option value="+971">+971</option>
-                  </select>
-                  <input
-                    type="tel"
-                    className="curriculum-form-input"
-                    placeholder="0000000000"
-                    value={phone}
-                    onChange={(event) => setPhone(event.target.value)}
-                    required
-                  />
-                </div>
-              </label>
-
-              <label className="curriculum-form-field">
-                <span>
-                  Email<span className="curriculum-required">*</span>
-                </span>
-                <input
-                  type="email"
-                  className="curriculum-form-input"
-                  placeholder="Enter Email Address"
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  required
-                />
-              </label>
-
-              <label className="curriculum-form-field">
-                <span>
-                  Preferred Batch<span className="curriculum-required">*</span>
-                </span>
-                <select
-                  className="curriculum-form-input curriculum-form-select"
-                  value={batch}
-                  onChange={(event) => setBatch(event.target.value)}
-                  required
-                >
-                  <option value="" disabled>
-                    Select Preferred Batch
-                  </option>
-                  {BATCH_OPTIONS.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              {error ? <p className="curriculum-form-error">{error}</p> : null}
-
-              <div className="curriculum-seat-footer">
-                <button
-                  type="submit"
-                  className="demo-btn curriculum-enroll-btn"
-                  disabled={isLoading}
-                >
-                  {isLoading ? "Sending..." : "Enroll Now"}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-
-                <p className="curriculum-privacy">
-                  <PrivacyShield />
-                  <span>
-                    Your name, phone, and email are used only to reply.{" "}
-                    <a href="/privacy/">Privacy Policy</a>
-                    {" · "}
-                    <a href="/terms/">Terms</a>
-                  </span>
-                </p>
-              </div>
-            </form>
+            <div className="curriculum-seat-footer">
+              <a href="/contact/" className="demo-btn curriculum-enroll-btn">
+                Contact Us to Enroll
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </aside>
       </div>

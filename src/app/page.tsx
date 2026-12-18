@@ -3,7 +3,6 @@ import EmpoweringFutures from "@/components/home/EmpoweringFutures";
 import Programmes from "@/components/home/Programmes";
 import HomeHero from "@/components/home/HomeHero";
 import HomeStats from "@/components/home/HomeStats";
-import CareerResources from "@/components/home/CareerResources";
 import HomeFaq from "@/components/home/HomeFaq";
 import InternshipCareer from "@/components/home/InternshipCareer";
 import StartItGuides from "@/components/home/StartItGuides";
@@ -55,7 +54,6 @@ export default function HomePage() {
       <InternshipCareer />
       <UpcomingBatchSchedule />
       <HomeFaq />
-      <CareerResources />
       <StartItGuides />
     </main>
   );

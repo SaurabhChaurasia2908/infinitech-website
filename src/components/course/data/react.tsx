@@ -20,7 +20,7 @@ export const reactCourse: CoursePageContent = {
   overview: {
     subtitle: "Professional React JS Certification Program",
     body: "Master React from fundamentals to production-ready apps. Build reusable components, manage state, work with APIs, and ship polished UI projects with mentor guidance and industry-focused practice.",
-    durationStrong: "40-45 Hours",
+    durationStrong: "35 Hours",
     durationNote: " (Flexible weekend/weekday batches)",
     image: "/images/Course/react/react.webp",
     imageAlt: "React development workspace and UI components",
@@ -136,9 +136,9 @@ export const reactCourse: CoursePageContent = {
       },
     ],
     seatMeta: [
-      { label: "Next Batch", value: "11th January 2027", icon: "calendar" },
+      { label: "Next Batch", value: "5th of every month", icon: "calendar" },
       { label: "Course Fee", value: "Shared on counselling · EMI available", icon: "fee" },
-      { label: "Duration", value: "40-45 Hours", icon: "clock" },
+      { label: "Duration", value: "35 Hours", icon: "clock" },
       { label: "Schedule", value: "Weekday / Weekend", icon: "calendar" },
       { label: "Mode", value: "Online / Offline", icon: "laptop" },
     ],

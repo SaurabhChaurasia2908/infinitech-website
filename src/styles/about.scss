@@ -316,13 +316,6 @@
   }
 }
 
-@media (max-width: 639px) {
-.about-placements-section {
-    padding-top: 20px;
-    padding-bottom: 36px;
-  }
-}
-
 .launchpad-section {
   background: #fff;
   padding-top: 40px;
@@ -1320,34 +1313,7 @@
   }
 }
 
-.about-placements-section {
-  background: #fff;
-  padding-top: 24px;
-  padding-bottom: 48px;
-  text-align: center;
-}
-
-.about-placements-title {
-  color: #2d3b58;
-  font-family: var(--font-lato), Lato, sans-serif;
-  font-size: clamp(26px, 4vw + 12px, 42px);
-  font-style: normal;
-  font-weight: 600;
-  line-height: normal;
-  overflow-wrap: anywhere;
-}
-
-.about-placements-title-accent {
-  font-family: var(--font-lato), Lato, sans-serif;
-  font-size: inherit;
-  font-style: normal;
-  font-weight: 700;
-  line-height: normal;
-  background: linear-gradient(180deg, #dea508 0%, #dd8600 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
+/* .about-placements-section + title styles live in shared.scss */
 
 .about-placements-swiper-wrap {
   position: relative;

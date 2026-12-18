@@ -16,6 +16,7 @@ export const metadata = buildPageMetadata({
   description:
     "Read practical coding tutorials, frontend and backend roadmaps, and IT career guides from Infinitech mentors to land your first software developer job.",
   path: "/blog",
+  noIndex: true,
   keywords: [
     "Infinitech blogs",
     "IT career roadmaps",

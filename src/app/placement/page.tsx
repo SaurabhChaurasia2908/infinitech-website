@@ -1,4 +1,3 @@
-import CareerResources from "@/components/home/CareerResources";
 import HomeFaq from "@/components/home/HomeFaq";
 import PlacementCellWorks from "@/components/placement/PlacementCellWorks";
 import PlacementCompanies from "@/components/placement/PlacementCompanies";
@@ -61,7 +60,6 @@ export default function PlacementPage() {
       <PlacementCellWorks />
       <PlacementStudents />
       <HomeFaq items={PLACEMENT_FAQ_ITEMS} />
-      <CareerResources />
     </main>
   );
 }

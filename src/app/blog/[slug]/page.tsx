@@ -24,6 +24,7 @@ export function generateMetadata({ params }: { params: ArticleParams }) {
       title: "Article | Infinitech",
       description: "Infinitech career guide.",
       path: "/blog",
+      noIndex: true,
     });
   }
 
@@ -33,6 +34,7 @@ export function generateMetadata({ params }: { params: ArticleParams }) {
     path: `/blog/${post.slug}`,
     ogImage: post.image,
     ogImageAlt: post.title,
+    noIndex: true,
   });
 }
 

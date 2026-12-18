@@ -52,7 +52,6 @@ const COURSES = [
 
 const LINKS = [
   { href: "/about/", label: "About Us", match: "/about" },
-  { href: "/blog/", label: "Blogs", match: "/blog" },
   { href: "/placement/", label: "Placement", match: "/placement" },
 ];
 

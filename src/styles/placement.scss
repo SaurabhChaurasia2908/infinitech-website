@@ -411,6 +411,7 @@
   gap: 16px;
   width: 100%;
   margin: 32px auto 0;
+  padding-bottom: 6px; /* room for card hover lift without clipping */
 }
 
 .placement-companies-marquee-wrap {
@@ -1662,7 +1663,6 @@
   .founder-section,
   .trainers-section,
   .about-learning-section,
-  .about-placements-section,
   .placement-students-section,
   .meet-jigar-experience,
   .contact-details-section,
@@ -1670,6 +1670,10 @@
   .blog-articles-section {
     padding-top: 72px;
     padding-bottom: 72px;
+  }
+  .about-placements-section {
+    padding-top: 40px;
+    padding-bottom: 32px;
   }
 .placement-cell-works.training-works {
     padding-top: 0;
@@ -1943,7 +1947,6 @@
   .founder-section,
   .trainers-section,
   .about-learning-section,
-  .about-placements-section,
   .placement-students-section,
   .meet-jigar-experience,
   .contact-details-section,
@@ -1951,6 +1954,10 @@
   .blog-articles-section {
     padding-top: 88px;
     padding-bottom: 88px;
+  }
+  .about-placements-section {
+    padding-top: 48px;
+    padding-bottom: 36px;
   }
 .placement-cell-works.training-works {
     padding-top: 0;

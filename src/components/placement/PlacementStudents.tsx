@@ -1,13 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperInstance } from "swiper";
 import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 
-const YEARS = [2026, 2025, 2024, 2023] as const;
 const PAGE_SIZE = 8;
 
 type Student = {
@@ -18,11 +17,11 @@ type Student = {
   linkedin: string;
   companyName: string;
   companyLogo?: string;
-  year: number;
 };
 
-const BASE_STUDENTS: Omit<Student, "id" | "year">[] = [
+const STUDENTS: Student[] = [
   {
+    id: "karan-rawat",
     name: "Karan Rawat",
     role: "Associate Developer",
     image: "/images/Placement/karan.webp",
@@ -31,6 +30,7 @@ const BASE_STUDENTS: Omit<Student, "id" | "year">[] = [
     companyLogo: "/images/Placement/accenture.svg",
   },
   {
+    id: "vivek-chigure",
     name: "Vivek Chigure",
     role: "Full Stack Developer",
     image: "/images/Placement/vivek.webp",
@@ -38,6 +38,7 @@ const BASE_STUDENTS: Omit<Student, "id" | "year">[] = [
     companyName: "Vernost",
   },
   {
+    id: "saad-khan",
     name: "Saad Khan",
     role: "Full Stack Developer",
     image: "/images/Placement/saad.webp",
@@ -45,6 +46,7 @@ const BASE_STUDENTS: Omit<Student, "id" | "year">[] = [
     companyName: "Vernost",
   },
   {
+    id: "ratan-elligati",
     name: "Ratan Elligati",
     role: "Front End Developer",
     image: "/images/Placement/ratan.webp",
@@ -52,6 +54,7 @@ const BASE_STUDENTS: Omit<Student, "id" | "year">[] = [
     companyName: "Fiveonline",
   },
   {
+    id: "sushant-jadhav",
     name: "Sushant Jadhav",
     role: "React Developer",
     image: "/images/Placement/sushant.webp",
@@ -59,6 +62,7 @@ const BASE_STUDENTS: Omit<Student, "id" | "year">[] = [
     companyName: "DMACQ",
   },
   {
+    id: "dhammashila-gaikwad",
     name: "Dhammashila Gaikwad",
     role: "Associate Developer",
     image: "/images/Placement/dhammashila.webp",
@@ -66,6 +70,7 @@ const BASE_STUDENTS: Omit<Student, "id" | "year">[] = [
     companyName: "Property Big Book",
   },
   {
+    id: "digish-shivdikar",
     name: "Digish Shivdikar",
     role: "Web Designer",
     image: "/images/Placement/digish.webp",
@@ -73,6 +78,7 @@ const BASE_STUDENTS: Omit<Student, "id" | "year">[] = [
     companyName: "SRM Designs",
   },
   {
+    id: "saurabh-chaurasia",
     name: "Saurabh Chaurasia",
     role: "Web Developer",
     image: "/images/Placement/saurabh.webp",
@@ -81,21 +87,6 @@ const BASE_STUDENTS: Omit<Student, "id" | "year">[] = [
     companyLogo: "/images/HomePage/cloudesignlogo.svg",
   },
 ];
-
-const STUDENTS: Student[] = YEARS.flatMap((year) =>
-  Array.from({ length: 5 }, (_, pageIndex) =>
-    BASE_STUDENTS.map((student, studentIndex) => ({
-      id: `${student.name.toLowerCase().replace(/\s+/g, "-")}-${year}-${pageIndex}-${studentIndex}`,
-      name: student.name,
-      role: student.role,
-      image: student.image,
-      linkedin: student.linkedin,
-      companyName: student.companyName,
-      companyLogo: student.companyLogo,
-      year,
-    })),
-  ).flat(),
-);
 
 function LinkedInIcon() {
   return (
@@ -192,32 +183,21 @@ function markSwiperDuplicates(swiper: SwiperInstance) {
 }
 
 export default function PlacementStudents() {
-  const [year, setYear] = useState<(typeof YEARS)[number]>(2026);
   const [page, setPage] = useState(1);
   const swiperRef = useRef<SwiperInstance | null>(null);
 
-  const filtered = useMemo(
-    () => STUDENTS.filter((student) => student.year === year),
-    [year],
-  );
-
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(STUDENTS.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
-  const pageItems = filtered.slice(
+  const pageItems = STUDENTS.slice(
     (currentPage - 1) * PAGE_SIZE,
     currentPage * PAGE_SIZE,
   );
-
-  const selectYear = (nextYear: (typeof YEARS)[number]) => {
-    setYear(nextYear);
-    setPage(1);
-  };
 
   useEffect(() => {
     if (swiperRef.current) {
       markSwiperDuplicates(swiperRef.current);
     }
-  }, [year, filtered.length]);
+  }, [currentPage, pageItems.length]);
 
   return (
     <section className="placement-students-section page-gutter">
@@ -234,25 +214,6 @@ export default function PlacementStudents() {
         </p>
       </div>
 
-      <div
-        className="placement-students-filters"
-        role="tablist"
-        aria-label="Filter by year"
-      >
-        {YEARS.map((item) => (
-          <button
-            key={item}
-            type="button"
-            role="tab"
-            aria-selected={year === item}
-            className={`placement-students-filter${year === item ? " is-active" : ""}`}
-            onClick={() => selectYear(item)}
-          >
-            {item}
-          </button>
-        ))}
-      </div>
-
       <div className="placement-students-grid placement-students-grid-desktop">
         {pageItems.map((student) => (
           <StudentCard key={student.id} student={student} />
@@ -261,13 +222,13 @@ export default function PlacementStudents() {
 
       <div className="placement-students-swiper-wrap">
         <Swiper
-          key={year}
+          key={currentPage}
           modules={[Autoplay, Pagination]}
           className="placement-students-swiper"
           spaceBetween={16}
           slidesPerView={2}
           slidesPerGroup={2}
-          loop={filtered.length > 4}
+          loop={pageItems.length > 4}
           autoplay={{
             delay: 3500,
             disableOnInteraction: false,
@@ -303,7 +264,7 @@ export default function PlacementStudents() {
             },
           }}
         >
-          {filtered.slice(0, 16).map((student) => (
+          {pageItems.map((student) => (
             <SwiperSlide key={student.id}>
               <StudentCard student={student} heading={false} />
             </SwiperSlide>

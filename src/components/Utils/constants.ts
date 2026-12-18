@@ -46,7 +46,6 @@ export const ALLOWED_ROUTES = [
   "/contact",
   "/meet-jigar",
   "/placement",
-  "/blog",
   "/privacy",
   "/terms",
   "/courses/python",

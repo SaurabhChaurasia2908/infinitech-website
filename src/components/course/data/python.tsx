@@ -20,7 +20,7 @@ export const pythonCourse: CoursePageContent = {
   overview: {
     subtitle: "Professional Python Certification Program",
     body: "Master Python from the ground up with hands-on projects, automation, APIs, and real-world applications. Build industry-ready skills through practical learning and earn a professional certification to accelerate your career.",
-    durationStrong: "35-40 Hours",
+    durationStrong: "35 Hours",
     durationNote: " (Flexible weekend/weekday batches)",
     image: "/images/Course/python/overview.webp",
     imageAlt: "Laptop showing Python IDE and programming tools",
@@ -223,11 +223,11 @@ export const pythonCourse: CoursePageContent = {
       },
     ],
     seatMeta: [
-      { label: "Next Batch", value: "8th January 2027", icon: "calendar" },
+      { label: "Next Batch", value: "5th of every month", icon: "calendar" },
       { label: "Course Fee", value: "Shared on counselling · EMI available", icon: "fee" },
-      { label: "Duration", value: "35-40 Hours", icon: "clock" },
-      { label: "Schedule", value: "Weekday", icon: "calendar" },
-      { label: "Mode", value: "Online", icon: "laptop" },
+      { label: "Duration", value: "35 Hours", icon: "clock" },
+      { label: "Schedule", value: "Weekday / Weekend", icon: "calendar" },
+      { label: "Mode", value: "Online / Offline", icon: "laptop" },
     ],
   },
   training: {

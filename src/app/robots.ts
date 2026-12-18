@@ -9,6 +9,7 @@ const DISALLOWED_PATHS = [
   "/temp/",
   "/thankyou/",
   "/404/",
+  "/blog/",
 ];
 
 const AI_CRAWLERS = [

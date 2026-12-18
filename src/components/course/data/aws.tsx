@@ -20,7 +20,7 @@ export const awsCourse: CoursePageContent = {
   overview: {
     subtitle: "Professional AWS Cloud Certification Program",
     body: "Build practical AWS skills from the ground up. Work with compute, storage, networking, IAM, and deployment workflows through guided labs and real cloud project scenarios with mentor support.",
-    durationStrong: "35-40 Hours",
+    durationStrong: "35 Hours",
     durationNote: " (Flexible weekend/weekday batches)",
     image: "/images/Course/aws/awsFooter.webp",
     imageAlt: "AWS cloud console and infrastructure services",
@@ -133,9 +133,9 @@ export const awsCourse: CoursePageContent = {
       },
     ],
     seatMeta: [
-      { label: "Next Batch", value: "22nd January 2027", icon: "calendar" },
+      { label: "Next Batch", value: "5th of every month", icon: "calendar" },
       { label: "Course Fee", value: "Shared on counselling · EMI available", icon: "fee" },
-      { label: "Duration", value: "35-40 Hours", icon: "clock" },
+      { label: "Duration", value: "35 Hours", icon: "clock" },
       { label: "Schedule", value: "Weekday / Weekend", icon: "calendar" },
       { label: "Mode", value: "Online / Offline", icon: "laptop" },
     ],

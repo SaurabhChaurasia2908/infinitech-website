@@ -26,7 +26,6 @@ const COMPANY = [
   { label: "Contact Us", href: "/contact/" },
   { label: "Our Trainers", href: "/about/" },
   { label: "Placements", href: "/placement/" },
-  { label: "Blog", href: "/blog/" },
 ];
 
 const SUPPORT = [
