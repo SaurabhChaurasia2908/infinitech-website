@@ -20,7 +20,7 @@ function DefaultStars() {
           />
           <span
             className="absolute inset-0 overflow-hidden text-[#F5B301]"
-            style={{ width: index < 4 ? "100%" : "30%" }}
+            style={{ width: index < 4 ? "100%" : "80%" }}
           >
             <Star className="h-[18px] w-[18px]" fill="currentColor" />
           </span>
