@@ -25,7 +25,7 @@ const STUDENTS: Student[] = [
     name: "Karan Rawat",
     role: "Associate Developer",
     image: "/images/Placement/karan.webp",
-    linkedin: "#",
+    linkedin: "https://www.linkedin.com/in/karan-rawat-2075b120b/",
     companyName: "Accenture",
     companyLogo: "/images/Placement/accenture.svg",
   },
@@ -34,7 +34,7 @@ const STUDENTS: Student[] = [
     name: "Vivek Chigure",
     role: "Full Stack Developer",
     image: "/images/Placement/vivek.webp",
-    linkedin: "#",
+    linkedin: "https://www.linkedin.com/in/vivek-chigure-2322b8227/",
     companyName: "Vernost",
   },
   {
@@ -42,7 +42,7 @@ const STUDENTS: Student[] = [
     name: "Saad Khan",
     role: "Full Stack Developer",
     image: "/images/Placement/saad.webp",
-    linkedin: "#",
+    linkedin: "https://www.linkedin.com/in/saad-khan-75936620b/",
     companyName: "Vernost",
   },
   {
@@ -58,7 +58,7 @@ const STUDENTS: Student[] = [
     name: "Sushant Jadhav",
     role: "React Developer",
     image: "/images/Placement/sushant.webp",
-    linkedin: "#",
+    linkedin: "https://www.linkedin.com/in/sushant-jadhav-265873301/",
     companyName: "DMACQ",
   },
   {
@@ -66,7 +66,7 @@ const STUDENTS: Student[] = [
     name: "Dhammashila Gaikwad",
     role: "Associate Developer",
     image: "/images/Placement/dhammashila.webp",
-    linkedin: "#",
+    linkedin: "https://www.linkedin.com/in/dhammashila-gaikwad-20250324a/",
     companyName: "Property Big Book",
   },
   {
@@ -74,7 +74,7 @@ const STUDENTS: Student[] = [
     name: "Digish Shivdikar",
     role: "Web Designer",
     image: "/images/Placement/digish.webp",
-    linkedin: "#",
+    linkedin: "https://www.linkedin.com/in/digish-shivdikar-aba659380/",
     companyName: "SRM Designs",
   },
   {

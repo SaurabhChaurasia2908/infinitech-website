@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 
 const STATS = [
-  { value: "10,000", suffix: "+", label: "Students Trained" },
+  { value: "20,000", suffix: "+", label: "Students Trained" },
   { value: "500", suffix: "+", label: "Hiring Partners" },
   { value: "12", suffix: "+", label: "Industry Courses" },
   { value: "100", suffix: "%", label: "Internship Guarantee" },

@@ -61,9 +61,9 @@ export const SEO_CONFIG = {
   },
   // Visible UI only — do not put AggregateRating in JSON-LD (self-serving).
   rating: {
-    ratingValue: "4.3",
-    reviewCount: "550",
-    label: "550+ Google reviews across all centres",
+    ratingValue: "4.8",
+    reviewCount: "150",
+    label: "148+ Google reviews across all centres",
     googleReviewsUrl:
       "https://www.google.com/maps/search/?api=1&query=Infinitech+Training+Institute+Mulund+West",
   },
