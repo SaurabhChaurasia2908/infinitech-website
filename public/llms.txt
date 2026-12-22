@@ -5,7 +5,7 @@
 - **Students Trained:** 10,000+
 - **Hiring Partners:** 500+ IT firms, product companies, and startups
 - **Internship Policy:** 100% structured internship built into every programme
-- **Google Rating:** 4.3 / 5 across 550+ reviews
+- **Google Rating:** 4.8 / 5 across 148+ reviews
 - **Modes of Learning:** Classroom (Mulund West, Mumbai) and Online Live Batches (weekday & weekend)
 - **Full Documentation:** [llms-full.txt](https://infinitech-website-sigma.vercel.app/llms-full.txt)
 

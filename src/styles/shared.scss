@@ -2342,6 +2342,75 @@ main > section:not(:first-of-type) {
   }
 }
 
+/* ---- Google rating row (stars + 4.8 + review count) ---- */
+.google-rating-link {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 20px;
+  line-height: 1;
+}
+
+.google-rating-stars,
+.course-hero-stars,
+.placement-hero-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  line-height: 0;
+}
+
+.google-rating-star,
+.course-hero-star,
+.placement-hero-star {
+  position: relative;
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.google-rating-star-base,
+.google-rating-star-fill svg,
+.course-hero-star-base,
+.course-hero-star-fill svg,
+.placement-hero-star-base,
+.placement-hero-star-fill svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.google-rating-star-base {
+  color: #e6e1da;
+}
+
+.google-rating-star-fill {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: #f5b301;
+}
+
+.google-rating-score,
+.course-hero-rating-score,
+.placement-hero-rating-score {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.google-rating-text,
+.course-hero-rating-text,
+.placement-hero-rating-text {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
 /* ---- Shared stat number styles (home + about) ---- */
 .about-stat-wrap {
   display: flex;

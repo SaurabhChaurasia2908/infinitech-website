@@ -25,13 +25,13 @@ const COURSES = [
     image: "/images/HomePage/angular7_homepage.webp",
   },
   {
-    label: "Advanced JavaScript",
+    label: "JS",
     subtitle: "ES6+, Async, DOM",
     href: "/courses/advjs/",
     image: "/images/HomePage/js_homepage.webp",
   },
   {
-    label: "AWS Cloud",
+    label: "AWS / DevOps",
     subtitle: "EC2, S3, IAM, Lambda",
     href: "/courses/aws/",
     image: "/images/HomePage/aws_homepage.webp",

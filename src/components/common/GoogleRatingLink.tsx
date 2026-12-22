@@ -9,20 +9,27 @@ type GoogleRatingLinkProps = {
   starVariant?: "default" | "hero";
 };
 
+const RATING = Number(SEO_CONFIG.rating.ratingValue);
+
+function starFillWidth(index: number) {
+  const fill = Math.max(0, Math.min(1, RATING - index));
+  return `${fill * 100}%`;
+}
+
 function DefaultStars() {
   return (
-    <span className="inline-flex items-center gap-0.5" aria-hidden="true">
+    <span className="google-rating-stars" aria-hidden="true">
       {[0, 1, 2, 3, 4].map((index) => (
-        <span key={index} className="relative inline-block h-[18px] w-[18px]">
+        <span key={index} className="google-rating-star">
           <Star
-            className="h-[18px] w-[18px] text-[#E6E1DA]"
+            className="google-rating-star-base"
             fill="currentColor"
           />
           <span
-            className="absolute inset-0 overflow-hidden text-[#F5B301]"
-            style={{ width: index < 4 ? "100%" : "80%" }}
+            className="google-rating-star-fill"
+            style={{ width: starFillWidth(index) }}
           >
-            <Star className="h-[18px] w-[18px]" fill="currentColor" />
+            <Star fill="currentColor" />
           </span>
         </span>
       ))}
@@ -38,7 +45,7 @@ function HeroStars({ prefix }: { prefix: "course" | "placement" }) {
           <Star className={`${prefix}-hero-star-base`} fill="currentColor" />
           <span
             className={`${prefix}-hero-star-fill`}
-            style={{ width: index < 4 ? "100%" : index === 4 && prefix === "course" ? "50%" : "30%" }}
+            style={{ width: starFillWidth(index) }}
           >
             <Star fill="currentColor" />
           </span>
@@ -65,7 +72,7 @@ export default function GoogleRatingLink({
       href={SEO_CONFIG.rating.googleReviewsUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={className}
+      className={`google-rating-link ${className}`}
       aria-label={`${SEO_CONFIG.rating.ratingValue} out of 5 on Google — ${SEO_CONFIG.rating.label}`}
     >
       {starVariant === "hero" && prefix ? (
@@ -73,8 +80,12 @@ export default function GoogleRatingLink({
       ) : (
         <DefaultStars />
       )}
-      <span className={scoreClassName}>{SEO_CONFIG.rating.ratingValue}</span>
-      <span className={textClassName}>{SEO_CONFIG.rating.label}</span>
+      <span className={`google-rating-score ${scoreClassName ?? ""}`.trim()}>
+        {SEO_CONFIG.rating.ratingValue}
+      </span>
+      <span className={`google-rating-text ${textClassName ?? ""}`.trim()}>
+        {SEO_CONFIG.rating.label}
+      </span>
     </a>
   );
 }
