@@ -16,6 +16,45 @@ const PERKS = [
 
 const COURSES = [
   {
+    title: "Full Stack Course",
+    image: "/images/HomePage/node_homepage.webp",
+    href: "/courses/fullstack/",
+    tags: [
+      { label: "HTML", icon: "/images/HomePage/stack/html.svg" },
+      { label: "CSS", icon: "/images/HomePage/stack/css.svg" },
+      { label: "JavaScript", icon: "/images/HomePage/stack/javascript.svg" },
+      { label: "React", icon: "/images/HomePage/stack/react.svg" },
+      { label: "Node.js", icon: "/images/HomePage/stack/nodejs.svg" },
+      { label: "MongoDB", icon: "/images/Aboutus/stack/mysql.svg" },
+    ],
+  },
+  {
+    title: "MERN Course",
+    image: "/images/HomePage/react_homepage.webp",
+    href: "/courses/mern/",
+    tags: [
+      { label: "MongoDB", icon: "/images/Aboutus/stack/mysql.svg" },
+      { label: "Express", icon: "/images/HomePage/stack/apis.svg" },
+      { label: "React", icon: "/images/HomePage/stack/react.svg" },
+      { label: "Node.js", icon: "/images/HomePage/stack/nodejs.svg" },
+      { label: "REST APIs", icon: "/images/Aboutus/stack/rest-api.svg" },
+      { label: "JWT Auth", icon: "/images/Aboutus/stack/auth.svg" },
+    ],
+  },
+  {
+    title: "MEAN Course",
+    image: "/images/HomePage/angular7_homepage.webp",
+    href: "/courses/mean/",
+    tags: [
+      { label: "MongoDB", icon: "/images/Aboutus/stack/mysql.svg" },
+      { label: "Express", icon: "/images/HomePage/stack/apis.svg" },
+      { label: "Angular", icon: "/images/HomePage/stack/javascript.svg" },
+      { label: "Node.js", icon: "/images/HomePage/stack/nodejs.svg" },
+      { label: "TypeScript", icon: "/images/HomePage/stack/javascript.svg" },
+      { label: "REST APIs", icon: "/images/Aboutus/stack/rest-api.svg" },
+    ],
+  },
+  {
     title: "Python Programming Course",
     image: "/images/HomePage/python.webp",
     href: "/courses/python/",
@@ -55,7 +94,7 @@ const COURSES = [
     ],
   },
   {
-    title: "Advanced JavaScript Course",
+    title: "JavaScript Course",
     image: "/images/HomePage/js_homepage.webp",
     href: "/courses/advjs/",
     tags: [
@@ -151,8 +190,9 @@ export default function Programmes() {
             <span className="hire-title-accent">IT Programmes</span>
           </h2>
           <p className="mt-3 max-w-[560px] text-[15px] leading-6 text-[#7A828C]">
-            Pick a track companies hire for—Python, React, Angular, Node.js,
-            AWS, Advanced JavaScript, or UI/UX—with live projects in every batch.
+            Pick a track companies hire for—Full Stack, MERN, MEAN, Python,
+            React, Angular, Node.js, AWS, JavaScript, or UI/UX—with live
+            projects in every batch.
           </p>
         </div>
         <div className="hidden shrink-0 gap-3 sm:flex">

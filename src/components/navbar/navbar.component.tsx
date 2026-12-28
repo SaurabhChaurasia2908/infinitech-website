@@ -13,13 +13,13 @@ const COURSES = [
     image: "/images/HomePage/node_homepage.webp",
   },
   {
-    label: "Full Stack MERN",
+    label: "MERN",
     subtitle: "React, Node, MongoDB",
     href: "/courses/mern/",
     image: "/images/HomePage/react_homepage.webp",
   },
   {
-    label: "Full Stack MEAN",
+    label: "MEAN",
     subtitle: "Angular, Node, MongoDB",
     href: "/courses/mean/",
     image: "/images/HomePage/angular7_homepage.webp",
@@ -43,7 +43,7 @@ const COURSES = [
     image: "/images/HomePage/angular7_homepage.webp",
   },
   {
-    label: "JS",
+    label: "JavaScript",
     subtitle: "ES6+, Async, DOM",
     href: "/courses/advjs/",
     image: "/images/HomePage/js_homepage.webp",

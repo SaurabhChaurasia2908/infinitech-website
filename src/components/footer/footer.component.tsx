@@ -12,10 +12,12 @@ import { SEO_CONFIG } from "@/lib/seo";
 
 const COURSES = [
   { label: "Full Stack Development", href: "/courses/fullstack/" },
+  { label: "MERN", href: "/courses/mern/" },
+  { label: "MEAN", href: "/courses/mean/" },
   { label: "Python Development", href: "/courses/python/" },
   { label: "React JS", href: "/courses/react/" },
   { label: "Angular", href: "/courses/angular/" },
-  { label: "Advanced JavaScript", href: "/courses/advjs/" },
+  { label: "JavaScript", href: "/courses/advjs/" },
   { label: "AWS Cloud", href: "/courses/aws/" },
   { label: "Node.js", href: "/courses/node/" },
   { label: "UI/UX Design", href: "/courses/ux/" },
