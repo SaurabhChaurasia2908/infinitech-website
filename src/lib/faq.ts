@@ -144,6 +144,21 @@ export const BLOG_FAQ_ITEMS: FaqItem[] = [
 ];
 
 export const COURSE_FAQ_ITEMS: Record<string, FaqItem[]> = {
+  fullstack: [
+    { question: "Add question 1", answer: "Add answer." },
+    { question: "Add question 2", answer: "Add answer." },
+    { question: "Add question 3", answer: "Add answer." },
+  ],
+  mern: [
+    { question: "Add question 1", answer: "Add answer." },
+    { question: "Add question 2", answer: "Add answer." },
+    { question: "Add question 3", answer: "Add answer." },
+  ],
+  mean: [
+    { question: "Add question 1", answer: "Add answer." },
+    { question: "Add question 2", answer: "Add answer." },
+    { question: "Add question 3", answer: "Add answer." },
+  ],
   python: [
     {
       question: "What will I build in the Python course?",

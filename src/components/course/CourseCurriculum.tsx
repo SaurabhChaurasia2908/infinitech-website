@@ -7,9 +7,12 @@ import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import {
-  LATEST_PLACED_STUDENTS,
+  getCoursePlacements,
+  placedStudentName,
+  placedStudentRole,
   type PlacedStudentItem,
 } from "@/components/placement/placedStudentsData";
+import CompanyLink from "@/components/placement/companyLinks";
 import type { CoursePageContent } from "./types";
 
 const MONTH_NAMES = [
@@ -69,12 +72,14 @@ function LinkedInIcon() {
 }
 
 function PlacedStudentSlide({ student }: { student: PlacedStudentItem }) {
+  const name = placedStudentName(student);
+
   return (
     <div className="curriculum-placed-slide">
       <div className="curriculum-placed-photo-wrap">
         <img
           src={student.image}
-          alt={student.name}
+          alt={name}
           className="curriculum-placed-photo"
           width={360}
           height={240}
@@ -87,26 +92,35 @@ function PlacedStudentSlide({ student }: { student: PlacedStudentItem }) {
       <div className="curriculum-placed-info">
         <div className="curriculum-placed-header">
           <div>
-            <p className="curriculum-placed-name">{student.name}</p>
-            <p className="curriculum-placed-role">{student.role}</p>
+            <p className="curriculum-placed-name">{name}</p>
+            <p className="curriculum-placed-role">{placedStudentRole(student)}</p>
           </div>
-          <a
-            href={student.linkedin}
-            className="curriculum-placed-linkedin"
-            aria-label={`${student.name} on LinkedIn`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <LinkedInIcon />
-          </a>
+          {student.linkedin ? (
+            <a
+              href={student.linkedin}
+              className="curriculum-placed-linkedin"
+              aria-label={`${name} on LinkedIn`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <LinkedInIcon />
+            </a>
+          ) : null}
         </div>
 
-        <div className="curriculum-placed-footer">
-          <span className="curriculum-placed-at">Placed at</span>
-          <span className="curriculum-placed-company-name">
-            @ {student.companyName}
-          </span>
-        </div>
+        {student.companyName ? (
+          <div className="curriculum-placed-footer">
+            <span className="curriculum-placed-at">Placed at</span>
+            <CompanyLink
+              company={student.companyName}
+              href={student.companyLink}
+              className="curriculum-placed-company-name"
+              fallback="span"
+            >
+              @ {student.companyName}
+            </CompanyLink>
+          </div>
+        ) : null}
       </div>
     </div>
   );
@@ -259,8 +273,10 @@ function MetaIcon({
 
 export default function CourseCurriculum({
   curriculum,
+  slug,
 }: {
   curriculum: CoursePageContent["curriculum"];
+  slug: string;
 }) {
   const modules = curriculum.modules;
   const nextBatchLabel = useMemo(() => getNextFifthBatchLabel(), []);
@@ -276,7 +292,7 @@ export default function CourseCurriculum({
   const placedStudents =
     curriculum.placedStudents && curriculum.placedStudents.length > 0
       ? curriculum.placedStudents
-      : LATEST_PLACED_STUDENTS;
+      : getCoursePlacements(slug);
   const hasMultipleStudents = placedStudents.length > 1;
   const [openIndex, setOpenIndex] = useState(0);
 
@@ -353,7 +369,7 @@ export default function CourseCurriculum({
                   className="curriculum-placed-swiper"
                 >
                   {placedStudents.map((student) => (
-                    <SwiperSlide key={student.name}>
+                    <SwiperSlide key={student.image}>
                       <PlacedStudentSlide student={student} />
                     </SwiperSlide>
                   ))}

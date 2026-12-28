@@ -6,87 +6,19 @@ import type { Swiper as SwiperInstance } from "swiper";
 import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
+import {
+  PLACED_STUDENTS,
+  placedStudentName,
+  placedStudentRole,
+  type PlacedStudentItem,
+} from "./placedStudentsData";
+import CompanyLink from "./companyLinks";
 
 const PAGE_SIZE = 8;
 
-type Student = {
-  id: string;
-  name: string;
-  role: string;
-  image: string;
-  linkedin: string;
-  companyName: string;
-  companyLogo?: string;
-};
+type Student = PlacedStudentItem;
 
-const STUDENTS: Student[] = [
-  {
-    id: "karan-rawat",
-    name: "Karan Rawat",
-    role: "Associate Developer",
-    image: "/images/Placement/karan.webp",
-    linkedin: "https://www.linkedin.com/in/karan-rawat-2075b120b/",
-    companyName: "Accenture",
-    companyLogo: "/images/Placement/accenture.svg",
-  },
-  {
-    id: "vivek-chigure",
-    name: "Vivek Chigure",
-    role: "Full Stack Developer",
-    image: "/images/Placement/vivek.webp",
-    linkedin: "https://www.linkedin.com/in/vivek-chigure-2322b8227/",
-    companyName: "Vernost",
-  },
-  {
-    id: "saad-khan",
-    name: "Saad Khan",
-    role: "Full Stack Developer",
-    image: "/images/Placement/saad.webp",
-    linkedin: "https://www.linkedin.com/in/saad-khan-75936620b/",
-    companyName: "Vernost",
-  },
-  {
-    id: "ratan-elligati",
-    name: "Ratan Elligati",
-    role: "Front End Developer",
-    image: "/images/Placement/ratan.webp",
-    linkedin: "#",
-    companyName: "Fiveonline",
-  },
-  {
-    id: "sushant-jadhav",
-    name: "Sushant Jadhav",
-    role: "React Developer",
-    image: "/images/Placement/sushant.webp",
-    linkedin: "https://www.linkedin.com/in/sushant-jadhav-265873301/",
-    companyName: "DMACQ",
-  },
-  {
-    id: "dhammashila-gaikwad",
-    name: "Dhammashila Gaikwad",
-    role: "Associate Developer",
-    image: "/images/Placement/dhammashila.webp",
-    linkedin: "https://www.linkedin.com/in/dhammashila-gaikwad-20250324a/",
-    companyName: "Property Big Book",
-  },
-  {
-    id: "digish-shivdikar",
-    name: "Digish Shivdikar",
-    role: "Web Designer",
-    image: "/images/Placement/digish.webp",
-    linkedin: "https://www.linkedin.com/in/digish-shivdikar-aba659380/",
-    companyName: "SRM Designs",
-  },
-  {
-    id: "saurabh-chaurasia",
-    name: "Saurabh Chaurasia",
-    role: "Web Developer",
-    image: "/images/Placement/saurabh.webp",
-    linkedin: "#",
-    companyName: "Cloudesign",
-    companyLogo: "/images/HomePage/cloudesignlogo.svg",
-  },
-];
+const STUDENTS: Student[] = PLACED_STUDENTS;
 
 function LinkedInIcon() {
   return (
@@ -128,13 +60,14 @@ function StudentCard({
   heading?: boolean;
 }) {
   const NameTag = heading ? "h3" : "p";
+  const name = placedStudentName(student);
 
   return (
     <article className="placement-student-card">
       <div className="placement-student-image-wrap">
         <img
           src={student.image}
-          alt={heading ? student.name : ""}
+          alt={heading ? name : ""}
           className="placement-student-image"
           width={260}
           height={229}
@@ -146,26 +79,35 @@ function StudentCard({
 
       <div className="placement-student-meta">
         <div className="placement-student-copy">
-          <NameTag className="placement-student-name">{student.name}</NameTag>
-          <p className="placement-student-role">{student.role}</p>
+          <NameTag className="placement-student-name">{name}</NameTag>
+          <p className="placement-student-role">{placedStudentRole(student)}</p>
         </div>
-        <a
-          href={student.linkedin}
-          className="placement-student-linkedin"
-          aria-label={heading ? `${student.name} on LinkedIn` : undefined}
-          tabIndex={heading ? undefined : -1}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <LinkedInIcon />
-        </a>
+        {student.linkedin ? (
+          <a
+            href={student.linkedin}
+            className="placement-student-linkedin"
+            aria-label={heading ? `${name} on LinkedIn` : undefined}
+            tabIndex={heading ? undefined : -1}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <LinkedInIcon />
+          </a>
+        ) : null}
       </div>
 
-      <div className="placement-student-company">
-        <span className="placement-student-company-name">
-          @ {student.companyName}
-        </span>
-      </div>
+      {student.companyName ? (
+        <CompanyLink
+          company={student.companyName}
+          href={student.companyLink}
+          className="placement-student-company"
+          tabIndex={heading ? undefined : -1}
+        >
+          <span className="placement-student-company-name">
+            @ {student.companyName}
+          </span>
+        </CompanyLink>
+      ) : null}
     </article>
   );
 }
@@ -216,7 +158,7 @@ export default function PlacementStudents() {
 
       <div className="placement-students-grid placement-students-grid-desktop">
         {pageItems.map((student) => (
-          <StudentCard key={student.id} student={student} />
+          <StudentCard key={student.image} student={student} />
         ))}
       </div>
 
@@ -265,7 +207,7 @@ export default function PlacementStudents() {
           }}
         >
           {pageItems.map((student) => (
-            <SwiperSlide key={student.id}>
+            <SwiperSlide key={student.image}>
               <StudentCard student={student} heading={false} />
             </SwiperSlide>
           ))}

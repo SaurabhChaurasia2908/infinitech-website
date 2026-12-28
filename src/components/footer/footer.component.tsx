@@ -11,7 +11,7 @@ import { SITE_NAME } from "@/components/Utils/constants";
 import { SEO_CONFIG } from "@/lib/seo";
 
 const COURSES = [
-  { label: "Full Stack Development", href: "/contact/" },
+  { label: "Full Stack Development", href: "/courses/fullstack/" },
   { label: "Python Development", href: "/courses/python/" },
   { label: "React JS", href: "/courses/react/" },
   { label: "Angular", href: "/courses/angular/" },

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import CompanyLink from "./companyLinks";
 
 type Partner =
   | { type: "image"; src: string; alt: string }
@@ -67,19 +68,36 @@ function PartnerContent({ partner }: { partner: Partner }) {
   );
 }
 
+function partnerName(partner: Partner) {
+  return partner.type === "image" ? partner.alt : partner.name;
+}
+
 function LogoCard({ partner }: { partner: Partner }) {
   return (
-    <div className="placement-companies-card">
+    <CompanyLink
+      company={partnerName(partner)}
+      className="placement-companies-card"
+    >
       <PartnerContent partner={partner} />
-    </div>
+    </CompanyLink>
   );
 }
 
-function MarqueeCard({ partner }: { partner: Partner }) {
+function MarqueeCard({
+  partner,
+  duplicate,
+}: {
+  partner: Partner;
+  duplicate: boolean;
+}) {
   return (
-    <div className="placement-companies-marquee-card">
+    <CompanyLink
+      company={partnerName(partner)}
+      className="placement-companies-marquee-card"
+      tabIndex={duplicate ? -1 : undefined}
+    >
       <PartnerContent partner={partner} />
-    </div>
+    </CompanyLink>
   );
 }
 
@@ -136,6 +154,7 @@ export default function PlacementCompanies() {
                   <MarqueeCard
                     key={`${partner.type === "image" ? partner.alt : partner.name}-${loop}`}
                     partner={partner}
+                    duplicate={loop === 1}
                   />
                 ))}
               </div>

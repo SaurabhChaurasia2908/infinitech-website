@@ -7,6 +7,24 @@ import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 
 const COURSES = [
   {
+    label: "Full Stack",
+    subtitle: "Frontend, Backend, Database",
+    href: "/courses/fullstack/",
+    image: "/images/HomePage/node_homepage.webp",
+  },
+  {
+    label: "Full Stack MERN",
+    subtitle: "React, Node, MongoDB",
+    href: "/courses/mern/",
+    image: "/images/HomePage/react_homepage.webp",
+  },
+  {
+    label: "Full Stack MEAN",
+    subtitle: "Angular, Node, MongoDB",
+    href: "/courses/mean/",
+    image: "/images/HomePage/angular7_homepage.webp",
+  },
+  {
     label: "Python",
     subtitle: "Automation, Excel, APIs",
     href: "/courses/python/",

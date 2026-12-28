@@ -33,7 +33,7 @@ export default function CoursePage({ course }: { course: CoursePageContent }) {
       <CourseHero hero={course.hero} />
       <PlacementStats />
       <CourseOverview overview={course.overview} />
-      <CourseCurriculum curriculum={course.curriculum} />
+      <CourseCurriculum curriculum={course.curriculum} slug={course.slug} />
       <CourseTrainingWorks training={course.training} />
       <CourseWhyChoose why={course.why} />
       <HomeFaq items={faqs} />

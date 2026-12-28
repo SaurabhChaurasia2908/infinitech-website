@@ -55,6 +55,9 @@ export const ALLOWED_ROUTES = [
   "/courses/aws",
   "/courses/node",
   "/courses/ux",
+  "/courses/fullstack",
+  "/courses/mern",
+  "/courses/mean",
   "/thankyou",
   "/404",
 ];

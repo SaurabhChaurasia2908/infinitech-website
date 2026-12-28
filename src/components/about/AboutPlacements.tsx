@@ -7,6 +7,7 @@ import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+import CompanyLink from "@/components/placement/companyLinks";
 
 const PARTNERS = [
   { src: "/images/HomePage/tata.svg", alt: "TCS" },
@@ -104,12 +105,15 @@ export default function AboutPlacements() {
         >
           {PARTNERS.map((partner) => (
             <SwiperSlide key={partner.alt}>
-              <div className="about-placements-card">
+              <CompanyLink
+                company={partner.alt}
+                className="about-placements-card"
+              >
                 <img
                   src={partner.src}
                   alt={partner.alt}
                   className="about-placements-logo" decoding="async" fetchPriority="low" loading="lazy" />
-              </div>
+              </CompanyLink>
             </SwiperSlide>
           ))}
         </Swiper>
